@@ -1,0 +1,56 @@
+## p2-d10-d7: d10 d7 1000000000 hub-xrpl-testnet-xrp+xrp
+### before
+== d10
+  Balances     999.99997 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+== d7
+  Balances     999.99997 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+== d5
+  Balances     999.99994 XRP
+               99.99992 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39992 USD, in sync
+### pay (start 1796751616000)
+destination test.das.2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y.stream-hub-xrpl-testnet-xrp.PyCTZ72IWRf3Miynq7K_vHuTbzxsbtD_0rlDArm7DO60fagF-Ws4W1909bE0KgIB_qF0NxxgmLrCj3XxlK7WQFE7GF00BzHW6bqK9kzH8w ledger hub-xrpl-testnet-xrp+xrp XRP
+sent 1000000000 of 1000000000 delivered undefined
+incoming payment hub-xrpl-testnet-xrp+xrp received 1000000000n XRP scale 9
+### after
+== d10
+  Balances     998.99995 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 96.79996 XRP, in sync
+== d7
+  Balances     1000.99995 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 98.79996 XRP, in sync
+== d5
+  Balances     999.9999 XRP
+               99.99992 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59993 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39992 USD, in sync
+### route (packets received 1796751616000..1796751617000, joined by condition)
+4 packets  first-hop in 1001001  last-hop out 1001001
+  d10[btp:0 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  d5[d10 hub-xrpl-testnet-xrp+xrp -> d7 hub-xrpl-testnet-xrp+xrp]  d7[d5 hub-xrpl-testnet-xrp+xrp -> local:3 hub-xrpl-testnet-xrp+xrp]  => rejected F99 at d7
+  example amounts: d10 1->1, d5 1->1, d7 1->1
+13 packets  first-hop in 1000000000  last-hop out 1000000000
+  d10[btp:0 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  d5[d10 hub-xrpl-testnet-xrp+xrp -> d7 hub-xrpl-testnet-xrp+xrp]  d7[d5 hub-xrpl-testnet-xrp+xrp -> local:3 hub-xrpl-testnet-xrp+xrp]  => fulfilled
+  example amounts: d10 100000000->100000000, d5 100000000->100000000, d7 100000000->100000000
+1 packets  first-hop in 76666667  last-hop out 76666667
+  d10[btp:0 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  d5[d10 hub-xrpl-testnet-xrp+xrp -> d7 hub-xrpl-testnet-xrp+xrp]  => rejected T04 at d5
+  example amounts: d10 76666667->76666667, d5 76666667->76666667
+1 packets  first-hop in 0  last-hop out 0
+  d10[btp:0 hub-xrpl-testnet-xrp+xrp -> - ]  => fulfilled
+  example amounts: d10 0->0
+2 packets  first-hop in 1001000000000  last-hop out 0
+  d10[btp:0 hub-xrpl-testnet-xrp+xrp -> - ]  => rejected F08 at d10
+  example amounts: d10 1000000000->0
+1 packets  first-hop in 100000000  last-hop out 100000000
+  d10[btp:0 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  => rejected T04 at d10
+  example amounts: d10 100000000->100000000

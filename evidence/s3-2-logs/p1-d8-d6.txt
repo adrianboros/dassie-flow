@@ -1,0 +1,64 @@
+## p1-d8-d6: d8 d6 1000000000 hub-xrpl-testnet-dsusd+usd
+### before
+== d8
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+== d6
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+== d5
+  Balances     999.99994 XRP
+               99.99996 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39996 USD, in sync
+### pay (start 1796751593000)
+destination test.das.eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by.stream-xrpl-testnet-xrp.qDUZ1WZbh0ouqi-16p3jki4O6BTZSCUap2DR65w9_XvOjH2W2q3fJFKxL9m-W5r-NWBRYOuNfDKd5h6szkTeyk_QUhwrxKTdNq-y50dT3w ledger xrpl-testnet-xrp+xrp XRP
+sent 1000000000 of 1000000000 delivered undefined
+incoming payment xrpl-testnet-xrp+xrp received 2000000000n XRP scale 9
+### after
+== d8
+  Balances     999.99998 XRP
+               98.99996 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 96.79996 USD, in sync
+== d6
+  Balances     999.99998 XRP
+               100.99995 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 98.79995 USD, in sync
+== d5
+  Balances     999.99994 XRP
+               99.99992 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39992 USD, in sync
+### route (packets received 1796751593000..1796751596000, joined by condition)
+4 packets  first-hop in 1001001  last-hop out 2002002
+  d8[btp:0 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  d5[d8 hub-xrpl-testnet-dsusd+usd -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> local:0 xrpl-testnet-xrp+xrp]  => rejected F99 at d6
+  example amounts: d8 1->1, d5 1->1, d6 1->2
+1 packets  first-hop in 100000000  last-hop out 0
+  d8[btp:0 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  d5[d8 hub-xrpl-testnet-dsusd+usd -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> - ]  => rejected F08 at d6
+  example amounts: d8 100000000->100000000, d5 100000000->100000000, d6 100000000->0
+23 packets  first-hop in 1000000000  last-hop out 2000000000
+  d8[btp:0 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  d5[d8 hub-xrpl-testnet-dsusd+usd -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> local:0 xrpl-testnet-xrp+xrp]  => fulfilled
+  example amounts: d8 50000000->50000000, d5 50000000->50000000, d6 50000000->100000000
+1 packets  first-hop in 0  last-hop out 0
+  d8[btp:0 hub-xrpl-testnet-dsusd+usd -> - ]  => fulfilled
+  example amounts: d8 0->0
+2 packets  first-hop in 1001000000000  last-hop out 0
+  d8[btp:0 hub-xrpl-testnet-dsusd+usd -> - ]  => rejected F08 at d8
+  example amounts: d8 1000000000->0
+2 packets  first-hop in 83333334  last-hop out 83333334
+  d8[btp:0 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  => rejected T04 at d8
+  example amounts: d8 50000000->50000000
