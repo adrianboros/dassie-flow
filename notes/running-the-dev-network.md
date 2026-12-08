@@ -1,0 +1,136 @@
+# Running the dev network
+
+The exact commands that started, reset and stopped Dassie's dev scenarios on one macOS machine
+(Dassie `610efe75`, Node 26.13.0, pnpm 11.9.0, Rust 1.98.1). Written so a second person can
+repeat the start from this page alone. Labels: **source** (Dassie `610efe75`, paths relative to
+its repository), **runtime observation** (run logs in `../evidence/s2-1-*.md`), **inference**.
+
+## Before you start
+
+1. **Dassie at the pin, built.** `make pin rev=610efe75602a6b7e6ecbf0b3de6605c39c51a8c5`, then in
+   `dassie/`: `pnpm install` and `node --run build:wasm`. **Runtime observation:** `node --run dev`
+   did not work before `build:wasm` was run.
+2. **Node 26 in every shell:** `. ~/.nvm/nvm.sh && nvm use 26 --silent` (**source:** `.nvmrc`; Dassie
+   requires Node 26 and pnpm 11 at the pin).
+3. **mkcert** is on the path and its CA is installed in the system trust store (`mkcert -install`,
+   once), or the browser will warn. **Source:** `spec/areas/dev.md#certificates`. The first run
+   makes the CA if there is none (`apps/dev/src/certs.ts`).
+4. **Ports.** The environment needs, at offset 0: 443 for the SNI proxy; 10100 (dashboard), 10101
+   (control), 10200 (fake XRP Ledger), 10210 (rates); and per node N: TCP 4000+N (HTTP), 5000+N
+   (HTTPS, and UDP for QUIC), UDP 6000+N (rate feed) (**source:** `apps/dev/main.ts`,
+   `apps/dev/src/scenario/node.ts`, `fake_ledger.ts`, `rates.ts`).
+   **Runtime observation:** port 443 was taken by Docker here, and Dassie goes on without
+   the proxy; the dashboard is then at `https://localhost:<10100+offset>/`.
+
+## Start
+
+From `dassie/` (pick a state directory outside any repository; it is created):
+
+    . ~/.nvm/nvm.sh && nvm use 26 --silent
+    STATE=$HOME/dassie-dev/two-nodes          # any new or reused directory
+    node --run dev -- --scenario two-nodes --state-dir "$STATE" --port-offset 20000 --no-proxy --headless
+
+Replace `two-nodes` with `periphery` or `cross-currency` (also `six-nodes`, `one-node`, and the
+scenarios of S2.2). Run it in a terminal tab, or in the background with `> run.log 2>&1 &`.
+**Ready** when the output ends with `info <scenario> is running` and
+`Dashboard: https://localhost:30100/  <- Start here` (about 40 s for `two-nodes` and `periphery`
+and about 90 s for `cross-currency`, with everything already built; **runtime observation**).
+
+Flags (**source:** `apps/dev/main.ts`): `--scenario`, `--state-dir` (also `DASSIE_DEV_STATE_DIR`),
+`--port-offset`, `--no-proxy`, `--headless` (no keys, no hints), `--no-watch`, `--dassie <binary>`.
+`DASSIE_LOG=debug` in front of the command shows request-level node logs (default `warn`).
+
+### Choosing the port offset
+
+**Source:** the offset is added to every base port. **Runtime observation:** three things went
+wrong with small offsets: offset 1000 made d1's HTTP port 5001, which another environment held
+as its HTTPS port; offset 3000 made d2's HTTPS port 8002, which Docker held. The offset 20000
+worked (HTTP 24001…, HTTPS 25001…, feed 26001…, dashboard 30100, control 30101, fake ledger 30200,
+rates 30210) while another dev environment ran at offset 0. **Inference:** use an offset of 10000 or
+more and check `lsof -nP -iTCP -sTCP:LISTEN` first. One state directory per scenario and per
+environment; never the same directory twice (below).
+
+## Use
+
+- Dashboard: `https://localhost:30100/` (at offset 20000, no proxy). Its sidebar lists the nodes
+  and "Open dN's wallet" links, which carry a login in the URL fragment (**source:**
+  `spec/areas/dev.md#wallet-links`).
+- Wallet of a node with a hostname: `https://dN.localhost:<25000+N>/`. Of a periphery node:
+  `https://localhost:<25000+N>/`. Payment pointer: `$dN.localhost:<25000+N>` for a hostnamed
+  node; `$<node ID>.dassiepay.net` for a periphery node (**runtime observation**, `s2-1-periphery.md`).
+- Make a payment: payer's wallet → Send → recipient's pointer → amount → Review → Send
+  (**runtime observation**, `s2-1-two-nodes.md`).
+- A node's CLI: `DASSIE_DEV_STATE_DIR=$STATE node --run cli -- d2 status` (and `hub status`)
+  (**source:** `apps/dev/cli.ts`).
+- With the SNI proxy (port 443 free, no `--no-proxy`, offset 0) pages are at
+  `https://localhost/` and `https://dN.localhost/` (**source:** `spec/areas/dev.md#sni-proxy`;
+  **untested** here).
+
+## Stop
+
+    kill -TERM "$(cat "$STATE/dev.pid")"      # or Ctrl-C in the terminal that runs it
+
+**Runtime observation:** it printed `stopping…`, and after 8–12 s no node, Vite or fake-ledger
+process of that run was left. `dev.pid` holds the PID of `node apps/dev/main.ts`; the PID the shell
+printed for a background `node --run dev` is a *wrapper*, and killing only that left the dev server
+running. A second dev server on a state directory is refused (**source:** `spec/areas/dev.md#running-it`).
+**Runtime observation:** a late-exiting old server removed the new one's `dev.pid` and `pids` files
+from the same state directory, so wait for `stopping…` and the processes to go before reusing a state
+directory.
+
+## Reset
+
+- **Wipe the state:** stop it, then `rm -rf "$STATE"`. The next start is from scratch.
+- **By the tool (source:** `spec/areas/dev.md#restarts-and-resets`):** choosing another scenario, or
+  starting with another `--scenario`, wipes the nodes' data; a plain restart keeps it, except for
+  hub and live scenarios (`cross-currency` included), which start from scratch on every run
+  (**runtime observation:** "starting cross-currency from scratch" on a fresh state directory;
+  not tried on a used one).
+- The CA is **not** per state directory (below), so a reset keeps it.
+
+## Where the certificate authority is
+
+- **Runtime observation:** the dev environment uses mkcert's default CA, the directory
+  `mkcert -CAROOT` prints (on macOS `~/Library/Application Support/mkcert`: `rootCA.pem` and the key
+  `rootCA-key.pem`). `<state>/tls/ca.pem` is a byte-identical copy of `rootCA.pem`, and the leaf
+  certificates are in `<state>/tls/`. **Source:** `apps/dev/src/certs.ts` (`caFile`); a `CAROOT` of
+  their own is passed only by the end-to-end tests.
+- **Runtime observation:** leaf certificates, all issued by that CA: one per node
+  (`dN.localhost.pem`, names `dN.localhost`, `localhost`, `127.0.0.1`), one for the dashboard
+  (`localhost.pem`: `localhost`, `dev-rpc.localhost`, `127.0.0.1`, `::1`), one for the rates server.
+  The nodes trust the CA through `DASSIE_EXTRA_CA_FILE` (**source:** `spec/areas/dev.md#certificates`).
+- **Inference:** a browser or client that must open dev pages without a warning trusts
+  `rootCA.pem`; the CA's key (`rootCA-key.pem`) must never be shared or committed.
+
+## Which hostnames pages and wallets use
+
+| What | Name and port (offset 20000) | Label |
+|---|---|---|
+| Dashboard | `https://localhost:30100/` (`https://localhost/` with the proxy) | runtime observation / source |
+| Control channel | `localhost:30101`, `dev-rpc.localhost` is on its certificate | runtime observation (port) / source |
+| Wallet of node N with a hostname | `https://dN.localhost:25000+N` | runtime observation |
+| Wallet of a periphery node | `https://localhost:25000+N` | runtime observation |
+| Open Payments pointer, hostnamed node | `$dN.localhost:25000+N` | runtime observation |
+| Open Payments name, periphery node | `<node ID>.dassiepay.net`, no relay in dev | runtime observation |
+| IPC sockets | `$XDG_RUNTIME_DIR` or `/tmp`, in `dassie-dev-<12 hex>/dN.sock` | runtime observation / source |
+
+`*.localhost` resolves to loopback in browsers and in the nodes' resolver (**source:**
+`spec/areas/dev.md#everything-stays-on-loopback`); a plain command-line client that does not map
+`.localhost` needs `localhost` instead, which the nodes' certificates also name (the tests use
+`localhost` for BTP, `tests/e2e/scenarios_test.ts`).
+
+## Known traps
+
+- **The simple scenarios settle nothing** (stub scheme, unlimited trust): never report settlement
+  from `two-nodes`, `periphery`, `six-nodes`, `one-node` (**source:** `spec/areas/dev.md#scenarios`;
+  **runtime observation:** `s2-1-two-nodes.md`).
+- **A periphery node cannot pay from its wallet** without a reachable name: d1 answered 401 and
+  contacted the public `dassiepay.net` host (`s2-1-periphery.md`). A core node can still pay it over
+  STREAM (`../harness/s2-1-stream-pay/`).
+- **No front door in a plain scenario:** it is an option of a test (source: `spec/areas/dev.md`);
+  left for S2.2.
+
+## The deterministic simulation (no dev environment needed)
+
+See `../evidence/s2-1-simulation.md`: `cargo build --profile sim -p dassie-sim`, then
+`target/sim/dassie-sim run node 12345` and `target/sim/dassie-sim explain node 12345`.
