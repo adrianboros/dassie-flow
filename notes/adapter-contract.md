@@ -477,7 +477,7 @@ way against `adapter-contract.schema.json`.
 
 ## 11. What could not be mapped, and open questions
 
-- **G1. A lost creation that is not found.** `money-rules.md` has `created → failed` only for a
+- **G1 (resolved by the owner, 8 Dec: accepted as proposed; now in `money-rules.md` §4 and P22). A lost creation that is not found.** `money-rules.md` has `created → failed` only for a
   refused creation, and `created` has no other exit. After an unknown outcome, a list that finds no
   request with the `attemptId` is not a refusal. *Proposed* (needs the owner's or the rules'
   confirmation): treat it as `created → failed` when the list was taken **after the requested
@@ -490,7 +490,7 @@ way against `adapter-contract.schema.json`.
   meanwhile. With `list: none` no resolution exists and the attempt stays `created`; such a provider
   should not be used for collections (*decision*). Example `05-list-by-attempt.result.absent.json`
   shows the answer; the transition is **not** in `money-rules.md` as written.
-- **G2. Completed with less than requested.** By `money-rules.md` §4 an attempt is `complete` when
+- **G2 (resolved by the owner, 8 Dec: `closed_early` stays `complete`). Completed with less than requested.** By `money-rules.md` §4 an attempt is `complete` when
   the request "reports completed", which includes a request closed early with nothing or a part
   received (by the wallet's owner, or by a Dassie node making room). The contract maps it to
   `complete` as written and marks it `completion: "closed_early"`. Nothing is credited wrongly (the

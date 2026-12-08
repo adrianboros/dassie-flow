@@ -170,6 +170,7 @@ created ──▶ failed
 |---|---|---|
 | created | open | the incoming payment is created and its identity (its URL) is stored on the attempt |
 | created | failed | creation refused (for example the node's client share is full, HTTP 429; *source:* `notes/payments.md`, `make_room`) |
+| created | failed | the outcome of the creation call is unknown and a list of the collector's incoming payments taken after the requested expiry has passed by the node's clock, and less than seven days after it, shows no request carrying this attempt's identifier. Before that moment the attempt stays `created` (*decision*, owner, 8 Dec; *inference* that such a request would still be listed, see `notes/adapter-contract.md` §11, G1) |
 | open | receiving | a reconciliation read shows 0 < received < requested |
 | open, receiving | complete | a read shows completed, or received ≥ requested |
 | open, receiving | expired | a read shows expired, or the incoming payment is not found |
@@ -177,6 +178,8 @@ created ──▶ failed
 
 **Terminal states** are `complete`, `expired`, `failed`. A terminal attempt never leaves its state.
 Its receipt, if any, can still change (below).
+
+**Closed early.** An incoming payment closed before its expiry, with nothing or only part received, reports completed and so makes the attempt `complete`. The attempt is not mapped to `expired`; the obligation stays open for what is still outstanding, and the receipt is what arrived (*decision*, owner, 8 Dec).
 
 **The requested amount** of an attempt is outstanding(O) at the moment of creation, for a
 full-payment obligation, or due now(O) if the organiser or payer chooses to pay only what is due
@@ -302,6 +305,7 @@ plausible bug, not an absurd one.
 | **P19** | Conservation at the collection: sum over O of received(O) + unmatched receipts = sum of the latest received amounts of all incoming payments on the collector's wallet address that reconciliation has seen. | Drop receipts whose attempt cannot be found instead of recording them as unmatched. |
 | **P20** | Reminder eligibility: a reminder is sent only when O is `open`, due now(O) > 0, no attempt of O is active, and C is `open`; eligibility is re-evaluated after a reconciliation read at the moment of sending. | Compute eligibility once when the reminder list is shown and send from that list. |
 | **P21** | A read reporting a received amount lower than the stored receipt changes nothing and is logged. | Replace the stored amount with any value read, so a lower value reduces applied. |
+| **P22** | A `created` attempt whose creation outcome is unknown ends `failed` only when a list taken after its requested expiry, and less than seven days after it, shows no request with its identifier; at any earlier time, or when the list shows the request, it does not end `failed`, and while it is `created` no other attempt can be created for the obligation. | Treat any empty list as proof that the creation never happened, regardless of when the list was taken. |
 
 ### Coverage
 
