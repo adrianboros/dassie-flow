@@ -228,13 +228,24 @@ Lists incoming payments on a wallet address, newest first, a page at a time.
   carries it, paging through the provider's list itself); `cursor`; `limit` (1–100; Dassie's
   most per page is 100, default 20: *source* `resources.rs`, `MAX_PAGE_ITEMS`, `DEFAULT_PAGE_ITEMS`).
 - **Result:** `scope` (`own` or `all`, what the provider let this client see), `items` (observations
-  with `source: "list"`), `nextCursor` (or `null`).
+  with `source: "list"`), `nextCursor` (or `null`), and `providerTime`: the provider's own clock at
+  the moment it answered, or `null` (or absent) when the provider gives none. On Dassie the
+  adapter takes it from the HTTP `Date` header of the list response; it is **never** the adapter's
+  own clock (*decision*). Whether a Dassie node sends that header is *untested*: the node serves
+  HTTP with hyper's HTTP/1 server builder and does not switch its date header off (*source:*
+  `crates/dassie-node/src/http/mod.rs` line 174, `http1::Builder::new()`; no `auto_date_header` call
+  anywhere in `crates/`), and hyper's HTTP/1 server adds a `Date` header by default (*inference*
+  about the library, not checked against its source here). A front door between the adapter and
+  the node may set its own `Date`; that is still a clock on the provider's side, not the
+  orchestrator's, but it is the front door's (*inference*).
 - **Errors:** as for a read, plus `unsupported` when the capability is `none`.
 - **Uses and transitions:**
   1. **Resolving a lost creation** (after §5.1 returned `outcome: "unknown"`): list with the
      attempt's `attemptId`. One item → `created → open`, with that item's URL. More than one cannot
      happen if the adapter never replays (*inference*); if it does, the orchestrator keeps the
-     newest and records the others as unmatched (*decision*). **No item** → see §11, G1.
+     newest and records the others as unmatched (*decision*). **No item** → see §11, G1: the list
+     is judged by its `providerTime`; a result without one resolves nothing and the attempt stays
+     `created` (*decision*).
   2. **Unmatched receipts** (`money-rules.md` P19): items whose `attemptId` is `null` or names no
      attempt of the orchestrator are unmatched receipts of the collection that owns the wallet
      address. With `scope: "own"` only requests this client created are visible, so P19 is weakened
@@ -477,7 +488,8 @@ way against `adapter-contract.schema.json`.
 
 ## 11. What could not be mapped, and open questions
 
-- **G1 (resolved by the owner, 8 Dec: accepted as proposed; now in `money-rules.md` §4 and P22). A lost creation that is not found.** `money-rules.md` has `created → failed` only for a
+- **G1 (resolved by the owner, 8 Dec: accepted as proposed; now in `money-rules.md` §4 and P22; the
+  time source settled in review: the list result's `providerTime`, §5.3). A lost creation that is not found.** `money-rules.md` has `created → failed` only for a
   refused creation, and `created` has no other exit. After an unknown outcome, a list that finds no
   request with the `attemptId` is not a refusal. *Proposed* (needs the owner's or the rules'
   confirmation): treat it as `created → failed` when the list was taken **after the requested

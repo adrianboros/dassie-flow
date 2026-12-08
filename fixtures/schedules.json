@@ -354,10 +354,10 @@
           {
             "order": 2,
             "attempt": "at-camp-off-a-1",
-            "status": "completed",
+            "status": "receiving",
             "receivedAmount": "45000000000",
-            "requested": "45000000000",
-            "note": "Pays 45 against a 30 + 30 + 30 schedule: oldest first, the first instalment filled and half the second (P18)."
+            "requested": "90000000000",
+            "note": "The request asks for the whole outstanding 90 (P15); 45 arrives, applied oldest first: the first instalment filled and half the second (P18)."
           }
         ]
       }

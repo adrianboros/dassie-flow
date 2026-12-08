@@ -752,6 +752,17 @@
             ]
           }
         },
+        "providerTime": {
+          "description": "The provider's own clock at the moment it answered (on Dassie: the HTTP Date header of the list response, if sent), or null when the provider gives none. Never the adapter's clock.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "nextCursor": {
           "oneOf": [
             {

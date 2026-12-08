@@ -116,6 +116,18 @@ the network.
 | `case-close` | collection closes with 10 received; a higher read still counts; a new attempt is refused | P8 |
 | `case-excess` | a replacement completes, then a late read of 25 on the expired first attempt: applied 25, excess 25 | F1; P6, P7 |
 
+### Corrected by the domain gate (8 Dec 2026)
+
+Three fixtures disagreed with the rules or the adapter contract and were corrected
+(`harness/OPEN_QUESTIONS.md`, Q1, Q10, Q12; `evidence/s4-1d-gate.md`):
+
+- `case-two-guardians` asked for an `expiresAt` a week before its own `at`, which the contract
+  refuses; it is now a day after `at`.
+- `o-camp-off-a`'s read requested 45, an amount the rules never ask for; the request is now the
+  whole outstanding 90, of which 45 arrives (`receiving`), still filling 30 + 15 oldest first.
+- `case-excess` step 5 reported `expired` for a request that had received its whole amount, which
+  the contract reports as `completed`; it now says `completed`.
+
 ## Choices to challenge, and what is not covered
 
 - **A split's legs share one asset** (*design choice*). `money-rules.md` §1 gives a collection one

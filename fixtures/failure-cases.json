@@ -962,7 +962,7 @@
           "attempt": "z6-at1",
           "by": "m-z6-a",
           "requested": "25000000000",
-          "expiresAt": "2026-12-13T08:00:00Z",
+          "expiresAt": "2026-12-21T09:00:00Z",
           "expect": {
             "attempts": {
               "z6-at1": "open"
@@ -980,7 +980,7 @@
           "attempt": "z6-at2",
           "by": "m-z6-b",
           "requested": "25000000000",
-          "expiresAt": "2026-12-13T08:00:00Z",
+          "expiresAt": "2026-12-21T09:00:00Z",
           "expect": {
             "refused": {
               "namesAttempt": "z6-at1"
@@ -1161,7 +1161,7 @@
           "do": "observe",
           "at": "2026-12-10T14:00:00Z",
           "attempt": "z8-at1",
-          "status": "expired",
+          "status": "completed",
           "receivedAmount": "25000000000",
           "expect": {
             "attempts": {
