@@ -2,3 +2,10 @@
 
 The demo orchestrator: it seeds the fixtures, drives payments through the local Dassie network
 over Open Payments, and records what happened for the evidence and the network view.
+
+- [`orchestrator/`](orchestrator/): the orchestrator's domain as a Phoenix LiveView application
+  (collections, obligations, attempts, reconciliation, the provider behaviour and a mock adapter),
+  with a property test for each money rule. See its `README.md`.
+- [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md): what the rules leave open, and where the domain stops
+  short.
+- The `s2-1-…`, `s2-2-…`, `s3-1-…` and `s3-2-…` folders hold helpers of earlier network runs.

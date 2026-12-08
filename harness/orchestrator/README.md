@@ -1,0 +1,137 @@
+# Orchestrator (harness)
+
+A Phoenix LiveView application holding the domain of the demo orchestrator: collections,
+contribution obligations, payment attempts and settlement records, the state machines that move
+them, reconciliation from the receiving side, and a payment provider behaviour with a mock
+adapter. It implements [`../../notes/money-rules.md`](../../notes/money-rules.md) and the adapter
+contract [`../../notes/adapter-contract.md`](../../notes/adapter-contract.md), and seeds from
+[`../../fixtures/`](../../fixtures/). There are no screens yet beyond what Phoenix generates; no
+Open Payments client is wired in yet, and nothing here talks to a network.
+
+Questions the rules leave open, and where the code stops short of them:
+[`../OPEN_QUESTIONS.md`](../OPEN_QUESTIONS.md).
+
+## Running
+
+Elixir 1.20 / OTP 29 (the versions it was built with). From this folder:
+
+```sh
+mix deps.get
+mix test                              # the domain's tests, property tests included
+mix format --check-formatted
+mix compile --warnings-as-errors
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `lib/orchestrator/domain/collection.ex` | Collection: collector or legs, asset, schedule options, `draft → open → closed`, wallets fixed at open |
+| `lib/orchestrator/domain/contribution_obligation.ex` | ContributionObligation: lines, schedule, waivers, adjustments; stored `draft`, `open`, `cancelled` (`paid` is computed) |
+| `lib/orchestrator/domain/payment_attempt.ex` | PaymentAttempt: `created`, `open`, `receiving` (active); `complete`, `expired`, `failed` (terminal) |
+| `lib/orchestrator/domain/settlement_record.ex` | SettlementRecord: the receipt, one per incoming-payment URL, a level that never goes down; unmatched when no attempt claims it |
+| `lib/orchestrator/domain/observation.ex` | The contract's observation in Elixir types |
+| `lib/orchestrator/domain/schedule.ex` | Scheduled amounts from an option, the signup setting, oldest-first filling |
+| `lib/orchestrator/domain/totals.ex` | owed, received, applied, excess, outstanding, due now, progress: recomputed on every call |
+| `lib/orchestrator/domain/ledger.ex` | Every act as a pure function: the state machines, reconciliation, lost creations, payer signals, matching, reminders |
+| `lib/orchestrator/store.ex` | One process holding the ledger; each act is one atomic call |
+| `lib/orchestrator/payments.ex` | Acts that call the adapter: open, start an attempt, reconcile, resolve a lost creation, apply events, give up, remind |
+| `lib/orchestrator/provider.ex` | The adapter contract as a behaviour, with the contract's message envelopes |
+| `lib/orchestrator/provider/mock.ex` | A mock adapter with its own clock, for tests and fixture replays; keeps every message it sends and receives |
+| `lib/orchestrator/fixtures.ex` | Loads `fixtures/*.json` unchanged and seeds a ledger from them |
+| `lib/orchestrator/planted_fault.ex` | The planted-fault switch used by the property tests |
+
+## How the rules map onto the code
+
+Each statement is labelled: *source* (a file in this repository, by path), *design choice* (made
+here, open to challenge), or *runtime observation* (of this project's tests).
+
+- The four objects are those of `money-rules.md` §1, named `Collection → ContributionObligation →
+  PaymentAttempt → SettlementRecord`; "receipt" in the rules is `SettlementRecord` here (*design
+  choice*).
+- Nothing stores a total: `Totals` computes every amount from lines, waivers, adjustments and
+  receipts each time (*source:* `money-rules.md` §1).
+- The store is one process holding one immutable ledger; every act is a single call, so the
+  one-active-attempt check and the insert are one step (*source:* §4; the in-memory store is a
+  *design choice*, nothing is persisted yet).
+- An observation from any source (create, read, list or close result, or an observed event) is
+  applied by `Ledger.apply_observation/2` the same way (*source:* contract §8, §9).
+- The lost-creation rule (G1, decided 8 Dec) is `Ledger.resolve_lost_creation/4`, judged by the
+  list result's `providerTime` (contract §5.3; none means no resolution); a request closed
+  early makes its attempt `complete` (decided 8 Dec) through the `completed` status (*source:*
+  `money-rules.md` §4).
+- `open → failed` needs a recorded payer signal and a fresh `open` observation taken after it
+  (`Ledger.fail_attempt/3`); a `receiving` attempt is never failed (*source:* contract §9).
+- Expiry is learned only from the provider's report, never from the orchestrator's clock
+  (*source:* §4); the mock judges expiry on its own clock as the provider would.
+
+## Property tests and planted faults
+
+Every property P1–P22 of `money-rules.md` §6 has a StreamData property test under
+`test/orchestrator/properties/`, and for each a test that switches on its planted fault and
+requires the property test to fail. The faults are written next to the correct code with the
+`planted/2` macro (`lib/orchestrator/planted_fault.ex`), which compiles them in **only in the test
+environment** (`config :orchestrator, planted_faults: true` in `config/test.exs`); in dev and prod
+builds only the correct branch is compiled (*runtime observation:* in a prod build
+`PlantedFault.enabled?()` is false and the test-only `Ledger.insert_attempt_unchecked/4` does not
+exist).
+
+| Property | Test file | Planted fault (switch) |
+|---|---|---|
+| P1 | `reconciliation_test.exs` | add the read to the stored amount (`:p1_add_instead_of_set`) |
+| P2 | `reconciliation_test.exs` (also two concurrent workers) | key receipts by URL and read time (`:p2_key_by_url_and_time`) |
+| P3 | `reconciliation_test.exs` | mark paid on any receipt (`:p3_paid_on_any_receipt`); *or* outstanding as owed − requested (`:p3_outstanding_from_requested`) |
+| P4 | `attempts_test.exs` (N concurrent guardians) | check, then insert, as two store calls (`:p4_check_then_insert`) |
+| P5 | `attempts_test.exs` (through the mock) | delete the attempt on expiry (`:p5_delete_on_expiry`); *or* create the incoming payment before the attempt row (`:p5_create_before_row`) |
+| P6 | `reconciliation_test.exs` | skip reads of terminal attempts (`:p6_skip_terminal`) |
+| P7 | `reconciliation_test.exs` | no cap on applied (`:p7_no_cap`) |
+| P8 | `attempts_test.exs` | refuse creation when overdue (`:p8_refuse_when_overdue`); *or* stop reconciling closed collections (`:p8_stop_reconciling_closed`) |
+| P9 | `collections_test.exs` | match receipts by amount and time (`:p9_match_by_amount_and_time`) |
+| P10 | `obligations_test.exs` | prepend a signup instalment (`:p10_prepend_signup_instalment`); for waivers, reduce the earliest amounts (`:p10_waiver_reduces_earliest`) |
+| P11 | `collections_test.exs` | apply a leg's receipt to every leg (`:p11_leg_receipt_to_whole_obligation`) |
+| P12 | `collections_test.exs` | count pledges as progress (`:p12_pledges_as_progress`); *or* close at the target (`:p12_close_at_target`) |
+| P13 | `obligations_test.exs` | paid only if owed > 0 (`:p13_paid_needs_owed`); *or* a waiver as a receipt (`:p13_waiver_as_receipt`) |
+| P14 | `collections_test.exs` | change the collector of an open collection (`:p14_collector_change_after_open`) |
+| P15 | `attempts_test.exs` | request owed on every attempt (`:p15_request_owed`) |
+| P16 | `obligations_test.exs` | cache applied at the first receipt (`:p16_cache_applied`) |
+| P17 | `obligations_test.exs` | edit lines after issue without a record (`:p17_edit_after_issue`) |
+| P18 | `obligations_test.exs` | fill the newest scheduled amount first (`:p18_fill_newest_first`) |
+| P19 | `reconciliation_test.exs` | drop receipts no attempt claims (`:p19_drop_unmatched`) |
+| P20 | `obligations_test.exs` (through the mock) | send from the list computed when shown (`:p20_send_from_shown_list`) |
+| P21 | `reconciliation_test.exs` | replace with any value read (`:p21_replace_with_any_value`) |
+| P22 | `attempts_test.exs` | any empty list proves non-creation (`:p22_any_empty_list_fails`) |
+
+Every fault §6 lists is planted, the alternatives ("*Or:*") included. A planted fault counts as
+caught only when an **assertion** of its property test fails; a test that crashes for another
+reason does not count (`Test.Model.assert_fault_caught/2`). Several properties also check that
+their generated cases reach the states that matter (`Test.Model.assert_reached/2`), for example
+that P22's lists fall before, inside and after the window, and that P13 reaches an unpaid
+obligation waived to zero.
+
+To plant one fault for the whole suite and see every test that catches it:
+
+```sh
+PLANTED_FAULT=p7_no_cap mix test
+```
+
+The owner's decisions of 8 Dec are tested in `test/orchestrator/owner_decisions_test.exs`, the
+failure cases F1, F3 and F4 end to end in `test/orchestrator/failure_cases_test.exs`, and the
+domain gate's own faults in `test/orchestrator/gate_test.exs`.
+
+## The adapter contract
+
+`Orchestrator.Provider` has one callback per operation of the contract, each taking the
+contract's `input` and returning `{:ok, output}` or `{:error, error}` in the contract's JSON shape,
+plus `drain_events/1` for the event queue (*source:* contract §2). `test/orchestrator/adapter_schema_test.exs`
+validates every message the mock produces against `notes/adapter-contract.schema.json` with JSV
+(draft 2020-12, formats asserted), after checking that the validator accepts the contract's 33
+examples and rejects its 7 invalid ones: a worked scenario covering all ten operations, every
+observation status and every event type, and a property test over random operation sequences.
+
+## The fixtures
+
+`Orchestrator.Fixtures` reads `fixtures/*.json` as they are. `test/orchestrator/fixtures_test.exs`
+seeds all 87 obligations, checks that the schedule rule rebuilds every fixture schedule, replays
+the trip, the split and the fundraiser through the mock to their expected totals, replays all
+eight scripted failure cases step by step, and replays the winter-camp reads of `schedules.json`
+(two fixtures corrected by the domain gate: Q1 and Q10 in `../OPEN_QUESTIONS.md`).
