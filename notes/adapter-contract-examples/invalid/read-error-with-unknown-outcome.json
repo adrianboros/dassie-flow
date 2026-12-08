@@ -1,0 +1,12 @@
+{
+  "contract": "adapter/1",
+  "kind": "error",
+  "requestId": "x-3",
+  "operation": "readReceivingRequest",
+  "error": {
+    "code": "transport",
+    "outcome": "unknown",
+    "retriable": true,
+    "message": "timeout"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "contract": "adapter/1",
+  "kind": "request",
+  "requestId": "r-009",
+  "operation": "submitPayment",
+  "input": {
+    "authorisationId": "auth-0001",
+    "maxDebitAmount": {
+      "value": "25000000000",
+      "assetCode": "USD",
+      "assetScale": 9
+    }
+  }
+}

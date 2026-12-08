@@ -1,0 +1,10 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-023",
+  "operation": "cancelAuthorisation",
+  "output": {
+    "authorisationId": "auth-0003",
+    "cancelled": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "contract": "adapter/1",
+  "kind": "request",
+  "requestId": "r-019",
+  "operation": "closeReceivingRequest",
+  "input": {
+    "url": "https://d6.localhost:26006/incoming-payments/01JF3P5Q6R7S8T9V0W1X2Y3Z4A",
+    "attemptId": "att-0003"
+  }
+}

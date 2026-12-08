@@ -1,0 +1,13 @@
+{
+  "contract": "adapter/1",
+  "kind": "error",
+  "requestId": "x-7",
+  "operation": "createReceivingRequest",
+  "error": {
+    "code": "rate_limited",
+    "outcome": "unknown",
+    "retriable": true,
+    "httpStatus": 429,
+    "message": "slow down"
+  }
+}

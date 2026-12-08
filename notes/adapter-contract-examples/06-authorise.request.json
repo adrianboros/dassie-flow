@@ -1,0 +1,17 @@
+{
+  "contract": "adapter/1",
+  "kind": "request",
+  "requestId": "r-006",
+  "operation": "authorisePayment",
+  "input": {
+    "attemptId": "att-0001",
+    "payerWalletAddress": "https://d8.localhost:26008/pay/dsusd",
+    "receivingRequestUrl": "https://d6.localhost:26006/incoming-payments/01JF3K7Q8W2N4M6P0R1S2T3V4X",
+    "receiveAmount": {
+      "value": "25000000000",
+      "assetCode": "USD",
+      "assetScale": 9
+    },
+    "finishUri": "http://localhost:4000/attempts/att-0001/consent-finished"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-001",
+  "operation": "getCapabilities",
+  "output": {
+    "capabilities": {
+      "provider": "dassie",
+      "maxExpirySeconds": 604800,
+      "defaultExpirySeconds": 86400,
+      "list": "own",
+      "close": true,
+      "cancelAuthorisation": true,
+      "metadataMaxBytes": 4096,
+      "expirySignal": "provider_signal",
+      "payerApproval": "redirect"
+    }
+  }
+}

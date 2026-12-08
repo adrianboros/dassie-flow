@@ -1,0 +1,13 @@
+{
+  "contract": "adapter/1",
+  "kind": "event",
+  "eventId": "e-007",
+  "event": "payer.consentRequired",
+  "occurredAt": "2026-12-08T09:01:00Z",
+  "data": {
+    "attemptId": "att-0001",
+    "authorisationId": "auth-0001",
+    "interactionUrl": "https://d8.localhost:26008/gnap/interact/7f3a/9c1d",
+    "consentExpiresAt": "2026-12-08T09:11:00Z"
+  }
+}

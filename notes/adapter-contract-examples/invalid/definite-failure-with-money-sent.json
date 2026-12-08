@@ -1,0 +1,33 @@
+{
+  "contract": "adapter/1",
+  "kind": "event",
+  "eventId": "x-2",
+  "event": "payer.paymentChanged",
+  "occurredAt": "2026-12-08T09:13:00Z",
+  "data": {
+    "attemptId": "att-0001",
+    "authorisationId": "auth-0001",
+    "payerOutcome": "definite_failure",
+    "outgoingPayment": {
+      "url": "https://d8.localhost:26008/outgoing-payments/5b2d",
+      "receiver": "https://d6.localhost:26006/incoming-payments/01JF3K7Q8W2N4M6P0R1S2T3V4X",
+      "state": "failed",
+      "debitAmount": {
+        "value": "25000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "receiveAmount": {
+        "value": "25000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "sentAmount": {
+        "value": "10000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "observedAt": "2026-12-08T09:13:00Z"
+    }
+  }
+}

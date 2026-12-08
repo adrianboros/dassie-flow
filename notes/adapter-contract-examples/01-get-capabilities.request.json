@@ -1,0 +1,9 @@
+{
+  "contract": "adapter/1",
+  "kind": "request",
+  "requestId": "r-001",
+  "operation": "getCapabilities",
+  "input": {
+    "walletAddress": "https://d6.localhost:26006/pay/dsusd"
+  }
+}

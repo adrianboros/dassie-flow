@@ -1,0 +1,10 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-008",
+  "operation": "continueAuthorisation",
+  "output": {
+    "authorisationId": "auth-0001",
+    "status": "approved"
+  }
+}

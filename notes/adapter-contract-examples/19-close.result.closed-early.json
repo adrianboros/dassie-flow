@@ -1,0 +1,31 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-019",
+  "operation": "closeReceivingRequest",
+  "output": {
+    "observation": {
+      "walletAddress": "https://d6.localhost:26006/pay/dsusd",
+      "completed": true,
+      "completion": "closed_early",
+      "expiresAt": "2026-12-09T09:00:00Z",
+      "createdAt": "2026-12-08T09:00:00Z",
+      "expiryBasis": "provider_signal",
+      "url": "https://d6.localhost:26006/incoming-payments/01JF3P5Q6R7S8T9V0W1X2Y3Z4A",
+      "status": "completed",
+      "observedAt": "2026-12-08T09:31:00Z",
+      "attemptId": "att-0003",
+      "incomingAmount": {
+        "value": "25000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "receivedAmount": {
+        "value": "0",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "source": "close"
+    }
+  }
+}

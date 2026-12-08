@@ -1,0 +1,16 @@
+{
+  "contract": "adapter/1",
+  "kind": "request",
+  "requestId": "r-014",
+  "operation": "createReceivingRequest",
+  "input": {
+    "attemptId": "att-0002",
+    "walletAddress": "https://d6.localhost:26006/pay/dsusd",
+    "incomingAmount": {
+      "value": "15000000000",
+      "assetCode": "USD",
+      "assetScale": 9
+    },
+    "expiresAt": "2026-12-10T09:00:00Z"
+  }
+}

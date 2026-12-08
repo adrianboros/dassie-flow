@@ -1,0 +1,11 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-005b",
+  "operation": "listReceivingRequests",
+  "output": {
+    "scope": "own",
+    "nextCursor": null,
+    "items": []
+  }
+}

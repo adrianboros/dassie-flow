@@ -1,0 +1,12 @@
+{
+  "contract": "adapter/1",
+  "kind": "event",
+  "eventId": "e-016",
+  "event": "payer.authorisationChanged",
+  "occurredAt": "2026-12-08T09:21:00Z",
+  "data": {
+    "attemptId": "att-0003",
+    "authorisationId": "auth-0003",
+    "status": "lapsed"
+  }
+}

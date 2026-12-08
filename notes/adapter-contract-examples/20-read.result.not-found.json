@@ -1,0 +1,13 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-020",
+  "operation": "readReceivingRequest",
+  "output": {
+    "observation": {
+      "url": "https://d6.localhost:26006/incoming-payments/01JF0000000000000000000000",
+      "status": "not_found",
+      "observedAt": "2026-12-16T09:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "contract": "adapter/1",
+  "kind": "request",
+  "requestId": "r-005",
+  "operation": "listReceivingRequests",
+  "input": {
+    "walletAddress": "https://d6.localhost:26006/pay/dsusd",
+    "attemptId": "att-0003",
+    "limit": 20
+  }
+}

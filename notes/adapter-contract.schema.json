@@ -1,0 +1,1504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dassie-flow:adapter-contract:1",
+  "title": "Payment provider adapter contract, version 1",
+  "description": "Every message that crosses the adapter boundary: requests (operation inputs), results, errors and events. Read with adapter-contract.md, which is normative where this schema cannot say enough.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Request"
+    },
+    {
+      "$ref": "#/$defs/Result"
+    },
+    {
+      "$ref": "#/$defs/Error"
+    },
+    {
+      "$ref": "#/$defs/Event"
+    }
+  ],
+  "$defs": {
+    "ContractVersion": {
+      "const": "adapter/1"
+    },
+    "Id": {
+      "description": "An opaque identifier chosen by the caller (attempt, request, event). Never personal data.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "Url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Amount": {
+      "description": "An Open Payments amount: an integer count of the asset's smallest unit, as a decimal string.",
+      "type": "object",
+      "required": [
+        "value",
+        "assetCode",
+        "assetScale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,38})$"
+        },
+        "assetCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "assetScale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      }
+    },
+    "PositiveAmount": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Amount"
+        },
+        {
+          "properties": {
+            "value": {
+              "not": {
+                "const": "0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Operation": {
+      "enum": [
+        "getCapabilities",
+        "createReceivingRequest",
+        "readReceivingRequest",
+        "listReceivingRequests",
+        "closeReceivingRequest",
+        "authorisePayment",
+        "continueAuthorisation",
+        "submitPayment",
+        "readPayment",
+        "cancelAuthorisation"
+      ]
+    },
+    "Capabilities": {
+      "type": "object",
+      "required": [
+        "provider",
+        "maxExpirySeconds",
+        "defaultExpirySeconds",
+        "list",
+        "close",
+        "cancelAuthorisation",
+        "metadataMaxBytes",
+        "expirySignal",
+        "payerApproval"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "maxExpirySeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "defaultExpirySeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "list": {
+          "description": "Which receiving requests listReceivingRequests can see: none, those this client created, or all on the wallet address.",
+          "enum": [
+            "none",
+            "own",
+            "all"
+          ]
+        },
+        "close": {
+          "type": "boolean"
+        },
+        "cancelAuthorisation": {
+          "type": "boolean"
+        },
+        "metadataMaxBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expirySignal": {
+          "description": "How the adapter learns that the provider considers a request expired: a signal in the provider's answer, the provider's clock (HTTP Date), or not at all.",
+          "enum": [
+            "provider_signal",
+            "provider_clock",
+            "none"
+          ]
+        },
+        "payerApproval": {
+          "description": "How a payer approves: a redirect to an interaction page, or only in the payer's own wallet outside the protocol.",
+          "enum": [
+            "redirect",
+            "wallet_only"
+          ]
+        }
+      }
+    },
+    "Observation": {
+      "description": "What the provider reported about one receiving request (an Open Payments incoming payment) at one moment.",
+      "type": "object",
+      "required": [
+        "url",
+        "status",
+        "observedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/Url"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "receiving",
+            "completed",
+            "expired",
+            "not_found"
+          ]
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "walletAddress": {
+          "$ref": "#/$defs/Url"
+        },
+        "attemptId": {
+          "description": "The attemptId read back from the request's metadata, or null if it carries none (a request this client did not create through the contract).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "incomingAmount": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Amount"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receivedAmount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "completion": {
+          "description": "Why a completed request is completed: received reached incomingAmount, or it was completed early (by a client, the owner, or the provider closing it to make room).",
+          "oneOf": [
+            {
+              "enum": [
+                "reached_amount",
+                "closed_early"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expiresAt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiryBasis": {
+          "description": "What the status's expired/not-expired judgment rests on. Never the adapter's or orchestrator's own clock.",
+          "enum": [
+            "provider_signal",
+            "provider_clock",
+            "none"
+          ]
+        },
+        "source": {
+          "description": "Which operation produced the observation.",
+          "enum": [
+            "create",
+            "read",
+            "list",
+            "close"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_found"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "receivedAmount": false,
+              "incomingAmount": false,
+              "completed": false,
+              "completion": false
+            }
+          },
+          "else": {
+            "required": [
+              "walletAddress",
+              "attemptId",
+              "incomingAmount",
+              "receivedAmount",
+              "completed",
+              "completion",
+              "expiresAt",
+              "createdAt",
+              "expiryBasis",
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completion": {
+                "enum": [
+                  "reached_amount",
+                  "closed_early"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "open",
+                  "receiving",
+                  "expired"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completed": {
+                "const": false
+              },
+              "completion": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "open"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "receivedAmount": {
+                "properties": {
+                  "value": {
+                    "const": "0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "receiving"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "receivedAmount": {
+                "properties": {
+                  "value": {
+                    "not": {
+                      "const": "0"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "expired"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expiryBasis": {
+                "enum": [
+                  "provider_signal",
+                  "provider_clock"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "OutgoingPayment": {
+      "description": "What the payer's provider reported about one outgoing payment. Diagnostic only: it never credits anything.",
+      "type": "object",
+      "required": [
+        "url",
+        "receiver",
+        "state",
+        "debitAmount",
+        "receiveAmount",
+        "sentAmount",
+        "observedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/Url"
+        },
+        "receiver": {
+          "$ref": "#/$defs/Url"
+        },
+        "state": {
+          "description": "sending: not finished; sent: finished having sent the receive amount; failed: finished short, as the provider reports it.",
+          "enum": [
+            "sending",
+            "sent",
+            "failed"
+          ]
+        },
+        "debitAmount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "receiveAmount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "sentAmount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "Input.getCapabilities": {
+      "type": "object",
+      "required": [
+        "walletAddress"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "walletAddress": {
+          "$ref": "#/$defs/Url"
+        }
+      }
+    },
+    "Input.createReceivingRequest": {
+      "type": "object",
+      "required": [
+        "attemptId",
+        "walletAddress",
+        "incomingAmount",
+        "expiresAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/$defs/Id"
+        },
+        "walletAddress": {
+          "$ref": "#/$defs/Url"
+        },
+        "incomingAmount": {
+          "$ref": "#/$defs/PositiveAmount"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "Input.readReceivingRequest": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/Url"
+        },
+        "attemptId": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Input.listReceivingRequests": {
+      "type": "object",
+      "required": [
+        "walletAddress"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "walletAddress": {
+          "$ref": "#/$defs/Url"
+        },
+        "attemptId": {
+          "$ref": "#/$defs/Id"
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "Input.closeReceivingRequest": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/Url"
+        },
+        "attemptId": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Input.authorisePayment": {
+      "type": "object",
+      "required": [
+        "attemptId",
+        "payerWalletAddress",
+        "receivingRequestUrl",
+        "receiveAmount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/$defs/Id"
+        },
+        "payerWalletAddress": {
+          "$ref": "#/$defs/Url"
+        },
+        "receivingRequestUrl": {
+          "$ref": "#/$defs/Url"
+        },
+        "receiveAmount": {
+          "$ref": "#/$defs/PositiveAmount"
+        },
+        "finishUri": {
+          "$ref": "#/$defs/Url"
+        }
+      }
+    },
+    "Input.continueAuthorisation": {
+      "type": "object",
+      "required": [
+        "authorisationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "interactRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "dependentRequired": {
+        "interactRef": [
+          "hash"
+        ],
+        "hash": [
+          "interactRef"
+        ]
+      }
+    },
+    "Input.submitPayment": {
+      "type": "object",
+      "required": [
+        "authorisationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "maxDebitAmount": {
+          "$ref": "#/$defs/PositiveAmount"
+        }
+      }
+    },
+    "Input.readPayment": {
+      "type": "object",
+      "required": [
+        "url",
+        "authorisationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/Url"
+        },
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Input.cancelAuthorisation": {
+      "type": "object",
+      "required": [
+        "authorisationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Output.getCapabilities": {
+      "type": "object",
+      "required": [
+        "capabilities"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "$ref": "#/$defs/Capabilities"
+        }
+      }
+    },
+    "Output.createReceivingRequest": {
+      "type": "object",
+      "required": [
+        "observation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Observation"
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "open"
+                },
+                "source": {
+                  "const": "create"
+                }
+              },
+              "required": [
+                "attemptId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Output.readReceivingRequest": {
+      "type": "object",
+      "required": [
+        "observation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Observation"
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "not": {
+                      "const": "not_found"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source": {
+                    "const": "read"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Output.listReceivingRequests": {
+      "type": "object",
+      "required": [
+        "scope",
+        "items",
+        "nextCursor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "own",
+            "all"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Observation"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "not": {
+                      "const": "not_found"
+                    }
+                  },
+                  "source": {
+                    "const": "list"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Output.closeReceivingRequest": {
+      "type": "object",
+      "required": [
+        "observation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Observation"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "completed",
+                    "expired"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Output.authorisePayment": {
+      "type": "object",
+      "required": [
+        "authorisationId",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "consent_required"
+          ]
+        },
+        "interactionUrl": {
+          "$ref": "#/$defs/Url"
+        },
+        "consentExpiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "consent_required"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "interactionUrl"
+        ]
+      },
+      "else": {
+        "properties": {
+          "interactionUrl": false,
+          "consentExpiresAt": false
+        }
+      }
+    },
+    "Output.continueAuthorisation": {
+      "type": "object",
+      "required": [
+        "authorisationId",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "pending"
+          ]
+        },
+        "retryAfterSeconds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Output.submitPayment": {
+      "type": "object",
+      "required": [
+        "outgoingPayment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outgoingPayment": {
+          "$ref": "#/$defs/OutgoingPayment"
+        }
+      }
+    },
+    "Output.readPayment": {
+      "type": "object",
+      "required": [
+        "outgoingPayment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outgoingPayment": {
+          "$ref": "#/$defs/OutgoingPayment"
+        }
+      }
+    },
+    "Output.cancelAuthorisation": {
+      "type": "object",
+      "required": [
+        "authorisationId",
+        "cancelled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorisationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "cancelled": {
+          "const": true
+        }
+      }
+    },
+    "RequestEnvelope": {
+      "type": "object",
+      "required": [
+        "contract",
+        "kind",
+        "requestId",
+        "operation",
+        "input"
+      ],
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/ContractVersion"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        },
+        "input": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Request": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RequestEnvelope"
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "operation": {
+              "const": "getCapabilities"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.getCapabilities"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "createReceivingRequest"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.createReceivingRequest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "readReceivingRequest"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.readReceivingRequest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "listReceivingRequests"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.listReceivingRequests"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "closeReceivingRequest"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.closeReceivingRequest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "authorisePayment"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.authorisePayment"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "continueAuthorisation"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.continueAuthorisation"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "submitPayment"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.submitPayment"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "readPayment"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.readPayment"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "cancelAuthorisation"
+            },
+            "input": {
+              "$ref": "#/$defs/Input.cancelAuthorisation"
+            }
+          }
+        }
+      ]
+    },
+    "ResultEnvelope": {
+      "type": "object",
+      "required": [
+        "contract",
+        "kind",
+        "requestId",
+        "operation",
+        "output"
+      ],
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/ContractVersion"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        },
+        "output": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Result": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResultEnvelope"
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "operation": {
+              "const": "getCapabilities"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.getCapabilities"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "createReceivingRequest"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.createReceivingRequest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "readReceivingRequest"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.readReceivingRequest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "listReceivingRequests"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.listReceivingRequests"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "closeReceivingRequest"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.closeReceivingRequest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "authorisePayment"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.authorisePayment"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "continueAuthorisation"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.continueAuthorisation"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "submitPayment"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.submitPayment"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "readPayment"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.readPayment"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "cancelAuthorisation"
+            },
+            "output": {
+              "$ref": "#/$defs/Output.cancelAuthorisation"
+            }
+          }
+        }
+      ]
+    },
+    "ErrorCode": {
+      "enum": [
+        "invalid_input",
+        "expiry_out_of_range",
+        "wallet_address_unknown",
+        "access_denied",
+        "rate_limited",
+        "unavailable",
+        "not_found",
+        "consent_denied",
+        "consent_lapsed",
+        "quote_exceeds_limit",
+        "unsupported",
+        "transport",
+        "protocol",
+        "provider_internal"
+      ]
+    },
+    "Error": {
+      "type": "object",
+      "required": [
+        "contract",
+        "kind",
+        "requestId",
+        "operation",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/ContractVersion"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "outcome",
+            "retriable",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ErrorCode"
+            },
+            "outcome": {
+              "description": "none: the provider changed nothing; unknown: a mutation may or may not have taken effect, and must be resolved by a read or list before anything else is decided.",
+              "enum": [
+                "none",
+                "unknown"
+              ]
+            },
+            "retriable": {
+              "type": "boolean"
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "httpStatus": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            "providerCode": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "retryAfterSeconds": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "transport",
+                      "protocol",
+                      "provider_internal",
+                      "unavailable"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "outcome": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "getCapabilities",
+                  "readReceivingRequest",
+                  "listReceivingRequests",
+                  "readPayment"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "properties": {
+                  "outcome": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "EventEnvelope": {
+      "type": "object",
+      "required": [
+        "contract",
+        "kind",
+        "eventId",
+        "event",
+        "occurredAt",
+        "data"
+      ],
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/ContractVersion"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "eventId": {
+          "$ref": "#/$defs/Id"
+        },
+        "event": {
+          "enum": [
+            "receivingRequest.observed",
+            "payer.consentRequired",
+            "payer.authorisationChanged",
+            "payer.paymentChanged"
+          ]
+        },
+        "occurredAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Event": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EventEnvelope"
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "event": {
+              "const": "receivingRequest.observed"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "observation"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "observation": {
+                  "$ref": "#/$defs/Observation"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "payer.consentRequired"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "attemptId",
+                "authorisationId",
+                "interactionUrl"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "attemptId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "authorisationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "interactionUrl": {
+                  "$ref": "#/$defs/Url"
+                },
+                "consentExpiresAt": {
+                  "$ref": "#/$defs/Timestamp"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "payer.authorisationChanged"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "attemptId",
+                "authorisationId",
+                "status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "attemptId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "authorisationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "status": {
+                  "enum": [
+                    "approved",
+                    "denied",
+                    "lapsed",
+                    "cancelled"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "payer.paymentChanged"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "attemptId",
+                "authorisationId",
+                "outgoingPayment",
+                "payerOutcome"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "attemptId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "authorisationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "outgoingPayment": {
+                  "$ref": "#/$defs/OutgoingPayment"
+                },
+                "payerOutcome": {
+                  "description": "definite_failure: the payer's provider says the payment ended having sent nothing. Anything else is in_progress, sent or unknown.",
+                  "enum": [
+                    "in_progress",
+                    "sent",
+                    "definite_failure",
+                    "unknown"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "payerOutcome": {
+                        "const": "definite_failure"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "outgoingPayment": {
+                        "properties": {
+                          "state": {
+                            "const": "failed"
+                          },
+                          "sentAmount": {
+                            "properties": {
+                              "value": {
+                                "const": "0"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

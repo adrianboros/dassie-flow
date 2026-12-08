@@ -1,0 +1,13 @@
+{
+  "contract": "adapter/1",
+  "kind": "error",
+  "requestId": "r-022",
+  "operation": "readReceivingRequest",
+  "error": {
+    "code": "access_denied",
+    "outcome": "none",
+    "retriable": false,
+    "httpStatus": 403,
+    "message": "the grant does not reach this incoming payment"
+  }
+}

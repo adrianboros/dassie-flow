@@ -1,0 +1,13 @@
+{
+  "contract": "adapter/1",
+  "kind": "error",
+  "requestId": "r-017",
+  "operation": "continueAuthorisation",
+  "error": {
+    "code": "consent_denied",
+    "outcome": "none",
+    "retriable": false,
+    "httpStatus": 401,
+    "message": "the owner rejected the grant"
+  }
+}

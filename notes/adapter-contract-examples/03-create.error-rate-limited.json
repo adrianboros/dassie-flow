@@ -1,0 +1,14 @@
+{
+  "contract": "adapter/1",
+  "kind": "error",
+  "requestId": "r-003",
+  "operation": "createReceivingRequest",
+  "error": {
+    "code": "rate_limited",
+    "outcome": "none",
+    "retriable": true,
+    "httpStatus": 429,
+    "providerCode": "too_many_requests",
+    "message": "slow down"
+  }
+}

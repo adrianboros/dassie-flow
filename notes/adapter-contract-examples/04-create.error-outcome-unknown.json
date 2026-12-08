@@ -1,0 +1,12 @@
+{
+  "contract": "adapter/1",
+  "kind": "error",
+  "requestId": "r-004",
+  "operation": "createReceivingRequest",
+  "error": {
+    "code": "transport",
+    "outcome": "unknown",
+    "retriable": false,
+    "message": "timed out after the request was sent"
+  }
+}

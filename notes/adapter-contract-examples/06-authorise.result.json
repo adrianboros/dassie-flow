@@ -1,0 +1,12 @@
+{
+  "contract": "adapter/1",
+  "kind": "result",
+  "requestId": "r-006",
+  "operation": "authorisePayment",
+  "output": {
+    "authorisationId": "auth-0001",
+    "status": "consent_required",
+    "interactionUrl": "https://d8.localhost:26008/gnap/interact/7f3a/9c1d",
+    "consentExpiresAt": "2026-12-08T09:11:00Z"
+  }
+}
