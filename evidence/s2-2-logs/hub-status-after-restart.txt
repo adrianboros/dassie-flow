@@ -1,0 +1,6 @@
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 1
+  Peers        eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99997 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 97.32498 XRP, in sync; 4 of 4 validators answering

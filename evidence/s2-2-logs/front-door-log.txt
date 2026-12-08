@@ -1,0 +1,17 @@
+core node ID:       4lhg2yuwje6ai2ly6suw42foizfxpkbrigaowiy
+periphery node ID:  flk53ojegpu3gomxs7iuakthij45fwlowlswjcy
+front door entry:   {"id":"m4rbwbtoykbef65uioqtjfi5vv4xlcwnwv4tuka","publicKey":"1Q55IKNyT-rkUGZeGFLAK2Edn-Fagwiw89dJ6uSL5sE","slhDsaPublicKey":"97ytD4lbLZkY0HpfWDjffcMPiPy706Lzr7a32tjN320","url":"https://localhost:18870"}
+name through door:  flk53ojegpu3gomxs7iuakthij45fwlowlswjcy.front-door.test
+GET https://flk53ojegpu3gomxs7iuakthij45fwlowlswjcy.front-door.test/.well-known/pay -> 200
+{"id":"https://flk53ojegpu3gomxs7iuakthij45fwlowlswjcy.front-door.test/.well-known/pay","publicName":"d2","assetCode":"USD","assetScale":9,"authServer":"https://flk53ojegpu3gomxs7iuakthij45fwlowlswjcy.front-door.test/gnap","resourceServer":"https://flk53ojegpu3gomxs7iuakthij45fwlowlswjcy.front-door.test","dassie":{"nodeId":"flk53ojegpu3gomxs7iuakthij45fwlowlswjcy"}}
+GET https://nosuchnode.front-door.test/.well-known/pay -> 404
+---- log lines (front door and periphery node; others omitted)
+[front-door]  INFO dassie::front_door: nodes name this front door as their relay with DASSIE_RELAY='{"id":"m4rbwbtoykbef65uioqtjfi5vv4xlcwnwv4tuka","publicKey":"1Q55IKNyT-rkUGZeGFLAK2Edn-Fagwiw89dJ6uSL5sE","slhDsaPublicKey":"97ytD4lbLZkY0HpfWDjffcMPiPy706Lzr7a32tjN320","url":"https://localhost:18870"}'
+[front-door]  INFO dassie::front_door: front door serving domain=front-door.test
+[front-door]  WARN dassie::front_door: no bootstrap nodes: no names are served (set DASSIE_BOOTSTRAP_NODES)
+[front-door] DEBUG dassie::front_door: no answer from the node node=flk53ojegpu3gomxs7iuakthij45fwlowlswjcy missed=NotConnected
+[front-door] DEBUG dassie::front_door: no answer from the node node=flk53ojegpu3gomxs7iuakthij45fwlowlswjcy missed=NotConnected
+[front-door] DEBUG dassie::front_door: no answer from the node node=flk53ojegpu3gomxs7iuakthij45fwlowlswjcy missed=NotConnected
+[front-door] DEBUG dassie::front_door: no answer from the node node=flk53ojegpu3gomxs7iuakthij45fwlowlswjcy missed=NotConnected
+[d2]  INFO dassie::peer: connected to the chosen relay relay=m4rbwbtoykbef65uioqtjfi5vv4xlcwnwv4tuka
+[d2] DEBUG dassie::http: serving a relayed stream client=m4rbwbtoykbef65uioqtjfi5vv4xlcwnwv4tuka relay=127.0.0.1:18870

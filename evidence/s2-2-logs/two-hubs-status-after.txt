@@ -1,0 +1,75 @@
+== d5
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.6125 XRP, owes the node 0.037499952 XRP
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.661324 XRP, owes the node 0.186088442 XRP
+  Balances     997.748508394 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 95.348518394 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 94.17493 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 45 Prepares: 37 forwarded, 8 answered at once
+               27 fulfilled, 3 rejected, 7 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 615 requests, 2 failed, 0 dropped; refused 0 inbound
+               link states 33 accepted, 0 dropped
+               2 peerings begun, 0 ended; 0 answers dropped
+               settlements 6 delivered, 2 applied, 0 again, 2 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+== d6
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 3
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed; hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, the node owes 0.186088442 XRP
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.816725 USD, owes the node 0.185672238 USD
+  Balances     1001.051311558 XRP
+               99.532946238 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 98.651341558 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.132946238 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 97.701106 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 6, 95.997274 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26006
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 16 Prepares: 15 forwarded, 1 answered at once
+               14 fulfilled, 1 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 448 requests, 1 failed, 0 dropped; refused 0 inbound
+== d7
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 3
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, the node owes 0.037499952 XRP
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed; hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.572494 USD, owes the node 0.097493762 USD
+  Balances     1001.199900048 XRP
+               99.466973762 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 98.799930048 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.066973762 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 6, 97.74993 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 7, 96.01948 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26007
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 14 Prepares: 14 forwarded, 0 answered at once
+               13 fulfilled, 1 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 446 requests, 1 failed, 0 dropped; refused 0 inbound
+== d8
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-dsusd, credit 0.475 USD, the node owes 0.097493762 USD
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.475 USD, the node owes 0.185672238 USD
+  Balances     999.99998 XRP
+               100.99994 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 98.59994 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 5, 97.493887 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26008
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 29 Prepares: 29 forwarded, 0 answered at once
+               27 fulfilled, 2 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 607 requests, 1 failed, 0 dropped; refused 0 inbound
+               link states 32 accepted, 0 dropped
+               2 peerings begun, 0 ended; 0 answers dropped
+               settlements 2 delivered, 4 applied, 0 again, 4 requested; 0 channels closed

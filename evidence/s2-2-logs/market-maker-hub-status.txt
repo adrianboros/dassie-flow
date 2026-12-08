@@ -1,0 +1,19 @@
+Settlement hub hub-xrpl-testnet-xrp
+  ID           0e7a3590e8d3907ae9ffcba850b44c4928368977f278d36eca7dc4dca0e2bdc0
+  Account      account 5, 97.32498 XRP, in sync; 4 of 4 validators answering
+  Balance      97.32498 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         97.79998 XRP covers its 1 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 XRP to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6), its share 1.1 XRP
+  Taking       0.475 XRP from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6)
+
+Settlement hub hub-xrpl-testnet-dsusd
+  ID           7b3bb9937de3eddc825d6f65c5a15af862c97482afc277fa6a2da51710fea911
+  Account      account 5, 22.32498 DSUSD, in sync; 4 of 4 validators answering
+  Balance      22.32498 DSUSD spendable, 2 DSUSD reserve
+  Moved        25 DSUSD deposited, 0 DSUSD withdrawn, 0 DSUSD came back
+  Keeps        near 100 DSUSD, the default (`dassie hub target hub-xrpl-testnet-dsusd <amount>` sets yours): between 90 DSUSD and 110 DSUSD, what is beyond going to your own account; the node moves funds by itself
+  Pool         22.79998 DSUSD covers its 1 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 DSUSD to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6), its share 1.1 DSUSD
+  Taking       0.475 DSUSD from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6)

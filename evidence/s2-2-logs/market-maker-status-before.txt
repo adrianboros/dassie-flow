@@ -1,0 +1,42 @@
+== d5
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-08 16:13 UTC).
+  Address      https://d5.localhost:25005/
+  Certificate  installed by hand, valid until 2029-03-08 16:13 UTC; the node does not renew it
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 1
+  Peers        eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed; hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99995 XRP
+               24.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 22.79998 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 97.32498 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 5, 22.32498 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 21 requests, 0 failed, 0 dropped; refused 0 inbound
+== d6
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-08 16:13 UTC).
+  Address      https://eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-08 16:13 UTC; the node does not renew it
+  Setup        done; the node ID is eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:25005, connected
+  Relay        none (DASSIE_RELAY names none), so Open Payments clients cannot reach the node
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed; hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99995 XRP
+               24.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 22.79998 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 6, 97.32498 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 6, 22.32498 DSUSD, in sync; 4 of 4 validators answering
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 224 requests, 0 failed, 0 dropped; refused 0 inbound

@@ -1,0 +1,29 @@
+== d5
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 1
+  Peers        eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.38125 XRP, the node owes 0.09375 XRP
+  Balances     997.99994 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 95.79995 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 95.4187 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 37 Prepares: 26 forwarded, 11 answered at once
+== d6
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 1
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, owes the node 0.09375 XRP
+  Balances     1001.99989 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 99.7999 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 6, 99.3249 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26006
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 24 Prepares: 24 forwarded, 0 answered at once
+Settlement hub hub-xrpl-testnet-xrp
+  ID           25afcb518dcc248faea081cae1e0407c176829296ed278f3a1b64c344646ea5b
+  Account      account 5, 95.4187 XRP, in sync; 4 of 4 validators answering
+  Balance      95.4187 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         95.79995 XRP covers its 1 peerings at a largest packet each, and more; takes new peers
+  Paying       0.38125 XRP to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6), its share 1.1 XRP
+  Taking       0.475 XRP from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6)

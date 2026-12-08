@@ -1,0 +1,68 @@
+== d5
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-08 16:11 UTC).
+  Address      https://d5.localhost:25005/
+  Certificate  installed by hand, valid until 2029-03-08 16:11 UTC; the node does not renew it
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99996 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 96.64997 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+== d6
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-08 16:11 UTC).
+  Address      https://d6.localhost:25006/
+  Certificate  installed by hand, valid until 2029-03-08 16:11 UTC; the node does not renew it
+  Setup        done; the node ID is eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 3
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed; hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99994 XRP
+               99.99997 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.59997 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 96.64997 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 6, 96.64997 DSUSD, in sync; 4 of 4 validators answering
+== d7
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-08 16:11 UTC).
+  Address      https://d7.localhost:25007/
+  Certificate  installed by hand, valid until 2029-03-08 16:11 UTC; the node does not renew it
+  Setup        done; the node ID is 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 3
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed; hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99994 XRP
+               99.99997 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.59997 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 6, 96.64997 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 7, 96.64997 DSUSD, in sync; 4 of 4 validators answering
+== d8
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-08 16:11 UTC).
+  Address      https://d8.localhost:25008/
+  Certificate  installed by hand, valid until 2029-03-08 16:11 UTC; the node does not renew it
+  Setup        done; the node ID is w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99998 XRP
+               99.99997 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.59997 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 5, 96.64997 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:26008
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once

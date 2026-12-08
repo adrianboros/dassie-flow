@@ -1,0 +1,5 @@
+d5 /debug/routing after the payment (runtime observation, wallet debug page)
+test.das.5pn3dttb….pay-/stream-/swap-{hub-xrpl-testnet-xrp,xrpl-testnet-xrp}  local  (d5's own six local prefixes)
+test.das.2wubso2n… (d7)  peer  2wubso2ncw… (distance: 1)
+test.das.eudgrduec… (d6)  peer  eudgrduecm… (distance: 1)
+test.das.w6rppvwe… (d8)  peer  2wubso2ncw… (d7), eudgrduecm… (d6) (distance: 2)

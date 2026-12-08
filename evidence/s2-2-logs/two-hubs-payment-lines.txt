@@ -1,0 +1,5 @@
+[d8] DEBUG dassie::payment: incoming payment created id=27b053f5-c31e-4ad5-89cf-a968f4746b4e ledger=xrpl-testnet-xrp+xrp
+[d5]  INFO dassie::payment: outgoing payment created id=899c2e99-7c37-4456-b6a0-5980b0fe8912 debit=2273200099
+[d5] DEBUG dassie::payment: outgoing payment sending id=899c2e99-7c37-4456-b6a0-5980b0fe8912 left=2273200099 at=1796746369268
+[d8] DEBUG dassie::payment: incoming payment completed id=27b053f5-c31e-4ad5-89cf-a968f4746b4e
+[d5]  INFO dassie::payment: outgoing payment finished id=899c2e99-7c37-4456-b6a0-5980b0fe8912 state="completed" sent=2251411606 failure=None
