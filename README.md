@@ -32,7 +32,25 @@ Every statement in the notes, evidence and reports carries one of three labels:
 
 ## Dassie revision
 
-All work uses one pinned Dassie revision, recorded here once it is chosen.
+All work uses one pinned Dassie revision: Dassie's `main` as it stood when the project started.
+
+| | |
+|---|---|
+| Repository | <https://github.com/justmoon/dassie> |
+| Commit | `610efe75602a6b7e6ecbf0b3de6605c39c51a8c5` (on `main`, 3 Dec 2026, "Merge pull request #862 from justmoon/fix/pin-project-lite-yanked") |
+| Recorded | 8 Dec 2026 |
+
+## Toolchain
+
+The versions Dassie itself uses at the pinned commit, and so does everything here:
+
+| Tool | Version | Source |
+|---|---|---|
+| Node.js | 26 | `flake.nix` and `nix/ts.nix` (`pkgs.nodejs_26`) |
+| pnpm | 11 | `flake.nix` and `nix/ts.nix` (`pkgs.pnpm_11`) |
+| Rust | 1.98.1 | `rust-toolchain.toml` |
+
+`.nvmrc` selects Node 26 for anyone using nvm (`nvm use`).
 
 ## Licence
 
