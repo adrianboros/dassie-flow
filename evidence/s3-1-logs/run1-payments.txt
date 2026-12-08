@@ -1,0 +1,6 @@
+$ node stream_pay.ts <state> d8 d6 1000000000 hub-xrpl-testnet-dsusd+usd
+destination test.das.eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by.stream-xrpl-testnet-xrp.8mRJsRyO0CoGX5VZfWU_r2FGLkIkNF55P_aebz8sOWVq5q7K_INqGC5QUWw4FxTTLBugVicwEuDF60B18Ig_jJlSaA_OADwheSsirGBWiw
+sent 1000000000 of 1000000000 delivered undefined
+$ node stream_pay.ts <state> d10 d7 1000000000 hub-xrpl-testnet-xrp+xrp
+destination test.das.2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y.stream-hub-xrpl-testnet-xrp.KudUNgnPqe5v3HgOJDz_c_4RUpK-CDDy12WRqVN7HV691aPGbszV6VhBLM63NLnJQy64HGz8PNhbZu9c7DQ6nuDfEJNMF5ZwTX7ydEcz-g
+sent 1000000000 of 1000000000 delivered undefined

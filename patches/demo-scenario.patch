@@ -1,0 +1,161 @@
+From 042add3c5c93295459616e54f07f28881812d780 Mon Sep 17 00:00:00 2001
+From: Adrian Boros <adrian@interledger.foundation>
+Date: Tue, 8 Dec 2026 18:33:08 +0200
+Subject: [PATCH] feat(dev): add the kidgarten-demo scenario with its own front
+ door
+
+---
+ apps/dev/src/scenario/mod.ts            | 10 ++++-
+ apps/dev/src/scenario/scenarios.ts      | 55 +++++++++++++++++++++++++
+ apps/dev/src/scenario/scenarios_test.ts | 24 +++++++++++
+ 3 files changed, 87 insertions(+), 2 deletions(-)
+
+diff --git a/apps/dev/src/scenario/mod.ts b/apps/dev/src/scenario/mod.ts
+index c6047a10..79577212 100644
+--- a/apps/dev/src/scenario/mod.ts
++++ b/apps/dev/src/scenario/mod.ts
+@@ -51,6 +51,7 @@ import {
+ } from "./hubs.ts";
+ import {
+   findScenario,
++  FRONT_DOOR_PORT,
+   hubConfig,
+   invalid,
+   type IssuedToken,
+@@ -286,12 +287,17 @@ export class Scenario {
+         "127.0.0.1",
+       ], options.layout.caRoot);
+       scenario.rates = await startRates(rates, options.portOffset ?? 0);
+-      if (options.frontDoor) {
++      // The caller's front door, or else the scenario's own.
++      const door = options.frontDoor ?? (def.frontDoor && {
++        domain: def.frontDoor.domain,
++        port: FRONT_DOOR_PORT + (options.portOffset ?? 0),
++      });
++      if (door) {
+         scenario.frontDoor = await startFrontDoor(
+           options.dassie,
+           join(options.layout.state, "front-door"),
+           options.layout.caRoot,
+-          options.frontDoor,
++          door,
+           options.onLine &&
+             ((stream, line) => options.onLine?.("front-door", stream, line)),
+         );
+diff --git a/apps/dev/src/scenario/scenarios.ts b/apps/dev/src/scenario/scenarios.ts
+index 12b6ab63..25f71dad 100644
+--- a/apps/dev/src/scenario/scenarios.ts
++++ b/apps/dev/src/scenario/scenarios.ts
+@@ -66,8 +66,19 @@ export interface ScenarioDef {
+    * with the scheme of its asset (`hubs.ts`).
+    */
+   readonly hubs?: readonly (HubDef & { readonly token?: IssuedToken })[];
++  /**
++   * A front door the scenario starts for its periphery nodes, for a domain
++   * of its own, when the code that starts it passes none
++   * (`ScenarioOptions.frontDoor`): on loopback at
++   * {@linkcode FRONT_DOOR_PORT} plus the port offset. Each periphery node
++   * keeps it as its relay and answers at `<node ID>.<domain>`.
++   */
++  readonly frontDoor?: { readonly domain: string };
+ }
+ 
++/** The port of a scenario's own front door, before the port offset. */
++export const FRONT_DOOR_PORT = 10300;
++
+ /**
+  * A settlement hub of a scenario (spec/areas/hubs.md#founding-a-hub): the
+  * nodes that validate it, by a validator file that lists the sponsor; the
+@@ -435,6 +446,47 @@ export const SCENARIOS: readonly ScenarioDef[] = [
+       },
+     ],
+   },
++  {
++    id: "kidgarten-demo",
++    name: "Kidgarten Demo Network",
++    description:
++      "Four nodes validate an XRP hub and a DSUSD hub that the first of them founds on the fake ledger; a Kidgarten core node joins both and converts between them, a school node joins the DSUSD hub, an association node the XRP hub, and three parents' periphery nodes, pinned to the Kidgarten node and named under the scenario's front door, join the DSUSD hub (two) and the XRP hub (one)",
++    schemes: [
++      // d1–d4: the validators; d1 sponsors both hubs.
++      [HUB_OWNER_BOOK],
++      [],
++      [],
++      [],
++      // d5: the Kidgarten node, in both hubs.
++      IN_BOTH_HUBS,
++      // d6: the school node, in the DSUSD hub.
++      [HUB_OWNER_BOOK, TOKEN_SCHEMES.DSUSD, DSUSD_HUB_SCHEME],
++      // d7: the association node, in the XRP hub.
++      [HUB_OWNER_BOOK, HUB_SCHEME],
++      // d8, d9: parents with DSUSD; d10: a parent with XRP.
++      [HUB_OWNER_BOOK, TOKEN_SCHEMES.DSUSD, DSUSD_HUB_SCHEME],
++      [HUB_OWNER_BOOK, TOKEN_SCHEMES.DSUSD, DSUSD_HUB_SCHEME],
++      [HUB_OWNER_BOOK, HUB_SCHEME],
++    ],
++    addedSchemes: [HUB_OWNER_BOOK, HUB_SCHEME],
++    bootstrap: [4],
++    periphery: [
++      { node: 7, uplinks: [4] },
++      { node: 8, uplinks: [4] },
++      { node: 9, uplinks: [4] },
++    ],
++    mint: { token: "DSUSD", value: "100" },
++    hubs: [
++      { validators: [0, 1, 2, 3], sponsor: 0, members: [4, 6, 9] },
++      {
++        validators: [0, 1, 2, 3],
++        sponsor: 0,
++        members: [4, 5, 7, 8],
++        token: "DSUSD",
++      },
++    ],
++    frontDoor: { domain: "kidgarten.localhost" },
++  },
+   {
+     id: "one-node",
+     name: "One Node",
+@@ -590,6 +642,9 @@ function invalidPeriphery(def: ScenarioDef): string | undefined {
+   const inRange = (index: number) =>
+     Number.isSafeInteger(index) && index >= 0 && index < count;
+   const periphery = def.periphery ?? [];
++  if (def.frontDoor !== undefined && periphery.length === 0) {
++    return "a front door with no periphery node";
++  }
+   const nodes = new Set(periphery.map((entry) => entry.node));
+   if (nodes.size !== periphery.length) return "a periphery node twice";
+   for (const { node, uplinks } of periphery) {
+diff --git a/apps/dev/src/scenario/scenarios_test.ts b/apps/dev/src/scenario/scenarios_test.ts
+index 09ba62a8..00168f68 100644
+--- a/apps/dev/src/scenario/scenarios_test.ts
++++ b/apps/dev/src/scenario/scenarios_test.ts
+@@ -540,3 +540,27 @@ test("the live-hub scenario: an XRP hub and an RLUSD hub on mainnet", async () =
+     true,
+   );
+ });
++
++test("the Kidgarten demo: a core node in both hubs, one-hub members, periphery parents behind a front door", async () => {
++  const { invalidHubs, hubsOf, joins, sponsors } = await import("./hubs.ts");
++  const def = findScenario("kidgarten-demo")!;
++  assertEquals(invalid(def), undefined);
++  assertEquals(invalidHubs(def), undefined);
++  assertEquals(def.schemes.length, 10);
++  assertEquals(sponsors(def), [0]);
++  const [xrp, dsusd] = hubsOf(def);
++  const both = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((index) =>
++    joins(def, xrp, index) && joins(def, dsusd, index)
++  );
++  // The Kidgarten node alone is in both, so it joins before the others.
++  assertEquals(both, [4]);
++  assertEquals(def.bootstrap, [4]);
++  for (const node of [7, 8, 9]) {
++    assertEquals(peripheryOf(def, node)?.uplinks, [4]);
++  }
++  assertEquals(def.frontDoor?.domain, "kidgarten.localhost");
++  assertEquals(
++    invalid({ ...def, periphery: [], frontDoor: { domain: "x.test" } }),
++    "a front door with no periphery node",
++  );
++});
+-- 
+2.54.0 (Apple Git-157)
+
