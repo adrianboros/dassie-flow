@@ -150,7 +150,7 @@ for (const [f, d] of Object.entries(docs)) for (const e of d.expectations ?? [])
   const unmatched = sum((d.unmatchedReceipts ?? []).filter((u: any) => u.collection === colId && u.order <= e.afterOrder).map((u: any) => u.receivedAmount));
   const owed = cs.reduce((a, x) => a + x.c.owed, 0n), applied = cs.reduce((a, x) => a + x.c.applied, 0n);
   const received = cs.reduce((a, x) => a + x.c.received, 0n) + unmatched;
-  const want: Record<string, string | boolean> = { received: String(received), owed: String(owed), outstanding: String(owed - applied), excess: String(received - unmatched - applied), progress: String(applied + unmatched), pledged: String(owed), target: String(col.target ?? ""), targetReached: col.target ? applied + unmatched >= big(col.target) : false, collectionState: col.state };
+  const want: Record<string, string | boolean> = { received: String(received), owed: String(owed), outstanding: String(owed - applied), excess: String(received - unmatched - applied), progress: String(received), pledged: String(owed), target: String(col.target ?? ""), targetReached: col.target ? received >= big(col.target) : false, collectionState: col.state };
   for (const [k, v] of Object.entries(e.collection ?? {})) if (want[k] !== v) bad(`${f} expectation ${e.id}: ${k} is ${v}, recomputed ${want[k]}`);
   const states = e.obligationStates; if (states) {
     const paid = cs.filter((x) => x.c.owed > 0n && x.c.applied === x.c.owed).length;

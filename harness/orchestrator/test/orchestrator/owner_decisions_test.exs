@@ -125,11 +125,145 @@ defmodule Orchestrator.OwnerDecisionsTest do
              Ledger.reserve_attempt(l, "o1", "school", %{attrs("a1", d0()) | amount: :outstanding})
   end
 
-  test "Q4 × Q7: what is due on a leg of a cancelled split is left to the owner" do
-    l = split() |> Ledger.cancel("o1", d0()) |> ok!()
+  # --- Q4 × Q7: a cancelled split's legs (owner decision, 8 Dec; part of P8) ---------------------
 
-    assert {:error, {:owner_question, :cancelled_split_leg}} =
-             Ledger.reserve_attempt(l, "o1", "school", %{attrs("a1", d0()) | amount: :outstanding})
+  defp usd_split(opts) do
+    legs = [
+      %{id: "school", collector: collector(:school, w_school())},
+      %{id: "gift", collector: collector(:teacher, w_teacher())}
+    ]
+
+    line = %{id: "l1", amount: 30, shares: %{"school" => 25, "gift" => 5}}
+    ledger([{"o1", [line]}], [legs: legs, kind: :split] ++ opts)
+  end
+
+  # One leg's scheduled amounts under the fixtures' rule: the floor of the share per part, the
+  # last part taking the remainder (three equal parts here).
+  defp leg_amounts(share), do: [div(share, 3), div(share, 3), share - 2 * div(share, 3)]
+
+  defp p8_cancelled_legs do
+    check all(
+            cancel_after <- integer(-2..20),
+            today_after <- integer(0..30),
+            paid <- integer(0..25)
+          ) do
+      cancelled_on = Date.add(~D[2026-12-10], cancel_after)
+      today = Date.add(cancelled_on, today_after)
+      l = usd_split(inst(@parts))
+
+      l =
+        if paid > 0,
+          do: l |> create("o1", "p1", leg: "school") |> read("p1", paid, expired: true),
+          else: l
+
+      l = l |> Ledger.cancel("o1", cancelled_on) |> ok!()
+
+      for {leg, share, applied} <- [{"school", 25, paid}, {"gift", 5, 0}] do
+        due =
+          @parts
+          |> Enum.zip(leg_amounts(share))
+          |> Enum.filter(fn {p, _} -> Date.compare(p.due, cancelled_on) != :gt end)
+          |> Enum.map(&elem(&1, 1))
+          |> Enum.sum()
+
+        expected = max(due - applied, 0)
+        a_attrs = %{attrs("a-#{leg}", today) | amount: :outstanding}
+
+        case Ledger.reserve_attempt(l, "o1", leg, a_attrs) do
+          {:ok, _, a} ->
+            assert a.requested == expected
+            tally(:accepted)
+
+          {:error, :nothing_due} ->
+            assert expected == 0
+        end
+      end
+    end
+  end
+
+  property "Q4 × Q7: each leg of a cancelled split accepts an attempt for exactly what fell due on it" do
+    assert_reached([:accepted], &p8_cancelled_legs/0)
+  end
+
+  test "P8 planted fault (a leg's due amount taken from the whole obligation's schedule) is caught" do
+    assert_fault_caught(:p8_leg_due_from_whole_obligation, &p8_cancelled_legs/0)
+  end
+
+  test "Q4 × Q7: on a cancelled leg, paying only what is due now is still refused (Q7)" do
+    l = usd_split(inst(@parts)) |> Ledger.cancel("o1", ~D[2026-12-20]) |> ok!()
+
+    assert {:error, :due_now_outside_splits_only} =
+             Ledger.reserve_attempt(l, "o1", "school", attrs("a1", ~D[2026-12-20]))
+  end
+
+  # --- an obligation with nothing owed (owner decision, 8 Dec) ----------------------------------
+
+  test "an obligation with nothing owed is not issued; one waived to zero later is still paid (Q6)" do
+    l = ledger([])
+    l = l |> Ledger.put_obligation(obligation("o0", "c1", [0, 0])) |> ok!()
+    assert {:error, :nothing_owed} = Ledger.issue(l, "o0", d0())
+    l = l |> Ledger.put_obligation(obligation("o-empty", "c1", [])) |> ok!()
+    assert {:error, :nothing_owed} = Ledger.issue(l, "o-empty", d0())
+    assert l.obligations["o0"].state == :draft
+
+    legs = [
+      %{id: "school", collector: collector(:school, w_school())},
+      %{id: "gift", collector: collector(:teacher, w_teacher())}
+    ]
+
+    s = ledger([], legs: legs, kind: :split, cid: "c2")
+    line = %{id: "l1", amount: 0, shares: %{"school" => 0, "gift" => 0}}
+    s = s |> Ledger.put_obligation(obligation("o2", "c2", [line])) |> ok!()
+    assert {:error, :nothing_owed} = Ledger.issue(s, "o2", d0())
+  end
+
+  # --- "today" is the UTC date (owner decision, 8 Dec) ------------------------------------------
+
+  test "today is the UTC date: a time just after midnight at +02:00 is still the day before" do
+    l = ledger([{"o1", [90]}], inst(@parts))
+
+    # 01:00 on 12 Dec at +02:00 is 23:00 on 11 Dec in UTC: the first amount (due 12 Dec) is not due.
+    at = %DateTime{
+      year: 2026,
+      month: 12,
+      day: 12,
+      hour: 1,
+      minute: 0,
+      second: 0,
+      microsecond: {0, 0},
+      time_zone: "Etc/GMT-2",
+      zone_abbr: "+02",
+      utc_offset: 7200,
+      std_offset: 0
+    }
+
+    assert Ledger.utc_date(at) == ~D[2026-12-11]
+    expires = DateTime.add(~U[2026-12-12 09:00:00Z], 86_400)
+    a = %{id: "a1", at: at, expires_at: expires, amount: :due_now}
+    assert {:error, :nothing_due} = Ledger.reserve_attempt(l, "o1", nil, a)
+    at_utc = ~U[2026-12-12 00:00:00Z]
+    assert {:ok, _, %{requested: 30}} = Ledger.reserve_attempt(l, "o1", nil, %{a | at: at_utc})
+  end
+
+  # --- a split's legs share one asset (owner decision, 8 Dec) -----------------------------------
+
+  test "a split whose legs' wallets differ in asset is refused when it opens or is seeded open" do
+    legs = [
+      %{id: "school", collector: collector(:school, w_school_xrp())},
+      %{id: "gift", collector: collector(:teacher, w_teacher())}
+    ]
+
+    c = collection("c1", legs: legs, asset: xrp(), kind: :split)
+    l = c |> then(&Ledger.put_collection(Ledger.new(), &1)) |> ok!()
+    assert {:error, {:leg_asset_differs, "gift"}} = Ledger.open_collection(l, "c1", t0())
+
+    assert {:error, {:leg_asset_differs, "gift"}} =
+             Ledger.put_collection(Ledger.new(), %{c | state: :open})
+
+    # Both legs in the collection's asset: it opens (the fixture D3 is such a split).
+    same = [hd(legs), %{id: "gift", collector: collector(:association, w_assoc())}]
+    l = Ledger.new() |> Ledger.put_collection(%{c | legs: same}) |> ok!()
+    assert {:ok, _} = Ledger.open_collection(l, "c1", t0())
   end
 
   # --- Q8 (also P19 (Q8) in the reconciliation properties) --------------------------------------

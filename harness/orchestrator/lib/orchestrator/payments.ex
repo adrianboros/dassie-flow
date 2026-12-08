@@ -58,7 +58,7 @@ defmodule Orchestrator.Payments do
       expires_at: Keyword.fetch!(opts, :expires_at),
       by: Keyword.get(opts, :by),
       amount: Keyword.get(opts, :amount, :outstanding),
-      today: Keyword.get(opts, :today, DateTime.to_date(at))
+      today: Keyword.get(opts, :today, Orchestrator.Domain.Ledger.utc_date(at))
     }
 
     planted :p5_create_before_row do

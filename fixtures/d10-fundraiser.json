@@ -616,7 +616,7 @@
     {
       "id": "d10-before-unmatched",
       "afterOrder": 98,
-      "description": "Progress is applied amounts only, below the target; pledged amounts are more.",
+      "description": "Progress is every amount received (here none beyond a pledge), below the target; pledged amounts are more.",
       "collection": {
         "received": "725000000000",
         "progress": "725000000000",

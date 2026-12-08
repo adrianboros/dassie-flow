@@ -41,11 +41,13 @@ defmodule Orchestrator.Fixtures do
 
   def collector(set, collector_id) do
     c = Map.fetch!(set.by["collectors"], collector_id)
+    w = set.by["wallets"][c["wallet"]]
 
     %{
       id: c["id"],
       kind: String.to_atom(c["kind"]),
-      wallet_address: wallet_address(set, c["wallet"])
+      wallet_address: w["address"],
+      asset: %{code: w["assetCode"], scale: w["assetScale"]}
     }
   end
 

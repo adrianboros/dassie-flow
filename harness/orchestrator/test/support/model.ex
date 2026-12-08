@@ -32,7 +32,14 @@ defmodule Orchestrator.Test.Model do
   def usd, do: %{code: "USD", scale: 9}
   def xrp, do: %{code: "XRP", scale: 9}
 
-  def collector(kind, wallet), do: %{id: "c-#{kind}", kind: kind, wallet_address: wallet}
+  @doc "A collector; its wallet's asset follows the address's last path segment (xrp or dsusd)."
+  def collector(kind, wallet),
+    do: %{
+      id: "c-#{kind}",
+      kind: kind,
+      wallet_address: wallet,
+      asset: if(String.ends_with?(wallet, "/xrp"), do: xrp(), else: usd())
+    }
 
   @doc "A draft collection. Options: :collector, :legs, :asset, :options, :signup, :kind, :target."
   def collection(id, opts \\ []) do

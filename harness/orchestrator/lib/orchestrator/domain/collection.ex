@@ -7,7 +7,9 @@ defmodule Orchestrator.Domain.Collection do
   address(es), the asset and the schedule options are fixed (P14): the wallet addresses are
   snapshotted in `opened_wallets` when the collection opens and every attempt is created on them.
 
-  A collector is a map `%{id, kind, wallet_address}`; a leg is `%{id, collector}`. A collection
+  A collector is a map `%{id, kind, wallet_address}`, with `asset` (`%{code, scale}`) when its
+  wallet's asset is known; a leg is `%{id, collector}`. A split's legs share the collection's
+  asset (owner decision, 8 Dec). A collection
   that is not a split has one implicit leg whose id is `nil`.
   """
 

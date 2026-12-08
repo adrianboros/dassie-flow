@@ -67,6 +67,27 @@ defmodule Orchestrator.Domain.Schedule do
   end
 
   @doc """
+  Adds `amount` to the latest scheduled amount (owner decision, 8 Dec: an upward adjustment adds to
+  the latest scheduled amount, the mirror of a waiver reducing the latest first). Among amounts due
+  on the same latest date, the last listed takes it.
+  """
+  def raise(schedule, amount) when is_integer(amount) and amount <= 0, do: schedule
+  def raise([], _amount), do: []
+
+  def raise(schedule, amount) when is_integer(amount) do
+    indexed = Enum.with_index(schedule)
+
+    {_, n} =
+      planted :p10_raise_earliest do
+        Enum.min_by(indexed, fn {i, n} -> {Date.to_gregorian_days(i.due), n} end)
+      else
+        Enum.max_by(indexed, fn {i, n} -> {Date.to_gregorian_days(i.due), n} end)
+      end
+
+    List.update_at(schedule, n, &%{&1 | amount: &1.amount + amount})
+  end
+
+  @doc """
   How much of each scheduled amount `applied` fills, oldest due date first. Returns the schedule
   items, each with `:filled`, in due-date order.
   """

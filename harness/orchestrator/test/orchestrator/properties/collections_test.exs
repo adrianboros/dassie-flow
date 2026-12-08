@@ -208,7 +208,8 @@ defmodule Orchestrator.Properties.CollectionsTest do
     check all(
             pledges <- list_of(integer(1..50), min_length: 1, max_length: 5),
             target <- integer(10..100),
-            unmatched <- integer(0..60)
+            unmatched <- integer(0..60),
+            over <- integer(0..20)
           ) do
       l = ledger([], kind: :fundraiser, target: target)
       before = Totals.progress(l, "c1")
@@ -222,16 +223,21 @@ defmodule Orchestrator.Properties.CollectionsTest do
           l
         end)
 
-      # Each pledge is paid in full, one after another; crossing the target changes nothing else.
+      # Each pledge is paid in full, one after another, the first with `over` beyond its pledge;
+      # every unit received is progress (owner decision, 8 Dec), and is still excess for the
+      # obligation (P7). Crossing the target changes nothing else.
       l =
         pledges
         |> Enum.with_index(1)
         |> Enum.reduce(l, fn {p, i}, l ->
           prev = Totals.progress(l, "c1")
-          l = l |> create("o#{i}", "a#{i}") |> read("a#{i}", p)
-          assert Totals.progress(l, "c1") == prev + p
+          sent = if i == 1, do: p + over, else: p
+          l = l |> create("o#{i}", "a#{i}") |> read("a#{i}", sent)
+          assert Totals.progress(l, "c1") == prev + sent
+          assert Totals.excess(l, l.obligations["o#{i}"]) == sent - p
           assert l.collections["c1"].state == :open
-          if prev < target and prev + p >= target, do: tally(:crossed_target)
+          if prev < target and prev + sent >= target, do: tally(:crossed_target)
+          if sent > p, do: tally(:beyond_pledge)
           l
         end)
 
@@ -250,7 +256,7 @@ defmodule Orchestrator.Properties.CollectionsTest do
           else: l
 
       os = Totals.obligations_of(l, "c1")
-      expected = Enum.sum(Enum.map(os, &Totals.applied(l, &1))) + Totals.unmatched_total(l, "c1")
+      expected = Enum.sum(Enum.map(os, &Totals.received(l, &1))) + Totals.unmatched_total(l, "c1")
       assert Totals.progress(l, "c1") == expected
       assert Totals.collection(l, "c1").target_reached == expected >= target
       assert l.collections["c1"].state == :open
@@ -265,8 +271,12 @@ defmodule Orchestrator.Properties.CollectionsTest do
     end
   end
 
-  property "P12: progress is applied plus unmatched; pledges are not progress; the target blocks nothing" do
-    assert_reached([:crossed_target], &p12/0)
+  property "P12: progress is every receipt, beyond a pledge too, plus unmatched; pledges are not progress; the target blocks nothing" do
+    assert_reached([:crossed_target, :beyond_pledge], &p12/0)
+  end
+
+  test "P12 planted fault (progress capped at applied, so money beyond a pledge is left out) is caught" do
+    assert_fault_caught(:p12_cap_progress_at_applied, &p12/0)
   end
 
   test "P12 planted fault (pledges counted as progress) is caught" do

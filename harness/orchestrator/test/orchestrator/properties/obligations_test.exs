@@ -66,11 +66,14 @@ defmodule Orchestrator.Properties.ObligationsTest do
   end
 
   # Owner decision (8 Dec), Q9: a waiver or a downward adjustment comes off the latest scheduled
-  # amounts first, so the schedule keeps summing to owed and what is already due stays due.
+  # amounts first, so the schedule keeps summing to owed and what is already due stays due. Owner
+  # decision (8 Dec): an upward adjustment adds to the latest scheduled amount. It is recorded
+  # before the waivers here, so that they may take off more than the schedule issued.
   defp p10_waivers do
     check all(
             parts <- parts_gen(),
             total <- integer(10..10_000),
+            raise <- integer(0..2000),
             cuts <- list_of(integer(1..4000), min_length: 1, max_length: 3),
             lower <- integer(0..2000),
             signup <- boolean()
@@ -81,6 +84,11 @@ defmodule Orchestrator.Properties.ObligationsTest do
           option: "inst",
           signup: signup
         )
+
+      l =
+        if raise > 0,
+          do: ok!(Ledger.add_adjustment(l, "o1", %{id: "j0", amount: raise, on: d0()})),
+          else: l
 
       l =
         cuts
@@ -97,6 +105,8 @@ defmodule Orchestrator.Properties.ObligationsTest do
       l = ok!(Ledger.add_adjustment(l, "o1", %{id: "j1", amount: -min(lower, owed), on: d0()}))
       o = l.obligations["o1"]
       issued = Enum.sort_by(o.schedule, & &1.due, Date)
+      # The upward adjustment goes on the latest scheduled amount.
+      issued = List.update_at(issued, -1, &%{&1 | amount: &1.amount + raise})
       now = l |> Totals.schedule(o) |> Enum.sort_by(& &1.due, Date)
 
       assert Enum.map(now, & &1.due) == Enum.map(issued, & &1.due)
@@ -112,11 +122,16 @@ defmodule Orchestrator.Properties.ObligationsTest do
       end
 
       tally(if reduction > List.last(issued).amount, do: :spans, else: :last_only)
+      if raise > 0 and reduction < List.last(issued).amount, do: tally(:raised)
     end
   end
 
-  property "P10 (Q9): waivers and downward adjustments come off the latest scheduled amounts first" do
-    assert_reached([:spans, :last_only], &p10_waivers/0)
+  property "P10 (Q9): waivers and downward adjustments come off the latest scheduled amounts first; an upward adjustment adds to the latest" do
+    assert_reached([:spans, :last_only, :raised], &p10_waivers/0)
+  end
+
+  test "P10 planted fault (an upward adjustment added to the earliest scheduled amount) is caught" do
+    assert_fault_caught(:p10_raise_earliest, &p10_waivers/0)
   end
 
   test "P10 (Q9) planted fault (a waiver reduces the earliest scheduled amounts) is caught" do

@@ -139,33 +139,83 @@ defmodule Orchestrator.Domain.Totals do
   def state(_ledger, %ContributionObligation{state: s}), do: s
 
   @doc """
-  The obligation's schedule as it stands: the schedule built at issue, with what waivers and
-  downward adjustments took off owed(O) taken off the latest scheduled amounts first (owner
-  decision, 8 Dec, Q9). An upward adjustment does not change the schedule (an open question for
-  the owner; OPEN_QUESTIONS.md).
+  The obligation's schedule as it stands: the schedule built at issue, with upward adjustments
+  added to the latest scheduled amount (owner decision, 8 Dec) and what waivers and downward
+  adjustments took off owed(O) taken off the latest scheduled amounts first (owner decision,
+  8 Dec, Q9). Adding before taking off makes the result independent of the order of the records,
+  and the schedule sums to owed(O) because owed is never negative (inference).
   """
   def schedule(_ledger, %ContributionObligation{schedule: schedule} = o) do
-    waived = o |> ContributionObligation.active_waivers() |> Enum.map(& &1.amount) |> Enum.sum()
-    lowered = o.adjustments |> Enum.map(& &1.amount) |> Enum.filter(&(&1 < 0)) |> Enum.sum()
-    Schedule.reduce(schedule, waived - lowered)
+    from_records(schedule, o.waivers, o.adjustments, fn _ -> true end)
+  end
+
+  @doc """
+  The schedule of one leg of a split (owner decision, 8 Dec: each leg of a cancelled split accepts
+  attempts for what is already due on it, independently). A leg has no stored schedule; its
+  schedule is the obligation's schedule option applied to the leg's share of the lines, built as
+  the obligation's own was at issue, then the leg's waivers and adjustments taken off or added in
+  the same way (inference from that decision). `nil` is the obligation's own schedule.
+  """
+  def schedule(ledger, %ContributionObligation{} = o, nil), do: schedule(ledger, o)
+
+  def schedule(ledger, %ContributionObligation{} = o, leg) do
+    c = Map.fetch!(ledger.collections, o.collection_id)
+    option = Enum.find(c.schedule_options, &(&1.id == o.schedule_option))
+    share = o.lines |> Enum.map(&ContributionObligation.line_amount(&1, leg)) |> Enum.sum()
+
+    built =
+      if option,
+        do: Schedule.build(option.parts, share, c.starts_with_signup_payment, o.accepted_on),
+        else: []
+
+    from_records(built, o.waivers, o.adjustments, &(&1.leg == leg))
+  end
+
+  defp from_records(schedule, waivers, adjustments, mine?) do
+    waived =
+      waivers |> Enum.filter(&(is_nil(&1.withdrawn_on) and mine?.(&1))) |> Enum.map(& &1.amount)
+
+    adjusted = adjustments |> Enum.filter(mine?) |> Enum.map(& &1.amount)
+    raised = adjusted |> Enum.filter(&(&1 > 0)) |> Enum.sum()
+    lowered = adjusted |> Enum.filter(&(&1 < 0)) |> Enum.sum()
+
+    schedule
+    |> Schedule.raise(raised)
+    |> Schedule.reduce(Enum.sum(waived) - lowered)
   end
 
   @doc """
   due now(O): the scheduled amounts due on or before `today`, minus applied(O), not below zero.
 
-  An amount is due **on** its due date (owner decision, 8 Dec, Q3). For a cancelled obligation,
-  scheduled amounts due after the day it was cancelled never fall due (§3, and owner decision Q4).
+  An amount is due **on** its due date (owner decision, 8 Dec, Q3); `today` is the UTC date
+  (owner decision, 8 Dec). For a cancelled obligation, scheduled amounts due after the day it was
+  cancelled never fall due (§3, and owner decision Q4).
   """
   def due_now(ledger, %ContributionObligation{} = o, %Date{} = today) do
-    due =
-      ledger
-      |> schedule(o)
-      |> Enum.filter(&(Date.compare(&1.due, today) != :gt))
-      |> Enum.reject(&(o.cancelled_on && Date.compare(&1.due, o.cancelled_on) == :gt))
-      |> Enum.map(& &1.amount)
-      |> Enum.sum()
+    due_by(schedule(ledger, o), o, today) |> Kernel.-(applied(ledger, o)) |> max(0)
+  end
 
-    max(due - applied(ledger, o), 0)
+  @doc """
+  due now(O, L) for one leg of a split, from the leg's schedule (`schedule/3`) and the leg's
+  applied amount. Used for what a leg of a cancelled split still accepts (owner decision, 8 Dec).
+  """
+  def due_now(ledger, %ContributionObligation{} = o, nil, %Date{} = today),
+    do: due_now(ledger, o, today)
+
+  def due_now(ledger, %ContributionObligation{} = o, leg, %Date{} = today) do
+    planted :p8_leg_due_from_whole_obligation do
+      due_now(ledger, o, today)
+    else
+      due_by(schedule(ledger, o, leg), o, today) |> Kernel.-(applied(ledger, o, leg)) |> max(0)
+    end
+  end
+
+  defp due_by(schedule, o, today) do
+    schedule
+    |> Enum.filter(&(Date.compare(&1.due, today) != :gt))
+    |> Enum.reject(&(o.cancelled_on && Date.compare(&1.due, o.cancelled_on) == :gt))
+    |> Enum.map(& &1.amount)
+    |> Enum.sum()
   end
 
   @doc "Overdue is a flag, not a state: `open` and due now(O) > 0."
@@ -199,7 +249,9 @@ defmodule Orchestrator.Domain.Totals do
     do: ledger |> held(wallet_address) |> Enum.map(& &1.amount) |> Enum.sum()
 
   @doc """
-  progress(C) = sum over O of applied(O) + unmatched receipts of C (§5). Pledges are not progress.
+  progress(C) = sum over O of received(O) + unmatched receipts of C (§5): every distinct receipt
+  counts, money beyond a pledge included, nothing capped (owner decision, 8 Dec). Pledges are not
+  progress.
   """
   def progress(ledger, cid) do
     obligations = obligations_of(ledger, cid)
@@ -211,10 +263,17 @@ defmodule Orchestrator.Domain.Totals do
       |> Enum.sum()
       |> Kernel.+(unmatched_total(ledger, cid))
     else
-      obligations
-      |> Enum.map(&applied(ledger, &1))
-      |> Enum.sum()
-      |> Kernel.+(unmatched_total(ledger, cid))
+      planted :p12_cap_progress_at_applied do
+        obligations
+        |> Enum.map(&applied(ledger, &1))
+        |> Enum.sum()
+        |> Kernel.+(unmatched_total(ledger, cid))
+      else
+        obligations
+        |> Enum.map(&received(ledger, &1))
+        |> Enum.sum()
+        |> Kernel.+(unmatched_total(ledger, cid))
+      end
     end
   end
 

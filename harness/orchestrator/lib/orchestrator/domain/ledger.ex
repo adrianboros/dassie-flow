@@ -4,9 +4,7 @@ defmodule Orchestrator.Domain.Ledger do
   (`notes/money-rules.md`). `Orchestrator.Store` holds one ledger in a process and applies these
   functions one at a time, which is what makes each of them atomic.
 
-  Every function returns `{:ok, ledger}`, `{:ok, ledger, value}` or `{:error, reason}`. A reason of
-  `{:owner_question, id}` marks behaviour the rules still leave open; the question is listed in
-  `OPEN_QUESTIONS.md` and the ledger stops short of it.
+  Every function returns `{:ok, ledger}`, `{:ok, ledger, value}` or `{:error, reason}`.
 
   Nothing here stores a total: `Orchestrator.Domain.Totals` computes them from the ledger.
   """
@@ -49,15 +47,33 @@ defmodule Orchestrator.Domain.Ledger do
         do: %{c | opened_wallets: Collection.current_wallets(c)},
         else: c
 
-    {:ok, %{l | collections: Map.put(l.collections, c.id, c)}}
+    with :ok <- if(c.state == :draft, do: :ok, else: legs_share_asset(c)),
+         do: {:ok, %{l | collections: Map.put(l.collections, c.id, c)}}
   end
+
+  # Owner decision (8 Dec): a split's legs share one asset, the collection's. A split with a leg
+  # whose collector wallet is known to be in another asset or scale is refused (when it opens, or
+  # when it is seeded already open). A collector whose wallet asset is not known passes here; an
+  # observation in another asset is still never counted (§1).
+  defp legs_share_asset(%Collection{legs: nil}), do: :ok
+
+  defp legs_share_asset(%Collection{legs: legs, asset: asset}) do
+    case Enum.find(legs, &(leg_asset(&1) not in [nil, asset])) do
+      nil -> :ok
+      leg -> {:error, {:leg_asset_differs, leg.id}}
+    end
+  end
+
+  defp leg_asset(%{collector: %{asset: a}}), do: a
+  defp leg_asset(_), do: nil
 
   @doc "draft → open. The settings become immutable; the collector wallets are fixed (P14)."
   def open_collection(l, cid, at) do
     with {:ok, c} <- fetch(l.collections, cid, :collection_not_found),
          :ok <- expect(c.state == :draft, {:collection_not_draft, c.state}),
          wallets = Collection.current_wallets(c),
-         :ok <- expect(Enum.all?(Map.values(wallets)), :collector_missing) do
+         :ok <- expect(Enum.all?(Map.values(wallets)), :collector_missing),
+         :ok <- legs_share_asset(c) do
       c = %{c | state: :open, opened_wallets: wallets, opened_at: at}
       {:ok, %{l | collections: Map.put(l.collections, cid, c)}}
     end
@@ -139,6 +155,8 @@ defmodule Orchestrator.Domain.Ledger do
          :ok <- expect(c.state != :closed, :collection_closed),
          :ok <- expect(c.state == :open, {:collection_not_open, c.state}),
          :ok <- valid_lines(c, o.lines),
+         # Owner decision (8 Dec): an obligation with nothing owed is not issued.
+         :ok <- expect(Totals.owed(l, o) > 0, :nothing_owed),
          option_id = Keyword.get(opts, :schedule_option, o.schedule_option),
          {:ok, option} <- fetch_option(c, option_id) do
       accepted_on = Keyword.get(opts, :accepted_on, on)
@@ -318,7 +336,7 @@ defmodule Orchestrator.Domain.Ledger do
 
   defp insert_attempt(l, o, c, leg, attrs) do
     at = Map.fetch!(attrs, :at)
-    today = Map.get(attrs, :today, DateTime.to_date(at))
+    today = Map.get(attrs, :today, utc_date(at))
     id = Map.fetch!(attrs, :id)
 
     with :ok <- expect(not Map.has_key?(l.attempts, id), :attempt_id_taken),
@@ -360,13 +378,10 @@ defmodule Orchestrator.Domain.Ledger do
           {:error, :due_now_outside_splits_only}
 
         # Owner decision (8 Dec), Q4: a cancelled obligation is paid only for what is already due
-        # (scheduled amounts due after the cancellation never fall due). A leg of a split has no
-        # schedule of its own, so what is due on it is a question for the owner.
-        o.state == :cancelled and leg != nil ->
-          {:error, {:owner_question, :cancelled_split_leg}}
-
+        # (scheduled amounts due after the cancellation never fall due). Owner decision (8 Dec):
+        # in a split each leg does the same, independently, from the leg's own schedule.
         o.state == :cancelled ->
-          min(Totals.due_now(l, o, today), outstanding)
+          min(Totals.due_now(l, o, leg, today), outstanding)
 
         choice == :outstanding ->
           planted :p15_request_owed do
@@ -919,6 +934,12 @@ defmodule Orchestrator.Domain.Ledger do
       :error -> {:error, err}
     end
   end
+
+  @doc """
+  The calendar day of `at` in UTC: "today" for due dates is the UTC date (owner decision, 8 Dec),
+  whatever the offset `at` carries.
+  """
+  def utc_date(%DateTime{} = at), do: at |> DateTime.shift_zone!("Etc/UTC") |> DateTime.to_date()
 
   defp expect(true, _), do: :ok
   defp expect(false, err), do: {:error, err}
