@@ -168,3 +168,7 @@ Each would change or add a money rule, so the gate did not decide it; listed in 
 where an upward adjustment goes in the schedule; issuing with nothing owed; whether money beyond a
 pledge is fundraiser progress; which calendar "today" is (UTC meanwhile); whether G1's seven-day
 bound is needed; whether a split's legs may differ in asset.
+
+*Later the same day:* the owner answered all seven; the answers and where they are in the rules
+and the code are in `harness/OPEN_QUESTIONS.md` ("Left by the gate, answered by the owner") and
+`as-built/s4-1d-answers.md`.

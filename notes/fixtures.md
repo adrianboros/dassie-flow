@@ -133,7 +133,9 @@ Three fixtures disagreed with the rules or the adapter contract and were correct
 - **A split's legs share one asset** (*design choice*). `money-rules.md` §1 gives a collection one
   asset and §5 gives each leg its own wallet; it does not say whether two legs may be in different
   assets, as the school's DSUSD address and the association's XRP address are. The fixture avoids
-  the question by using the school's XRP address and the association's. A question for the rules.
+  the question by using the school's XRP address and the association's. The rules now settle it:
+  a split's legs share the collection's asset, and a split whose legs differ is refused
+  (*owner decision, 8 Dec*, `money-rules.md` §1 and §5).
 - **Parent 3 is a live payer in D2 and pays XRP to a DSUSD collector** (*design choice*, so
   that one run of the trip also exercises a cross-asset payment). Its `expectedReceived` is the
   full amount in the collection's asset; the quote and spread belong to D4's evidence.

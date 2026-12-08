@@ -8,8 +8,8 @@ contract [`../../notes/adapter-contract.md`](../../notes/adapter-contract.md), a
 [`../../fixtures/`](../../fixtures/). There are no screens yet beyond what Phoenix generates; no
 Open Payments client is wired in yet, and nothing here talks to a network.
 
-Questions the rules leave open, and where the code stops short of them:
-[`../OPEN_QUESTIONS.md`](../OPEN_QUESTIONS.md).
+The questions the first build found in the rules, and their answers:
+[`../OPEN_QUESTIONS.md`](../OPEN_QUESTIONS.md). None is open.
 
 ## Running
 
@@ -85,11 +85,11 @@ exist).
 | P5 | `attempts_test.exs` (through the mock) | delete the attempt on expiry (`:p5_delete_on_expiry`); *or* create the incoming payment before the attempt row (`:p5_create_before_row`) |
 | P6 | `reconciliation_test.exs` | skip reads of terminal attempts (`:p6_skip_terminal`) |
 | P7 | `reconciliation_test.exs` | no cap on applied (`:p7_no_cap`) |
-| P8 | `attempts_test.exs` | refuse creation when overdue (`:p8_refuse_when_overdue`); *or* stop reconciling closed collections (`:p8_stop_reconciling_closed`) |
+| P8 | `attempts_test.exs`; the split part in `owner_decisions_test.exs` | refuse creation when overdue (`:p8_refuse_when_overdue`); *or* stop reconciling closed collections (`:p8_stop_reconciling_closed`); for a cancelled split's legs, take a leg's due amount from the whole obligation (`:p8_leg_due_from_whole_obligation`) |
 | P9 | `collections_test.exs` | match receipts by amount and time (`:p9_match_by_amount_and_time`) |
-| P10 | `obligations_test.exs` | prepend a signup instalment (`:p10_prepend_signup_instalment`); for waivers, reduce the earliest amounts (`:p10_waiver_reduces_earliest`) |
+| P10 | `obligations_test.exs` | prepend a signup instalment (`:p10_prepend_signup_instalment`); for waivers, reduce the earliest amounts (`:p10_waiver_reduces_earliest`); for upward adjustments, add to the earliest amount (`:p10_raise_earliest`) |
 | P11 | `collections_test.exs` | apply a leg's receipt to every leg (`:p11_leg_receipt_to_whole_obligation`) |
-| P12 | `collections_test.exs` | count pledges as progress (`:p12_pledges_as_progress`); *or* close at the target (`:p12_close_at_target`) |
+| P12 | `collections_test.exs` | count pledges as progress (`:p12_pledges_as_progress`); *or* close at the target (`:p12_close_at_target`); *or* cap progress at applied (`:p12_cap_progress_at_applied`) |
 | P13 | `obligations_test.exs` | paid only if owed > 0 (`:p13_paid_needs_owed`); *or* a waiver as a receipt (`:p13_waiver_as_receipt`) |
 | P14 | `collections_test.exs` | change the collector of an open collection (`:p14_collector_change_after_open`) |
 | P15 | `attempts_test.exs` | request owed on every attempt (`:p15_request_owed`) |

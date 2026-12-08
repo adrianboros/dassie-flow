@@ -5,8 +5,8 @@ contract ([`notes/adapter-contract.md`](../notes/adapter-contract.md)) and the f
 ([`notes/fixtures.md`](../notes/fixtures.md)) left open, found while building the orchestrator's
 domain in [`orchestrator/`](orchestrator/). All twelve are now answered: eight by the project
 owner, four in the domain gate's review ([`evidence/s4-1d-gate.md`](../evidence/s4-1d-gate.md)).
-What the gate found still open is at the end, for the owner; where the code meets one of those it
-refuses with `{:owner_question, id}` or leaves things as they were.
+The gate's review left seven more for the owner; the owner answered them on 8 Dec 2026 too (at
+the end). None is open.
 
 **Labels.** *source* (a file in this repository, by path and section), *inference*, *runtime
 observation* (of this repository's own tests; nothing here ran against a Dassie node), *decision*
@@ -60,19 +60,18 @@ without it resolves nothing and the attempt stays `created`. The schema and the 
 `05-list-by-attempt.result.absent.json` carry the field; the mock supplies it, and can be started
 without it (*runtime observation:* `attempts_test.exs`, P22 tests).
 
-## Still open, for the owner
+## Left by the gate, answered by the owner, 8 Dec 2026
 
-Each would change or add a money rule, so the gate did not decide it (`money-rules.md` §8):
+Each would change or add a money rule, so the gate did not decide it. Each is now a rule in
+`money-rules.md`, marked *owner decision, 8 Dec* (§8 there lists where), and in the code and its
+tests (`orchestrator/test/orchestrator/owner_decisions_test.exs` and the property tests named).
 
-1. **What is due on one leg of a cancelled split?** Q4 and Q7 meet here. *Code:* refused with
-   `{:owner_question, :cancelled_split_leg}`.
-2. **Where does an upward adjustment go in the schedule?** *Code:* nowhere: it raises owed but
-   never falls due.
-3. **May an obligation be issued with nothing owed?** *Code:* allowed; it is `paid` at once (Q6).
-4. **Is a family's money beyond its pledge fundraiser progress?** *Code:* no; it is excess.
-5. **Which calendar day is "today" for due dates?** *Code:* UTC.
-6. **Is the seven-day upper bound of the lost-creation rule needed?** Dropping it would move no
-   money (*inference*, `money-rules.md` §8). *Code:* the rule as decided, with the bound.
-7. **Whether a split's legs may differ in asset** (from `notes/fixtures.md`, "Choices to
-   challenge"). *Code:* a collection has one asset; an observation in another asset or scale is
-   logged and not counted, so a leg whose wallet is in another asset would never be credited.
+| # | Question | Decision | Code before | In the code now |
+|---|---|---|---|---|
+| R1 | What is due on one leg of a cancelled split? (Q4 and Q7 meet here) | Each leg accepts attempts for what is already due on it, independently, as an ordinary cancelled obligation does. | refused with `{:owner_question, :cancelled_split_leg}` | `Totals.schedule/3`, `Totals.due_now/4`, `Ledger.requested_amount/5`; property "Q4 × Q7", P8 fault `:p8_leg_due_from_whole_obligation` |
+| R2 | Where does an upward adjustment go in the schedule? | It adds to the latest scheduled amount, the mirror of Q9. | left out of the schedule (it never fell due) | `Schedule.raise/2`, `Totals.schedule/2`; P10, fault `:p10_raise_earliest` |
+| R3 | May an obligation be issued with nothing owed? | No: refused. | allowed, `paid` at once | `Ledger.issue/4` (`:nothing_owed`); test "an obligation with nothing owed" |
+| R4 | Is a family's money beyond its pledge fundraiser progress? | Yes: every distinct receipt counts, nothing capped. | no (progress counted applied) | `Totals.progress/2`; P12, fault `:p12_cap_progress_at_applied`; `fixtures/validate.ts` |
+| R5 | Which calendar day is "today" for due dates? | The UTC date. | UTC for UTC times; the wall date of a time given with another offset | `Ledger.utc_date/1`, used by `Ledger.reserve_attempt/4` and `Payments.start_attempt/3`; test "today is the UTC date" |
+| R6 | Is the seven-day upper bound of the lost-creation rule (G1) needed? | It stays as written. | the rule with the bound | unchanged; P22 |
+| R7 | May a split's legs differ in asset? (from `notes/fixtures.md`, "Choices to challenge") | No: they share the collection's asset; a split whose legs differ is refused. | not checked (an observation in another asset was logged and not counted) | `Ledger.open_collection/3`, `Ledger.put_collection/2` (`{:leg_asset_differs, leg}`), a collector's `asset` from `directory.json`; test "a split whose legs' wallets differ in asset" |

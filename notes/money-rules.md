@@ -43,6 +43,8 @@ consistent with the cross-asset runs recorded in `evidence/s3-2-gate.md`). An ob
 reports an amount in another asset code or scale than the collection's is not counted anywhere: it
 is logged for the operator and changes nothing (*decision*, following from the rule that every
 amount of a collection is in its asset).
+A split's legs share one asset, the collection's: a split whose legs' collector wallets differ in
+asset or scale is refused when it opens (*owner decision, 8 Dec*).
 
 **Nothing stored that can be derived.** Totals, balances, "paid" flags and progress are computed
 from lines, waivers and receipts every time they are shown. Nothing caches a total (*decision*;
@@ -106,11 +108,15 @@ For an obligation *O*:
   refund is a separate outgoing payment, outside these rules.
 - **outstanding(O)** = owed(O) − applied(O).
 - **due now(O)** = the sum of scheduled amounts due **on or before** today, minus applied(O), not
-  below zero. An amount is due on its due date (*owner decision, 8 Dec*).
+  below zero. An amount is due on its due date (*owner decision, 8 Dec*). "Today" is the calendar
+  date in UTC, for every collection (*owner decision, 8 Dec*).
 - **The schedule after a waiver.** What a waiver or a downward adjustment takes off owed(O) comes
   off the **latest** scheduled amounts first, so the schedule still sums to owed(O) and what is
-  already due stays due (*owner decision, 8 Dec*). What an upward adjustment adds to the schedule
-  is not decided: the schedule is left as issued (§8, a question for the owner).
+  already due stays due (*owner decision, 8 Dec*). What an upward adjustment adds goes on the
+  **latest** scheduled amount, the mirror of a waiver (*owner decision, 8 Dec*). Upward
+  adjustments are added before reductions are taken off, so the schedule does not depend on the
+  order the records were made in, and it always sums to owed(O) since owed is never negative
+  (*inference*).
 
 ### Obligation states
 
@@ -123,10 +129,10 @@ draft ──issue──▶ open ──(outstanding = 0)──▶ paid
 
 | From | To | Trigger | Notes |
 |---|---|---|---|
-| draft | open | the organiser **issues** it (or the family accepts an offered schedule) | lines and schedule become immutable, except by waiver; the payer is notified. Draft is the state in which lines can still change (*decision*) |
+| draft | open | the organiser **issues** it (or the family accepts an offered schedule) | lines and schedule become immutable, except by waiver; the payer is notified. Draft is the state in which lines can still change (*decision*). An obligation with nothing owed (owed(O) = 0) is not issued: issuing it is refused (*owner decision, 8 Dec*) |
 | draft | gone | organiser discards it | nothing was owed, nothing was received |
 | open | paid | a receipt is applied and outstanding(O) becomes 0 | computed, never set by hand. A later waiver that brings outstanding to 0 also makes it paid, including a waiver that brings owed(O) to exactly zero: an obligation waived to zero is settled (*owner decision, 8 Dec*) |
-| open | cancelled | organiser cancels participation | scheduled amounts due after the cancellation date never fall due. Receipts already applied stay applied; the organiser's decision on what to retain or refund is recorded as a waiver and, if money goes back, a separate outgoing payment. Cancelling is allowed while an attempt is active: the attempt runs to its end and any receipt applies (*owner decision, 8 Dec*). A cancelled obligation still accepts attempts for what was already due (§4; *owner decision, 8 Dec*) |
+| open | cancelled | organiser cancels participation | scheduled amounts due after the cancellation date never fall due. Receipts already applied stay applied; the organiser's decision on what to retain or refund is recorded as a waiver and, if money goes back, a separate outgoing payment. Cancelling is allowed while an attempt is active: the attempt runs to its end and any receipt applies (*owner decision, 8 Dec*). A cancelled obligation still accepts attempts for what was already due (§4; *owner decision, 8 Dec*); in a split, each leg does so independently (§5; *owner decision, 8 Dec*) |
 | paid | open | a waiver is withdrawn, or a line is corrected by the organiser with a dated adjustment | rare; the state follows the numbers, so it is allowed |
 
 **Overdue** is not a state. It is a flag: `open` and due now(O) > 0. It affects reminders and
@@ -181,7 +187,7 @@ created ──▶ failed
 |---|---|---|
 | created | open | the incoming payment is created and its identity (its URL) is stored on the attempt |
 | created | failed | creation refused (for example the node's client share is full, HTTP 429; *source:* `notes/payments.md`, `make_room`) |
-| created | failed | the outcome of the creation call is unknown and a list of the collector's incoming payments taken after the requested expiry has passed by the node's clock, and less than seven days after it, shows no request carrying this attempt's identifier. Before that moment the attempt stays `created` (*decision*, owner, 8 Dec; *inference* that such a request would still be listed, see `notes/adapter-contract.md` §11, G1). "The node's clock" is the time the list result itself carries from the provider (`providerTime`, contract §5.3); a list result without it resolves nothing, and the attempt stays `created` (*decision*) |
+| created | failed | the outcome of the creation call is unknown and a list of the collector's incoming payments taken after the requested expiry has passed by the node's clock, and less than seven days after it, shows no request carrying this attempt's identifier. Before that moment the attempt stays `created` (*decision*, owner, 8 Dec; the seven-day bound kept as written on review, *owner decision, 8 Dec*; *inference* that such a request would still be listed, see `notes/adapter-contract.md` §11, G1). "The node's clock" is the time the list result itself carries from the provider (`providerTime`, contract §5.3); a list result without it resolves nothing, and the attempt stays `created` (*decision*) |
 | open | receiving | a reconciliation read shows 0 < received < requested |
 | open, receiving | complete | a read shows completed, or received ≥ requested |
 | open, receiving | expired | a read shows expired, or the incoming payment is not found |
@@ -203,8 +209,10 @@ full-payment obligation, or due now(O) if the organiser or payer chooses to pay 
 (*decision*). Never more than outstanding(O). No other amount may be chosen. Paying only what is
 due now is offered outside splits only: an attempt on a leg always asks for the leg's outstanding
 (*owner decision, 8 Dec*). On a cancelled obligation an attempt asks for due now(O), whichever is
-chosen, since nothing after the cancellation falls due (*owner decision, 8 Dec*); what is due on
-one leg of a cancelled split is not decided, and such an attempt is refused (§8). The attempt also records the expiry it asked for;
+chosen, since nothing after the cancellation falls due (*owner decision, 8 Dec*). On a leg of a
+cancelled split it asks for due now(O, L), the leg's own, computed independently of the other
+legs (*owner decision, 8 Dec*; how due now(O, L) is computed is in §5). The attempt also records
+the expiry it asked for;
 the node's own maximum for a client is seven days and its default 24 hours (*source:*
 `notes/payments.md`, `IncomingPolicy::DEFAULT`).
 
@@ -293,11 +301,24 @@ every leg's outstanding is zero. A waiver names a leg. An attempt belongs to one
 one-active-attempt rule holds per (obligation, leg).
 
 The shares of a line across legs sum to the line's amount (*decision*; property P11 checks it).
+All legs are in the collection's asset (§1; *owner decision, 8 Dec*).
+
+**A cancelled split.** Each leg accepts attempts for what is already due on it, independently, as
+an ordinary cancelled obligation does (*owner decision, 8 Dec*). A leg has no stored schedule; its
+schedule is the obligation's schedule option applied to the leg's share of the lines, built by the
+same rule as the obligation's own (the last part taking the rounding remainder), with the leg's
+waivers and adjustments taken off or added as in §3. due now(O, L) is that schedule's amounts due
+on or before today and on or before the cancellation, minus applied(O, L), not below zero
+(*inference* from the decision; the leg schedules of one obligation may round differently from
+its own schedule by a few smallest units per date). An attempt on a leg asks for the leg's
+outstanding while the obligation is open (Q7); this is used only once it is cancelled.
 
 ### A fundraiser target is progress, not escrow
 
-A fundraiser collection has a target. **progress** = the sum of applied amounts over all its
-obligations plus its unmatched receipts, in the collection's asset. Pledges (lines on open
+A fundraiser collection has a target. **progress** = the sum of received amounts over all its
+obligations plus its unmatched receipts, in the collection's asset: every distinct receipt counts,
+money beyond a pledge or beyond the target included, and nothing is capped (*owner decision,
+8 Dec*). Money beyond a pledge is still that obligation's excess (§3, P7). Pledges (lines on open
 obligations) are not progress; a pledge is not a guaranteed charge. Reaching the target changes
 what is shown and nothing else: it closes nothing and blocks nothing; receipts after the target
 count further (*decision*). There is no escrow: money that arrived is the collector's whether or
@@ -320,11 +341,11 @@ plausible bug, not an absurd one.
 | **P5** | For every attempt in `expired`: it never leaves `expired`; a new attempt for the same (obligation, leg) can be created while the collection is open; every incoming payment the orchestrator created is referenced by exactly one attempt (nothing orphaned). (F1) | On expiry, delete the attempt row instead of marking it, so the incoming-payment URL is no longer referenced. *Or:* create the incoming payment before the attempt row exists. |
 | **P6** | A read showing received > 0 for an incoming payment whose attempt is terminal still creates or updates its receipt and applies it; the attempt's state does not change. | Skip reconciliation reads for attempts in a terminal state. |
 | **P7** | applied(O) ≤ owed(O); applied(O) + excess(O) = received(O); excess(O) ≥ 0; if excess(O) > 0 it is listed in the collector's excess report. | Apply received amounts without the cap, so applied can exceed owed and outstanding can go negative. |
-| **P8** | An obligation whose due date has passed accepts a new attempt exactly as one that has not; after `close`, creating an attempt is refused but a read with a higher received amount still updates the receipt and totals. A scheduled amount is due on its due date. A cancelled obligation accepts an attempt for exactly what fell due on or before its cancellation, less what was applied (*owner decisions, 8 Dec*). | Refuse attempt creation when due now(O) > 0. *Or:* stop the reconciliation loop for closed collections. |
+| **P8** | An obligation whose due date has passed accepts a new attempt exactly as one that has not; after `close`, creating an attempt is refused but a read with a higher received amount still updates the receipt and totals. A scheduled amount is due on its due date. A cancelled obligation accepts an attempt for exactly what fell due on or before its cancellation, less what was applied; on a leg of a cancelled split, exactly what fell due on that leg, less the leg's applied (*owner decisions, 8 Dec*). "Today" is the UTC date (*owner decision, 8 Dec*). | Refuse attempt creation when due now(O) > 0. *Or:* stop the reconciliation loop for closed collections. *And, for the split part:* take a leg's due amount from the whole obligation's schedule. |
 | **P9** | A receipt counts for collection *C* only if its incoming payment's URL is on *C*'s collector wallet address (of the leg). Given two collections with different collectors and equal amounts, a receipt at one never changes the other's totals. Switching the collector of a draft collection to each of school, teacher and parent yields a collection whose receipts are those at that wallet. | Match receipts to attempts by (amount, time window) instead of by URL. |
-| **P10** | For an instalment schedule of *n* amounts: the scheduled amounts sum to owed(O); when the collection's *starts with a payment at signup* setting is on, the first due date equals the acceptance date and there are *n* amounts; when it is off, the first due date is the first scheduled date and there are still *n* amounts. Toggling the setting changes due dates, never the sum. After waivers and downward adjustments the schedule still sums to owed(O), the reduction taken off the latest scheduled amounts first (*owner decision, 8 Dec*). | When the setting is on, prepend a signup instalment to the *n* scheduled ones instead of moving the first, so the sum exceeds owed. *And, for the waiver part:* take a waiver off the earliest scheduled amounts. |
+| **P10** | For an instalment schedule of *n* amounts: the scheduled amounts sum to owed(O); when the collection's *starts with a payment at signup* setting is on, the first due date equals the acceptance date and there are *n* amounts; when it is off, the first due date is the first scheduled date and there are still *n* amounts. Toggling the setting changes due dates, never the sum. After waivers and adjustments the schedule still sums to owed(O): an upward adjustment added to the latest scheduled amount, a reduction taken off the latest scheduled amounts first (*owner decisions, 8 Dec*). | When the setting is on, prepend a signup instalment to the *n* scheduled ones instead of moving the first, so the sum exceeds owed. *And, for the waiver part:* take a waiver off the earliest scheduled amounts. *And, for the upward part:* add an upward adjustment to the earliest scheduled amount. |
 | **P11** | In a split: for every line, the shares across legs sum to the line's amount; applied(O, L) depends only on leg *L*'s receipts; completing all attempts of one leg leaves every other leg's outstanding unchanged; O is `paid` iff every leg's outstanding is 0. | Apply a leg's receipt to the obligation's total outstanding rather than to the leg's. |
-| **P12** | progress(C) = sum over O of applied(O) + unmatched receipts of C. Issuing an obligation changes progress by 0; crossing the target changes no state and refuses nothing; a receipt after the target still increases progress. | Count owed (pledged) amounts of open obligations as progress. *Or:* close the collection when progress ≥ target. |
+| **P12** | progress(C) = sum over O of received(O) + unmatched receipts of C: money beyond a pledge counts in full (*owner decision, 8 Dec*). Issuing an obligation changes progress by 0; crossing the target changes no state and refuses nothing; a receipt after the target still increases progress. | Count owed (pledged) amounts of open obligations as progress. *Or:* close the collection when progress ≥ target. *Or:* cap each obligation's contribution at applied(O), so money beyond a pledge is left out. |
 | **P13** | owed(O) is never below zero: a waiver or adjustment that would take it there is refused. An issued O is `paid` iff outstanding(O) = 0, so an obligation waived to exactly zero is `paid` (*owner decision, 8 Dec*; this replaced "iff owed(O) > 0 and outstanding(O) = 0"). A waiver reduces owed(O) and leaves received(O) unchanged; withdrawing it restores both. | Keep the old condition owed(O) > 0, so an obligation waived to zero with nothing received stays `open`. *Or:* record a waiver as a receipt (increase received instead of decreasing owed). |
 | **P14** | Once a collection is `open`, its collector wallet address, asset and schedule options never change; an attempt's incoming payment is always on the address the collection had when it opened. | Allow the collector to be changed on an open collection and create later attempts at the new address. |
 | **P15** | requested(attempt) = outstanding(O, L) at creation (or due now, when the payer chooses so, outside splits only: *owner decision, 8 Dec*); never more than outstanding; for a replacement after a partial, requested equals the remainder. | Request owed(O) on every attempt, ignoring what was already applied. |
@@ -334,7 +355,7 @@ plausible bug, not an absurd one.
 | **P19** | Conservation at the collection: sum over O of received(O) + unmatched receipts = sum of the latest received amounts of all incoming payments on the collector's wallet address that reconciliation has seen; matching a receipt to an obligation moves it and never counts it twice. On a wallet shared by several collections the same holds per wallet, with the receipts held on the wallet added (*owner decision, 8 Dec*). | Drop receipts whose attempt cannot be found instead of recording them as unmatched. |
 | **P20** | Reminder eligibility: a reminder is sent only when O is `open`, due now(O) > 0, no attempt of O is active, and C is `open`; eligibility is re-evaluated after a reconciliation read at the moment of sending. | Compute eligibility once when the reminder list is shown and send from that list. |
 | **P21** | A read reporting a received amount lower than the stored receipt changes nothing and is logged. | Replace the stored amount with any value read, so a lower value reduces applied. |
-| **P22** | A `created` attempt whose creation outcome is unknown ends `failed` only when a list taken after its requested expiry, and less than seven days after it, by the provider's own time carried in the list result, shows no request with its identifier; at any earlier time, when the list shows the request, or when the list carries no provider time, it does not end `failed`, and while it is `created` no other attempt can be created for the obligation. | Treat any empty list as proof that the creation never happened, regardless of when the list was taken. |
+| **P22** | A `created` attempt whose creation outcome is unknown ends `failed` only when a list taken after its requested expiry, and less than seven days after it, by the provider's own time carried in the list result, shows no request with its identifier (the seven-day bound stays: *owner decision, 8 Dec*); at any earlier time, when the list shows the request, or when the list carries no provider time, it does not end `failed`, and while it is `created` no other attempt can be created for the obligation. | Treat any empty list as proof that the creation never happened, regardless of when the list was taken. |
 
 ### Coverage
 
@@ -357,7 +378,7 @@ plausible bug, not an absurd one.
 | Fundraiser target as progress | P12 |
 | Overpayment | P7 |
 | Family total = sum of distinct receipts | P1, P16 |
-| Owner decisions of 8 Dec (§8) | P8, P10, P13, P15, P19, P22 |
+| Owner decisions of 8 Dec (§8) | P8, P10, P12, P13, P15, P19, P22 |
 
 ## 7. What this note does not decide
 
@@ -371,7 +392,7 @@ plausible bug, not an absurd one.
 - Reconciliation cadence, retry and backoff: operational, not a money rule, provided every read
   obeys P1–P2 and P21.
 
-## 8. Owner decisions of 8 Dec 2026, and what is still open
+## 8. Owner decisions of 8 Dec 2026
 
 The first build of the orchestrator's domain against this note found places where the rules were
 silent or ambiguous; it stopped short of each and listed it (`harness/OPEN_QUESTIONS.md`). The
@@ -394,24 +415,18 @@ lost creation is judged (§4, P22; contract §5.3 `providerTime`); an observatio
 amount reached the requested amount under another status (§4); an observation in another asset
 (§1); split shares that do not sum (§5).
 
-**Still open, for the owner** (each would change or add a money rule; the code refuses or leaves
-things as they were until it is decided):
+**Decided by the owner on 8 Dec 2026, after the review.** The review left seven questions that
+would each change or add a money rule; the owner answered them the same day. Each is now a rule,
+marked *owner decision, 8 Dec*:
 
-- **What is due on one leg of a cancelled split?** Q4 (pay what is due) and Q7 (a leg asks for its
-  outstanding) meet here; a leg has no schedule of its own. An attempt on a leg of a cancelled
-  split is refused.
-- **Where does an upward adjustment go in the schedule?** Q9 covers waivers and downward
-  adjustments. An upward one is left out of the schedule, so it raises owed(O) but never falls due
-  (and the schedule sums to less than owed(O)).
-- **May an obligation be issued with nothing owed?** After Q6 such an obligation is `paid` at once.
-  Nothing refuses it.
-- **Is excess fundraiser progress?** Progress counts applied amounts and unmatched receipts (§5), so
-  money a family sends beyond its pledge is shown as excess and not as progress.
-- **Which calendar is "today"?** Due dates are dates; the domain judges them in UTC. A collection
-  whose families live far from UTC would see an amount fall due a few hours early or late.
-- **The seven-day bound in the lost-creation rule** (G1) is there so that an unpaid request the node
-  has already deleted is not taken for one never created. Failing such an attempt would move no
-  money either way (nothing was received; a paid request is never deleted), so the bound could be
-  dropped; keeping it is the rule as decided (*inference* for the observation; the rule is
-  unchanged).
+| Question | Decision | Where |
+|---|---|---|
+| What is due on one leg of a cancelled split? | Each leg accepts attempts for what is already due on it, independently, as an ordinary cancelled obligation does. | §4 requested amount, §5 a cancelled split, P8 |
+| Where does an upward adjustment go in the schedule? | On the latest scheduled amount (the mirror of a waiver). | §3 amounts, P10 |
+| May an obligation be issued with nothing owed? | No: issuing it is refused. | §3 states |
+| Is money beyond a pledge fundraiser progress? | Yes: every distinct receipt counts, nothing capped. | §5 fundraiser, P12 |
+| Which calendar day is "today"? | The UTC date. | §3 due now, P8 |
+| Is the seven-day bound of the lost-creation rule (G1) needed? | It stays as written. | §4 attempt states, P22 |
+| May a split's legs differ in asset? | No: they share the collection's asset; a split whose legs differ is refused. | §1 money, §5 |
 
+Nothing is left open from the domain build.
