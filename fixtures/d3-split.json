@@ -1,0 +1,215 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "d3-split",
+  "description": "One expense split between two beneficiaries, the school (trip part) and the parents' association (gift part), each an independent leg with its own wallet. Both wallets are XRP so the collection has one asset. A planned failure on one leg: the gift leg's attempt expires before the payer approves.",
+  "serves": {
+    "scenarios": [
+      "D3"
+    ],
+    "failureCases": [
+      "F1"
+    ],
+    "properties": [
+      "P4",
+      "P5",
+      "P11",
+      "P12"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-d3-fam-a",
+      "kind": "guardian",
+      "displayName": "Guardian D3-FAM-A",
+      "family": "d3-fam-a"
+    },
+    {
+      "id": "m-d3-fam-b",
+      "kind": "guardian",
+      "displayName": "Guardian D3-FAM-B",
+      "family": "d3-fam-b"
+    }
+  ],
+  "families": [
+    {
+      "id": "d3-fam-a",
+      "label": "Split family a",
+      "guardians": [
+        "m-d3-fam-a"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    },
+    {
+      "id": "d3-fam-b",
+      "label": "Split family b",
+      "guardians": [
+        "m-d3-fam-b"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "d3-split",
+      "purpose": "Trip seat plus class gift, split between school and association",
+      "kind": "split",
+      "state": "open",
+      "organiser": "m-organiser",
+      "asset": {
+        "assetCode": "XRP",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09",
+      "legs": [
+        {
+          "id": "school",
+          "collector": "c-school-xrp",
+          "rule": "fixed per line"
+        },
+        {
+          "id": "gift",
+          "collector": "c-assoc",
+          "rule": "fixed per line"
+        }
+      ],
+      "plannedFailure": {
+        "leg": "gift",
+        "how": "attempt expires before the payer approves",
+        "family": "d3-fam-a"
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-d3-a",
+      "collection": "d3-split",
+      "family": "d3-fam-a",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d3-fam-a-l1",
+          "label": "Trip seat plus gift",
+          "amount": "30000000000",
+          "shares": [
+            {
+              "leg": "school",
+              "amount": "25000000000"
+            },
+            {
+              "leg": "gift",
+              "amount": "5000000000"
+            }
+          ]
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "30000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "25000000000"
+      },
+      "liveNote": "School leg of 25 completes; the gift leg of 5 is the planned failure, so received is 25 and outstanding 5."
+    },
+    {
+      "id": "o-d3-b",
+      "collection": "d3-split",
+      "family": "d3-fam-b",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d3-fam-b-l1",
+          "label": "Trip seat plus gift",
+          "amount": "30000000000",
+          "shares": [
+            {
+              "leg": "school",
+              "amount": "25000000000"
+            },
+            {
+              "leg": "gift",
+              "amount": "5000000000"
+            }
+          ]
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "30000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 1,
+            "leg": "school",
+            "attempt": "at-d3-b-school",
+            "status": "completed",
+            "receivedAmount": "25000000000"
+          },
+          {
+            "order": 2,
+            "leg": "gift",
+            "attempt": "at-d3-b-gift",
+            "status": "completed",
+            "receivedAmount": "5000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "id": "d3-end",
+      "afterOrder": 99,
+      "description": "Family A paid its school leg and not its gift leg; family B paid both.",
+      "collection": {
+        "received": "55000000000",
+        "owed": "60000000000",
+        "outstanding": "5000000000",
+        "excess": "0"
+      },
+      "legs": {
+        "school": {
+          "received": "50000000000",
+          "owed": "50000000000"
+        },
+        "gift": {
+          "received": "5000000000",
+          "owed": "10000000000"
+        }
+      },
+      "obligationStates": {
+        "paid": 1,
+        "open": 1
+      }
+    }
+  ]
+}

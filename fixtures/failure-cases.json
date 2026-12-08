@@ -1,0 +1,1181 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "failure-cases",
+  "description": "Scripted cases for the failure tests: an expiring request (F1), a partial payment (F3), the same receipt seen twice (F4), and the cases around them (late receipt, lower read, two guardians at once, closed collection, excess). Each case is a list of steps with the state expected after each; a test replays the steps against the domain and compares.",
+  "serves": {
+    "scenarios": [],
+    "failureCases": [
+      "F1",
+      "F3",
+      "F4"
+    ],
+    "properties": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P15",
+      "P18",
+      "P21"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-z1-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z1-A",
+      "family": "fam-z1"
+    },
+    {
+      "id": "m-z1-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z1-B",
+      "family": "fam-z1"
+    },
+    {
+      "id": "m-z2-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z2-A",
+      "family": "fam-z2"
+    },
+    {
+      "id": "m-z2-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z2-B",
+      "family": "fam-z2"
+    },
+    {
+      "id": "m-z3-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z3-A",
+      "family": "fam-z3"
+    },
+    {
+      "id": "m-z3-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z3-B",
+      "family": "fam-z3"
+    },
+    {
+      "id": "m-z4-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z4-A",
+      "family": "fam-z4"
+    },
+    {
+      "id": "m-z4-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z4-B",
+      "family": "fam-z4"
+    },
+    {
+      "id": "m-z5-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z5-A",
+      "family": "fam-z5"
+    },
+    {
+      "id": "m-z5-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z5-B",
+      "family": "fam-z5"
+    },
+    {
+      "id": "m-z6-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z6-A",
+      "family": "fam-z6"
+    },
+    {
+      "id": "m-z6-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z6-B",
+      "family": "fam-z6"
+    },
+    {
+      "id": "m-z7-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z7-A",
+      "family": "fam-z7"
+    },
+    {
+      "id": "m-z7-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z7-B",
+      "family": "fam-z7"
+    },
+    {
+      "id": "m-z8-a",
+      "kind": "guardian",
+      "displayName": "Guardian Z8-A",
+      "family": "fam-z8"
+    },
+    {
+      "id": "m-z8-b",
+      "kind": "guardian",
+      "displayName": "Guardian Z8-B",
+      "family": "fam-z8"
+    }
+  ],
+  "families": [
+    {
+      "id": "fam-z1",
+      "label": "Case family z1",
+      "guardians": [
+        "m-z1-a",
+        "m-z1-b"
+      ]
+    },
+    {
+      "id": "fam-z2",
+      "label": "Case family z2",
+      "guardians": [
+        "m-z2-a",
+        "m-z2-b"
+      ]
+    },
+    {
+      "id": "fam-z3",
+      "label": "Case family z3",
+      "guardians": [
+        "m-z3-a",
+        "m-z3-b"
+      ]
+    },
+    {
+      "id": "fam-z4",
+      "label": "Case family z4",
+      "guardians": [
+        "m-z4-a",
+        "m-z4-b"
+      ]
+    },
+    {
+      "id": "fam-z5",
+      "label": "Case family z5",
+      "guardians": [
+        "m-z5-a",
+        "m-z5-b"
+      ]
+    },
+    {
+      "id": "fam-z6",
+      "label": "Case family z6",
+      "guardians": [
+        "m-z6-a",
+        "m-z6-b"
+      ]
+    },
+    {
+      "id": "fam-z7",
+      "label": "Case family z7",
+      "guardians": [
+        "m-z7-a",
+        "m-z7-b"
+      ]
+    },
+    {
+      "id": "fam-z8",
+      "label": "Case family z8",
+      "guardians": [
+        "m-z8-a",
+        "m-z8-b"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "cases",
+      "purpose": "Synthetic collection for the scripted cases",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-16",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "cases-close",
+      "purpose": "Synthetic collection closed during a case",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-16",
+      "opensOn": "2026-12-09"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-case-z1",
+      "collection": "cases",
+      "family": "fam-z1",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z1-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z1-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z2",
+      "collection": "cases",
+      "family": "fam-z2",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z2-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z2-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z3",
+      "collection": "cases",
+      "family": "fam-z3",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z3-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z3-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z4",
+      "collection": "cases",
+      "family": "fam-z4",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z4-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z4-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z5",
+      "collection": "cases",
+      "family": "fam-z5",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z5-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z5-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z6",
+      "collection": "cases",
+      "family": "fam-z6",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z6-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z6-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z7",
+      "collection": "cases-close",
+      "family": "fam-z7",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z7-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z7-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    },
+    {
+      "id": "o-case-z8",
+      "collection": "cases",
+      "family": "fam-z8",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "z8-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-z8-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Behaviour is scripted by the case in this file."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-f1-expiry",
+      "title": "F1: the request expires before approval; a new request can be issued; nothing is orphaned",
+      "serves": {
+        "failureCases": [
+          "F1"
+        ],
+        "properties": [
+          "P5",
+          "P8",
+          "P15"
+        ]
+      },
+      "obligation": "o-case-z1",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z1-at1",
+          "by": "m-z1-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-10T11:00:00Z",
+          "expect": {
+            "attempts": {
+              "z1-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z1-at1",
+          "status": "expired",
+          "receivedAmount": "0",
+          "expect": {
+            "attempts": {
+              "z1-at1": "expired"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T12:05:00Z",
+          "attempt": "z1-at2",
+          "by": "m-z1-b",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-11T12:00:00Z",
+          "expect": {
+            "attempts": {
+              "z1-at1": "expired",
+              "z1-at2": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T14:00:00Z",
+          "attempt": "z1-at2",
+          "status": "completed",
+          "receivedAmount": "25000000000",
+          "expect": {
+            "attempts": {
+              "z1-at1": "expired",
+              "z1-at2": "complete"
+            },
+            "received": "25000000000",
+            "applied": "25000000000",
+            "outstanding": "0",
+            "excess": "0",
+            "obligation": "paid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-f1-late-receipt",
+      "title": "A receipt learned after the attempt was recorded expired still applies; the attempt stays expired",
+      "serves": {
+        "failureCases": [
+          "F1"
+        ],
+        "properties": [
+          "P6"
+        ]
+      },
+      "obligation": "o-case-z2",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z2-at1",
+          "by": "m-z2-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-10T11:00:00Z",
+          "expect": {
+            "attempts": {
+              "z2-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z2-at1",
+          "status": "expired",
+          "receivedAmount": "0",
+          "expect": {
+            "attempts": {
+              "z2-at1": "expired"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T13:00:00Z",
+          "attempt": "z2-at1",
+          "status": "expired",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z2-at1": "expired"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-f3-partial",
+      "title": "F3: a partial payment is credited once and the remainder stays due; a replacement asks only for the remainder",
+      "serves": {
+        "failureCases": [
+          "F3"
+        ],
+        "properties": [
+          "P1",
+          "P3",
+          "P15",
+          "P18"
+        ]
+      },
+      "obligation": "o-case-z3",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z3-at1",
+          "by": "m-z3-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-11T10:00:00Z",
+          "expect": {
+            "attempts": {
+              "z3-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T11:00:00Z",
+          "attempt": "z3-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z3-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z3-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z3-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-11T10:05:00Z",
+          "attempt": "z3-at1",
+          "status": "expired",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z3-at1": "expired"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "createAttempt",
+          "at": "2026-12-11T11:00:00Z",
+          "attempt": "z3-at2",
+          "by": "m-z3-a",
+          "requested": "15000000000",
+          "expiresAt": "2026-12-12T10:00:00Z",
+          "expect": {
+            "attempts": {
+              "z3-at1": "expired",
+              "z3-at2": "open"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-11T13:00:00Z",
+          "attempt": "z3-at2",
+          "status": "completed",
+          "receivedAmount": "15000000000",
+          "expect": {
+            "attempts": {
+              "z3-at1": "expired",
+              "z3-at2": "complete"
+            },
+            "received": "25000000000",
+            "applied": "25000000000",
+            "outstanding": "0",
+            "excess": "0",
+            "obligation": "paid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-f4-duplicate-receipt",
+      "title": "F4: reconciliation sees the same receipt twice, or from two workers; totals do not change",
+      "serves": {
+        "failureCases": [
+          "F4"
+        ],
+        "properties": [
+          "P1",
+          "P2"
+        ]
+      },
+      "obligation": "o-case-z4",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z4-at1",
+          "by": "m-z4-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-11T10:00:00Z",
+          "expect": {
+            "attempts": {
+              "z4-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T11:00:00Z",
+          "attempt": "z4-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z4-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T11:00:00Z",
+          "attempt": "z4-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z4-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T11:00:00Z",
+          "attempt": "z4-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z4-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z4-at1",
+          "status": "completed",
+          "receivedAmount": "25000000000",
+          "expect": {
+            "attempts": {
+              "z4-at1": "complete"
+            },
+            "received": "25000000000",
+            "applied": "25000000000",
+            "outstanding": "0",
+            "excess": "0",
+            "obligation": "paid"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z4-at1",
+          "status": "completed",
+          "receivedAmount": "25000000000",
+          "expect": {
+            "attempts": {
+              "z4-at1": "complete"
+            },
+            "received": "25000000000",
+            "applied": "25000000000",
+            "outstanding": "0",
+            "excess": "0",
+            "obligation": "paid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-lower-read",
+      "title": "A read reporting less than the stored receipt changes nothing",
+      "serves": {
+        "failureCases": [
+          "F4"
+        ],
+        "properties": [
+          "P21"
+        ]
+      },
+      "obligation": "o-case-z5",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z5-at1",
+          "by": "m-z5-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-11T10:00:00Z",
+          "expect": {
+            "attempts": {
+              "z5-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T11:00:00Z",
+          "attempt": "z5-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z5-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z5-at1",
+          "status": "receiving",
+          "receivedAmount": "4000000000",
+          "expect": {
+            "attempts": {
+              "z5-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-two-guardians",
+      "title": "Two guardians start a payment at once, after the due date: one attempt, one refusal that names it",
+      "serves": {
+        "failureCases": [],
+        "properties": [
+          "P4",
+          "P8"
+        ]
+      },
+      "obligation": "o-case-z6",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-20T09:00:00Z",
+          "attempt": "z6-at1",
+          "by": "m-z6-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-13T08:00:00Z",
+          "expect": {
+            "attempts": {
+              "z6-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "createAttempt",
+          "at": "2026-12-20T09:00:00Z",
+          "attempt": "z6-at2",
+          "by": "m-z6-b",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-13T08:00:00Z",
+          "expect": {
+            "refused": {
+              "namesAttempt": "z6-at1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-close",
+      "title": "After the collection closes no new attempt is made, but a higher read still updates the receipt",
+      "serves": {
+        "failureCases": [],
+        "properties": [
+          "P8"
+        ]
+      },
+      "obligation": "o-case-z7",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z7-at1",
+          "by": "m-z7-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-11T10:00:00Z",
+          "expect": {
+            "attempts": {
+              "z7-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T11:00:00Z",
+          "attempt": "z7-at1",
+          "status": "receiving",
+          "receivedAmount": "10000000000",
+          "expect": {
+            "attempts": {
+              "z7-at1": "receiving"
+            },
+            "received": "10000000000",
+            "applied": "10000000000",
+            "outstanding": "15000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "closeCollection",
+          "at": "2026-12-10T12:00:00Z"
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T13:00:00Z",
+          "attempt": "z7-at1",
+          "status": "receiving",
+          "receivedAmount": "20000000000",
+          "expect": {
+            "attempts": {
+              "z7-at1": "receiving"
+            },
+            "received": "20000000000",
+            "applied": "20000000000",
+            "outstanding": "5000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T14:00:00Z",
+          "attempt": "z7-at2",
+          "by": "m-z7-b",
+          "requested": "5000000000",
+          "expiresAt": "2026-12-12T12:00:00Z",
+          "expect": {
+            "refused": {
+              "reason": "collection closed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-excess",
+      "title": "A late receipt beside a replacement: the cap applies and the excess is flagged",
+      "serves": {
+        "failureCases": [
+          "F1"
+        ],
+        "properties": [
+          "P6",
+          "P7"
+        ]
+      },
+      "obligation": "o-case-z8",
+      "steps": [
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T10:00:00Z",
+          "attempt": "z8-at1",
+          "by": "m-z8-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-10T11:00:00Z",
+          "expect": {
+            "attempts": {
+              "z8-at1": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T12:00:00Z",
+          "attempt": "z8-at1",
+          "status": "expired",
+          "receivedAmount": "0",
+          "expect": {
+            "attempts": {
+              "z8-at1": "expired"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "createAttempt",
+          "at": "2026-12-10T12:05:00Z",
+          "attempt": "z8-at2",
+          "by": "m-z8-a",
+          "requested": "25000000000",
+          "expiresAt": "2026-12-11T12:00:00Z",
+          "expect": {
+            "attempts": {
+              "z8-at1": "expired",
+              "z8-at2": "open"
+            },
+            "received": "0",
+            "applied": "0",
+            "outstanding": "25000000000",
+            "excess": "0",
+            "obligation": "open"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T13:00:00Z",
+          "attempt": "z8-at2",
+          "status": "completed",
+          "receivedAmount": "25000000000",
+          "expect": {
+            "attempts": {
+              "z8-at1": "expired",
+              "z8-at2": "complete"
+            },
+            "received": "25000000000",
+            "applied": "25000000000",
+            "outstanding": "0",
+            "excess": "0",
+            "obligation": "paid"
+          }
+        },
+        {
+          "do": "observe",
+          "at": "2026-12-10T14:00:00Z",
+          "attempt": "z8-at1",
+          "status": "expired",
+          "receivedAmount": "25000000000",
+          "expect": {
+            "attempts": {
+              "z8-at1": "expired",
+              "z8-at2": "complete"
+            },
+            "received": "50000000000",
+            "applied": "25000000000",
+            "outstanding": "0",
+            "excess": "25000000000",
+            "obligation": "paid"
+          }
+        }
+      ]
+    }
+  ]
+}

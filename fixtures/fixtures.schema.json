@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/dassie-flow/fixtures/1",
+  "title": "Dassie Flow fixture set, version 1",
+  "description": "One fixture file: some of wallets, organisations, members, families, collectors, collections, obligations, unmatched receipts, expectations and scripted cases. Files form one set: ids are unique across the set and references resolve across it (checked by validate.ts; JSON Schema cannot check them). Amounts are decimal strings of integers in the smallest unit of the asset, as in the adapter contract.",
+  "type": "object",
+  "required": ["fixtures", "id", "description", "serves"],
+  "additionalProperties": false,
+  "properties": {
+    "fixtures": { "const": "fixtures/1" },
+    "id": { "$ref": "#/$defs/id" },
+    "description": { "type": "string", "minLength": 1 },
+    "serves": { "$ref": "#/$defs/serves" },
+    "wallets": { "type": "array", "items": { "$ref": "#/$defs/wallet" } },
+    "organisations": { "type": "array", "items": { "$ref": "#/$defs/organisation" } },
+    "members": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+    "families": { "type": "array", "items": { "$ref": "#/$defs/family" } },
+    "collectors": { "type": "array", "items": { "$ref": "#/$defs/collector" } },
+    "collections": { "type": "array", "items": { "$ref": "#/$defs/collection" } },
+    "obligations": { "type": "array", "items": { "$ref": "#/$defs/obligation" } },
+    "unmatchedReceipts": { "type": "array", "items": { "$ref": "#/$defs/unmatchedReceipt" } },
+    "expectations": { "type": "array", "items": { "$ref": "#/$defs/expectation" } },
+    "cases": { "type": "array", "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "date": { "type": "string", "format": "date" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "amount": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$", "description": "Integer count of the asset's smallest unit." },
+    "asset": {
+      "type": "object", "required": ["assetCode", "assetScale"], "additionalProperties": false,
+      "properties": { "assetCode": { "type": "string", "minLength": 1 }, "assetScale": { "type": "integer", "minimum": 0 } }
+    },
+    "serves": {
+      "type": "object", "required": ["scenarios", "failureCases", "properties"], "additionalProperties": false,
+      "description": "What this file is for: demo scenarios D1-D10, failure cases F1-F6, and the properties P1-P22 of money-rules.md.",
+      "properties": {
+        "scenarios": { "type": "array", "items": { "type": "string", "pattern": "^D([1-9]|10)$" }, "uniqueItems": true },
+        "failureCases": { "type": "array", "items": { "type": "string", "pattern": "^F[1-6]$" }, "uniqueItems": true },
+        "properties": { "type": "array", "items": { "type": "string", "pattern": "^P([1-9]|1[0-9]|2[0-2])$" }, "uniqueItems": true }
+      }
+    },
+    "wallet": {
+      "type": "object", "required": ["id", "address", "node", "assetCode", "assetScale", "label", "evidence", "note"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "address": { "type": "string", "format": "uri", "pattern": "^https://[a-z0-9.-]+(:[0-9]+)?/pay/[a-z]+$" },
+        "node": { "type": "string", "pattern": "^d[0-9]+$", "description": "The demo network's node name." },
+        "assetCode": { "type": "string" },
+        "assetScale": { "type": "integer", "minimum": 0 },
+        "label": { "enum": ["source", "inference", "runtime observation", "untested"], "description": "How the address is known to answer." },
+        "evidence": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "organisation": {
+      "type": "object", "required": ["id", "kind", "name"], "additionalProperties": false,
+      "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "enum": ["school", "association"] }, "name": { "type": "string", "pattern": "^Synthetic " } }
+    },
+    "member": {
+      "type": "object", "required": ["id", "kind", "displayName"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["organiser", "teacher", "guardian"] },
+        "displayName": { "type": "string", "pattern": "^(Guardian|Teacher|Organiser) [A-Z0-9-]+", "description": "A label, never a person's name." },
+        "family": { "$ref": "#/$defs/id" },
+        "organisation": { "$ref": "#/$defs/id" }
+      }
+    },
+    "family": {
+      "type": "object", "required": ["id", "label", "guardians"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "guardians": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1 },
+        "liveWallets": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Wallets of the demo network this family can pay from live; none for a simulated family." }
+      }
+    },
+    "collector": {
+      "type": "object", "required": ["id", "kind", "name", "owner", "wallet"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["school", "teacher", "parent", "association"] },
+        "name": { "type": "string" },
+        "owner": { "$ref": "#/$defs/id", "description": "An organisation or a member." },
+        "wallet": { "$ref": "#/$defs/id" },
+        "note": { "type": "string" }
+      }
+    },
+    "scheduleOption": {
+      "type": "object", "required": ["id", "label", "parts"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "parts": {
+          "type": "array", "minItems": 1,
+          "description": "Scheduled amounts in due-date order. Amount of a part = floor(total * weight / sum of weights); the last part takes the remainder.",
+          "items": { "type": "object", "required": ["weight", "due"], "additionalProperties": false, "properties": { "weight": { "type": "integer", "minimum": 1 }, "due": { "$ref": "#/$defs/date" } } }
+        }
+      }
+    },
+    "leg": {
+      "type": "object", "required": ["id", "collector", "rule"], "additionalProperties": false,
+      "properties": { "id": { "$ref": "#/$defs/id" }, "collector": { "$ref": "#/$defs/id" }, "rule": { "enum": ["fixed per line", "percentage of line"] } }
+    },
+    "collection": {
+      "type": "object", "required": ["id", "purpose", "kind", "state", "organiser", "asset", "startsWithSignupPayment", "scheduleOptions", "dueDate", "opensOn"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "purpose": { "type": "string" },
+        "kind": { "enum": ["trip", "camp", "direct", "split", "fundraiser"] },
+        "state": { "enum": ["draft", "open", "closed"] },
+        "organiser": { "$ref": "#/$defs/id" },
+        "collector": { "$ref": "#/$defs/id", "description": "Required unless the collection has legs." },
+        "legs": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/leg" } },
+        "asset": { "$ref": "#/$defs/asset" },
+        "startsWithSignupPayment": { "type": "boolean" },
+        "scheduleOptions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scheduleOption" } },
+        "dueDate": { "$ref": "#/$defs/date" },
+        "opensOn": { "$ref": "#/$defs/date" },
+        "prices": { "type": "array", "items": { "type": "object", "required": ["id", "label", "amount"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/id" }, "label": { "type": "string" }, "amount": { "$ref": "#/$defs/amount" } } } },
+        "target": { "$ref": "#/$defs/amount" },
+        "targetNote": { "type": "string" },
+        "plannedFailure": { "type": "object", "required": ["leg", "how", "family"], "additionalProperties": false, "properties": { "leg": { "$ref": "#/$defs/id" }, "how": { "type": "string" }, "family": { "$ref": "#/$defs/id" } } },
+        "runHint": { "type": "string" }
+      },
+      "oneOf": [{ "required": ["collector"], "not": { "required": ["legs"] } }, { "required": ["legs"], "not": { "required": ["collector"] } }]
+    },
+    "line": {
+      "type": "object", "required": ["id", "label", "amount"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "amount": { "$ref": "#/$defs/amount" },
+        "participant": { "$ref": "#/$defs/id", "description": "An opaque reference; it is never a name." },
+        "shares": { "type": "array", "description": "In a split: the line's amount per leg; they sum to the line's amount.", "items": { "type": "object", "required": ["leg", "amount"], "additionalProperties": false, "properties": { "leg": { "$ref": "#/$defs/id" }, "amount": { "$ref": "#/$defs/amount" } } } }
+      }
+    },
+    "payer": {
+      "type": "object", "required": ["mode"], "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["live", "simulated"] },
+        "wallet": { "$ref": "#/$defs/id" },
+        "expectedReceived": { "$ref": "#/$defs/amount", "description": "Live only: what the receiving side should report once the live payer has paid, if the run goes as planned." }
+      },
+      "allOf": [{ "if": { "properties": { "mode": { "const": "live" } } }, "then": { "required": ["wallet", "expectedReceived"] } }]
+    },
+    "read": {
+      "type": "object", "required": ["order", "attempt", "status", "receivedAmount"], "additionalProperties": false,
+      "description": "What the receiving side reports for one attempt's incoming payment, as the mock adapter should answer. receivedAmount is cumulative.",
+      "properties": {
+        "order": { "type": "integer", "minimum": 1, "description": "Global replay order within the file." },
+        "attempt": { "$ref": "#/$defs/id" },
+        "leg": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["open", "receiving", "completed", "expired", "not_found"] },
+        "receivedAmount": { "$ref": "#/$defs/amount" },
+        "requested": { "$ref": "#/$defs/amount", "description": "Set when it differs from the obligation's whole amount." },
+        "note": { "type": "string" }
+      }
+    },
+    "obligation": {
+      "type": "object", "required": ["id", "collection", "family", "state", "issuedOn", "lines", "scheduleOption", "schedule", "payer"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "collection": { "$ref": "#/$defs/id" },
+        "family": { "$ref": "#/$defs/id" },
+        "state": { "enum": ["draft", "open", "paid", "cancelled"] },
+        "issuedOn": { "$ref": "#/$defs/date" },
+        "acceptedOn": { "$ref": "#/$defs/date", "description": "The day the family accepted the schedule; the signup instalment falls due on it when the collection's setting is on." },
+        "lines": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/line" } },
+        "waivers": { "type": "array", "items": { "type": "object", "required": ["amount", "on"], "additionalProperties": false, "properties": { "amount": { "$ref": "#/$defs/amount" }, "on": { "$ref": "#/$defs/date" }, "leg": { "$ref": "#/$defs/id" } } } },
+        "scheduleOption": { "$ref": "#/$defs/id" },
+        "schedule": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["due", "amount"], "additionalProperties": false, "properties": { "due": { "$ref": "#/$defs/date" }, "amount": { "$ref": "#/$defs/amount" } } } },
+        "payer": { "$ref": "#/$defs/payer" },
+        "simulation": { "type": "object", "required": ["reads"], "additionalProperties": false, "properties": { "reads": { "type": "array", "items": { "$ref": "#/$defs/read" } }, "note": { "type": "string" } } },
+        "liveNote": { "type": "string" }
+      }
+    },
+    "unmatchedReceipt": {
+      "type": "object", "required": ["collection", "order", "incomingPayment", "wallet", "receivedAmount"], "additionalProperties": false,
+      "properties": { "collection": { "$ref": "#/$defs/id" }, "order": { "type": "integer" }, "incomingPayment": { "type": "string", "format": "uri" }, "wallet": { "$ref": "#/$defs/id" }, "receivedAmount": { "$ref": "#/$defs/amount" }, "note": { "type": "string" } }
+    },
+    "expectation": {
+      "type": "object", "required": ["id", "afterOrder", "description"], "additionalProperties": false,
+      "description": "Totals expected once every scripted read up to and including `afterOrder` has been applied and live payers (if any) have paid as their obligation says.",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "afterOrder": { "type": "integer", "minimum": 0 },
+        "description": { "type": "string" },
+        "collection": { "type": "object", "additionalProperties": { "type": ["string", "boolean"] } },
+        "legs": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "$ref": "#/$defs/amount" } } },
+        "obligationStates": { "type": "object", "additionalProperties": { "type": "integer" } }
+      }
+    },
+    "expect": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "attempts": { "type": "object", "additionalProperties": { "enum": ["created", "open", "receiving", "complete", "expired", "failed"] } },
+        "received": { "$ref": "#/$defs/amount" },
+        "applied": { "$ref": "#/$defs/amount" },
+        "outstanding": { "$ref": "#/$defs/amount" },
+        "excess": { "$ref": "#/$defs/amount" },
+        "obligation": { "enum": ["draft", "open", "paid", "cancelled"] },
+        "refused": { "type": "object", "additionalProperties": false, "properties": { "namesAttempt": { "$ref": "#/$defs/id" }, "reason": { "type": "string" } } }
+      }
+    },
+    "step": {
+      "oneOf": [
+        { "type": "object", "required": ["do", "at", "attempt", "by", "requested", "expiresAt"], "additionalProperties": false,
+          "properties": { "do": { "const": "createAttempt" }, "at": { "$ref": "#/$defs/timestamp" }, "attempt": { "$ref": "#/$defs/id" }, "by": { "$ref": "#/$defs/id" }, "requested": { "$ref": "#/$defs/amount" }, "expiresAt": { "$ref": "#/$defs/timestamp" }, "expect": { "$ref": "#/$defs/expect" } } },
+        { "type": "object", "required": ["do", "at", "attempt", "status", "receivedAmount"], "additionalProperties": false,
+          "properties": { "do": { "const": "observe" }, "at": { "$ref": "#/$defs/timestamp" }, "attempt": { "$ref": "#/$defs/id" }, "status": { "enum": ["open", "receiving", "completed", "expired", "not_found"] }, "receivedAmount": { "$ref": "#/$defs/amount" }, "expect": { "$ref": "#/$defs/expect" } } },
+        { "type": "object", "required": ["do", "at"], "additionalProperties": false,
+          "properties": { "do": { "const": "closeCollection" }, "at": { "$ref": "#/$defs/timestamp" }, "expect": { "$ref": "#/$defs/expect" } } }
+      ]
+    },
+    "case": {
+      "type": "object", "required": ["id", "title", "serves", "obligation", "steps"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "serves": { "type": "object", "required": ["failureCases", "properties"], "additionalProperties": false, "properties": { "failureCases": { "$ref": "#/$defs/serves/properties/failureCases" }, "properties": { "$ref": "#/$defs/serves/properties/properties" } } },
+        "obligation": { "$ref": "#/$defs/id" },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
+      }
+    }
+  }
+}

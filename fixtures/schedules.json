@@ -1,0 +1,415 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "schedules",
+  "description": "Instalment schedules and the per-collection setting for a payment at signup: two collections identical but for the setting, each with a 3-weekly and a 6-monthly obligation of the same total.",
+  "serves": {
+    "scenarios": [],
+    "failureCases": [],
+    "properties": [
+      "P10",
+      "P13",
+      "P17",
+      "P18"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-camp-on-a",
+      "kind": "guardian",
+      "displayName": "Guardian CAMP-ON-A",
+      "family": "camp-on-a"
+    },
+    {
+      "id": "m-camp-on-b",
+      "kind": "guardian",
+      "displayName": "Guardian CAMP-ON-B",
+      "family": "camp-on-b"
+    },
+    {
+      "id": "m-camp-off-a",
+      "kind": "guardian",
+      "displayName": "Guardian CAMP-OFF-A",
+      "family": "camp-off-a"
+    },
+    {
+      "id": "m-camp-off-b",
+      "kind": "guardian",
+      "displayName": "Guardian CAMP-OFF-B",
+      "family": "camp-off-b"
+    }
+  ],
+  "families": [
+    {
+      "id": "camp-on-a",
+      "label": "Camp family on A",
+      "guardians": [
+        "m-camp-on-a"
+      ]
+    },
+    {
+      "id": "camp-on-b",
+      "label": "Camp family on B",
+      "guardians": [
+        "m-camp-on-b"
+      ]
+    },
+    {
+      "id": "camp-off-a",
+      "label": "Camp family off A",
+      "guardians": [
+        "m-camp-off-a"
+      ]
+    },
+    {
+      "id": "camp-off-b",
+      "label": "Camp family off B",
+      "guardians": [
+        "m-camp-off-b"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "camp-on",
+      "purpose": "Synthetic winter camp, payment at signup on",
+      "kind": "camp",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": true,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-17"
+            }
+          ]
+        },
+        {
+          "id": "weekly3",
+          "label": "3 weekly instalments",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-17"
+            },
+            {
+              "weight": 1,
+              "due": "2026-12-24"
+            },
+            {
+              "weight": 1,
+              "due": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "id": "monthly6",
+          "label": "6 monthly instalments",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2027-01-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-02-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-03-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-04-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-05-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-06-17"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2027-06-17",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "camp-off",
+      "purpose": "Synthetic winter camp, payment at signup off",
+      "kind": "camp",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-17"
+            }
+          ]
+        },
+        {
+          "id": "weekly3",
+          "label": "3 weekly instalments",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-17"
+            },
+            {
+              "weight": 1,
+              "due": "2026-12-24"
+            },
+            {
+              "weight": 1,
+              "due": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "id": "monthly6",
+          "label": "6 monthly instalments",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2027-01-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-02-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-03-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-04-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-05-17"
+            },
+            {
+              "weight": 1,
+              "due": "2027-06-17"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2027-06-17",
+      "opensOn": "2026-12-09"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-camp-on-a",
+      "collection": "camp-on",
+      "family": "camp-on-a",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "camp-on-a-l1",
+          "label": "Camp place",
+          "amount": "90000000000",
+          "participant": "p-camp-on-a-1"
+        }
+      ],
+      "acceptedOn": "2026-12-10",
+      "scheduleOption": "weekly3",
+      "schedule": [
+        {
+          "due": "2026-12-10",
+          "amount": "30000000000"
+        },
+        {
+          "due": "2026-12-24",
+          "amount": "30000000000"
+        },
+        {
+          "due": "2026-12-31",
+          "amount": "30000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 1,
+            "attempt": "at-camp-on-a-1",
+            "status": "completed",
+            "receivedAmount": "30000000000",
+            "requested": "30000000000",
+            "note": "Pays the signup instalment on the day of acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-camp-on-b",
+      "collection": "camp-on",
+      "family": "camp-on-b",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "camp-on-b-l1",
+          "label": "Camp place",
+          "amount": "90000000000",
+          "participant": "p-camp-on-b-1"
+        }
+      ],
+      "acceptedOn": "2026-12-10",
+      "scheduleOption": "monthly6",
+      "schedule": [
+        {
+          "due": "2026-12-10",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-02-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-03-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-04-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-05-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-06-17",
+          "amount": "15000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": []
+      }
+    },
+    {
+      "id": "o-camp-off-a",
+      "collection": "camp-off",
+      "family": "camp-off-a",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "camp-off-a-l1",
+          "label": "Camp place",
+          "amount": "90000000000",
+          "participant": "p-camp-off-a-1"
+        }
+      ],
+      "acceptedOn": "2026-12-10",
+      "scheduleOption": "weekly3",
+      "schedule": [
+        {
+          "due": "2026-12-17",
+          "amount": "30000000000"
+        },
+        {
+          "due": "2026-12-24",
+          "amount": "30000000000"
+        },
+        {
+          "due": "2026-12-31",
+          "amount": "30000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 2,
+            "attempt": "at-camp-off-a-1",
+            "status": "completed",
+            "receivedAmount": "45000000000",
+            "requested": "45000000000",
+            "note": "Pays 45 against a 30 + 30 + 30 schedule: oldest first, the first instalment filled and half the second (P18)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-camp-off-b",
+      "collection": "camp-off",
+      "family": "camp-off-b",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "camp-off-b-l1",
+          "label": "Camp place",
+          "amount": "90000000000",
+          "participant": "p-camp-off-b-1"
+        }
+      ],
+      "acceptedOn": "2026-12-10",
+      "scheduleOption": "monthly6",
+      "schedule": [
+        {
+          "due": "2027-01-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-02-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-03-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-04-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-05-17",
+          "amount": "15000000000"
+        },
+        {
+          "due": "2027-06-17",
+          "amount": "15000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": []
+      }
+    }
+  ]
+}

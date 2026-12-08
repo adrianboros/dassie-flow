@@ -1,0 +1,642 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "d10-fundraiser",
+  "description": "A fundraiser with a 1,000-unit target and open-ended contributions: twelve pledges (more than the target), most paid, some paid in half, one unpaid, one receipt nobody asked for. Pledges are not progress; passing the target changes only what is shown.",
+  "serves": {
+    "scenarios": [
+      "D10"
+    ],
+    "failureCases": [],
+    "properties": [
+      "P7",
+      "P12",
+      "P19"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-d10-01",
+      "kind": "guardian",
+      "displayName": "Guardian D10-01",
+      "family": "d10-01"
+    },
+    {
+      "id": "m-d10-02",
+      "kind": "guardian",
+      "displayName": "Guardian D10-02",
+      "family": "d10-02"
+    },
+    {
+      "id": "m-d10-03",
+      "kind": "guardian",
+      "displayName": "Guardian D10-03",
+      "family": "d10-03"
+    },
+    {
+      "id": "m-d10-04",
+      "kind": "guardian",
+      "displayName": "Guardian D10-04",
+      "family": "d10-04"
+    },
+    {
+      "id": "m-d10-05",
+      "kind": "guardian",
+      "displayName": "Guardian D10-05",
+      "family": "d10-05"
+    },
+    {
+      "id": "m-d10-06",
+      "kind": "guardian",
+      "displayName": "Guardian D10-06",
+      "family": "d10-06"
+    },
+    {
+      "id": "m-d10-07",
+      "kind": "guardian",
+      "displayName": "Guardian D10-07",
+      "family": "d10-07"
+    },
+    {
+      "id": "m-d10-08",
+      "kind": "guardian",
+      "displayName": "Guardian D10-08",
+      "family": "d10-08"
+    },
+    {
+      "id": "m-d10-09",
+      "kind": "guardian",
+      "displayName": "Guardian D10-09",
+      "family": "d10-09"
+    },
+    {
+      "id": "m-d10-10",
+      "kind": "guardian",
+      "displayName": "Guardian D10-10",
+      "family": "d10-10"
+    },
+    {
+      "id": "m-d10-11",
+      "kind": "guardian",
+      "displayName": "Guardian D10-11",
+      "family": "d10-11"
+    },
+    {
+      "id": "m-d10-12",
+      "kind": "guardian",
+      "displayName": "Guardian D10-12",
+      "family": "d10-12"
+    }
+  ],
+  "families": [
+    {
+      "id": "d10-01",
+      "label": "Fundraiser family 01",
+      "guardians": [
+        "m-d10-01"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    },
+    {
+      "id": "d10-02",
+      "label": "Fundraiser family 02",
+      "guardians": [
+        "m-d10-02"
+      ]
+    },
+    {
+      "id": "d10-03",
+      "label": "Fundraiser family 03",
+      "guardians": [
+        "m-d10-03"
+      ]
+    },
+    {
+      "id": "d10-04",
+      "label": "Fundraiser family 04",
+      "guardians": [
+        "m-d10-04"
+      ]
+    },
+    {
+      "id": "d10-05",
+      "label": "Fundraiser family 05",
+      "guardians": [
+        "m-d10-05"
+      ]
+    },
+    {
+      "id": "d10-06",
+      "label": "Fundraiser family 06",
+      "guardians": [
+        "m-d10-06"
+      ]
+    },
+    {
+      "id": "d10-07",
+      "label": "Fundraiser family 07",
+      "guardians": [
+        "m-d10-07"
+      ]
+    },
+    {
+      "id": "d10-08",
+      "label": "Fundraiser family 08",
+      "guardians": [
+        "m-d10-08"
+      ]
+    },
+    {
+      "id": "d10-09",
+      "label": "Fundraiser family 09",
+      "guardians": [
+        "m-d10-09"
+      ]
+    },
+    {
+      "id": "d10-10",
+      "label": "Fundraiser family 10",
+      "guardians": [
+        "m-d10-10"
+      ]
+    },
+    {
+      "id": "d10-11",
+      "label": "Fundraiser family 11",
+      "guardians": [
+        "m-d10-11"
+      ]
+    },
+    {
+      "id": "d10-12",
+      "label": "Fundraiser family 12",
+      "guardians": [
+        "m-d10-12"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "d10-fundraiser",
+      "purpose": "Synthetic class fundraiser with a target",
+      "kind": "fundraiser",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-assoc",
+      "asset": {
+        "assetCode": "XRP",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "open",
+          "label": "One contribution, any time before the date",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-31"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-31",
+      "opensOn": "2026-12-09",
+      "target": "1000000000000",
+      "targetNote": "The target of 1,000 is 1,000 whole units of the collection's asset, test money with no currency meaning."
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-d10-01",
+      "collection": "d10-fundraiser",
+      "family": "d10-01",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-01-l1",
+          "label": "Pledge",
+          "amount": "20000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "20000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "20000000000"
+      }
+    },
+    {
+      "id": "o-d10-02",
+      "collection": "d10-fundraiser",
+      "family": "d10-02",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-02-l1",
+          "label": "Pledge",
+          "amount": "20000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "20000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 1,
+            "attempt": "at-d10-02-1",
+            "status": "completed",
+            "receivedAmount": "20000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-03",
+      "collection": "d10-fundraiser",
+      "family": "d10-03",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-03-l1",
+          "label": "Pledge",
+          "amount": "20000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "20000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 2,
+            "attempt": "at-d10-03-1",
+            "status": "receiving",
+            "receivedAmount": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-04",
+      "collection": "d10-fundraiser",
+      "family": "d10-04",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-04-l1",
+          "label": "Pledge",
+          "amount": "50000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "50000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 3,
+            "attempt": "at-d10-04-1",
+            "status": "completed",
+            "receivedAmount": "50000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-05",
+      "collection": "d10-fundraiser",
+      "family": "d10-05",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-05-l1",
+          "label": "Pledge",
+          "amount": "50000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "50000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 4,
+            "attempt": "at-d10-05-1",
+            "status": "completed",
+            "receivedAmount": "50000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-06",
+      "collection": "d10-fundraiser",
+      "family": "d10-06",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-06-l1",
+          "label": "Pledge",
+          "amount": "50000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "50000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 5,
+            "attempt": "at-d10-06-1",
+            "status": "receiving",
+            "receivedAmount": "25000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-07",
+      "collection": "d10-fundraiser",
+      "family": "d10-07",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-07-l1",
+          "label": "Pledge",
+          "amount": "100000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "100000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 6,
+            "attempt": "at-d10-07-1",
+            "status": "completed",
+            "receivedAmount": "100000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-08",
+      "collection": "d10-fundraiser",
+      "family": "d10-08",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-08-l1",
+          "label": "Pledge",
+          "amount": "100000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "100000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 7,
+            "attempt": "at-d10-08-1",
+            "status": "completed",
+            "receivedAmount": "100000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-09",
+      "collection": "d10-fundraiser",
+      "family": "d10-09",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-09-l1",
+          "label": "Pledge",
+          "amount": "100000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "100000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 8,
+            "attempt": "at-d10-09-1",
+            "status": "receiving",
+            "receivedAmount": "50000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-10",
+      "collection": "d10-fundraiser",
+      "family": "d10-10",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-10-l1",
+          "label": "Pledge",
+          "amount": "150000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "150000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 9,
+            "attempt": "at-d10-10-1",
+            "status": "completed",
+            "receivedAmount": "150000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-11",
+      "collection": "d10-fundraiser",
+      "family": "d10-11",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-11-l1",
+          "label": "Pledge",
+          "amount": "150000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "150000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 10,
+            "attempt": "at-d10-11-1",
+            "status": "completed",
+            "receivedAmount": "150000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-d10-12",
+      "collection": "d10-fundraiser",
+      "family": "d10-12",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d10-12-l1",
+          "label": "Pledge",
+          "amount": "200000000000"
+        }
+      ],
+      "scheduleOption": "open",
+      "schedule": [
+        {
+          "due": "2026-12-31",
+          "amount": "200000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": []
+      }
+    }
+  ],
+  "unmatchedReceipts": [
+    {
+      "collection": "d10-fundraiser",
+      "order": 99,
+      "incomingPayment": "https://d7.localhost:26007/incoming-payments/unmatched-synthetic-1",
+      "wallet": "w-assoc-xrp",
+      "receivedAmount": "300000000000",
+      "note": "A payment someone made to the association's address with no attempt behind it: counts in progress, applies to no obligation (P19)."
+    }
+  ],
+  "expectations": [
+    {
+      "id": "d10-before-unmatched",
+      "afterOrder": 98,
+      "description": "Progress is applied amounts only, below the target; pledged amounts are more.",
+      "collection": {
+        "received": "725000000000",
+        "progress": "725000000000",
+        "pledged": "1010000000000",
+        "target": "1000000000000",
+        "targetReached": false
+      }
+    },
+    {
+      "id": "d10-end",
+      "afterOrder": 99,
+      "description": "With the unmatched receipt in, progress passes the target; nothing closes or refuses.",
+      "collection": {
+        "received": "1025000000000",
+        "progress": "1025000000000",
+        "pledged": "1010000000000",
+        "target": "1000000000000",
+        "targetReached": true,
+        "collectionState": "open"
+      }
+    }
+  ]
+}

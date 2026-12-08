@@ -1,0 +1,767 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "d2-school-trip",
+  "description": "A school trip: 20 family obligations, 3 live payers (the three demo parents) and 17 simulated ones; one collector, the school. Includes the cases a run should meet: full, partial, partial then replacement, expired, never started.",
+  "serves": {
+    "scenarios": [
+      "D2",
+      "D8"
+    ],
+    "failureCases": [
+      "F1",
+      "F3"
+    ],
+    "properties": [
+      "P1",
+      "P3",
+      "P4",
+      "P5",
+      "P7",
+      "P8",
+      "P9",
+      "P15",
+      "P16",
+      "P18",
+      "P19",
+      "P20"
+    ]
+  },
+  "collections": [
+    {
+      "id": "trip",
+      "purpose": "Synthetic school trip",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-16",
+      "opensOn": "2026-12-09",
+      "prices": [
+        {
+          "id": "seat",
+          "label": "Trip seat",
+          "amount": "25000000000"
+        },
+        {
+          "id": "seat2",
+          "label": "Second seat, discounted",
+          "amount": "20000000000"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-trip-f01",
+      "collection": "trip",
+      "family": "f01",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f01-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f01-1"
+        },
+        {
+          "id": "f01-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-f01-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "45000000000"
+      }
+    },
+    {
+      "id": "o-trip-f02",
+      "collection": "trip",
+      "family": "f02",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f02-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f02-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "25000000000"
+      }
+    },
+    {
+      "id": "o-trip-f03",
+      "collection": "trip",
+      "family": "f03",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f03-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f03-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "25000000000"
+      }
+    },
+    {
+      "id": "o-trip-f04",
+      "collection": "trip",
+      "family": "f04",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f04-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f04-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 8,
+            "attempt": "at-trip-f04-1",
+            "status": "completed",
+            "receivedAmount": "25000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f05",
+      "collection": "trip",
+      "family": "f05",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f05-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f05-1"
+        },
+        {
+          "id": "f05-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-f05-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 10,
+            "attempt": "at-trip-f05-1",
+            "status": "completed",
+            "receivedAmount": "45000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f06",
+      "collection": "trip",
+      "family": "f06",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f06-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f06-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 12,
+            "attempt": "at-trip-f06-1",
+            "status": "completed",
+            "receivedAmount": "25000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f07",
+      "collection": "trip",
+      "family": "f07",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f07-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f07-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 14,
+            "attempt": "at-trip-f07-1",
+            "status": "completed",
+            "receivedAmount": "25000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f08",
+      "collection": "trip",
+      "family": "f08",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f08-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f08-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 16,
+            "attempt": "at-trip-f08-1",
+            "status": "completed",
+            "receivedAmount": "25000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f09",
+      "collection": "trip",
+      "family": "f09",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f09-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f09-1"
+        },
+        {
+          "id": "f09-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-f09-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 18,
+            "attempt": "at-trip-f09-1",
+            "status": "completed",
+            "receivedAmount": "45000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f10",
+      "collection": "trip",
+      "family": "f10",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f10-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f10-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 20,
+            "attempt": "at-trip-f10-1",
+            "status": "completed",
+            "receivedAmount": "25000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f11",
+      "collection": "trip",
+      "family": "f11",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f11-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f11-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 30,
+            "attempt": "at-trip-f11-1",
+            "status": "receiving",
+            "receivedAmount": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f12",
+      "collection": "trip",
+      "family": "f12",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f12-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f12-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 31,
+            "attempt": "at-trip-f12-1",
+            "status": "receiving",
+            "receivedAmount": "10000000000"
+          },
+          {
+            "order": 32,
+            "attempt": "at-trip-f12-1",
+            "status": "expired",
+            "receivedAmount": "10000000000"
+          },
+          {
+            "order": 33,
+            "attempt": "at-trip-f12-2",
+            "status": "completed",
+            "receivedAmount": "15000000000",
+            "requested": "15000000000",
+            "note": "Replacement attempt for the remainder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f13",
+      "collection": "trip",
+      "family": "f13",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f13-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f13-1"
+        },
+        {
+          "id": "f13-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-f13-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [
+          {
+            "order": 34,
+            "attempt": "at-trip-f13-1",
+            "status": "expired",
+            "receivedAmount": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-trip-f14",
+      "collection": "trip",
+      "family": "f14",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f14-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f14-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    },
+    {
+      "id": "o-trip-f15",
+      "collection": "trip",
+      "family": "f15",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f15-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f15-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    },
+    {
+      "id": "o-trip-f16",
+      "collection": "trip",
+      "family": "f16",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f16-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f16-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    },
+    {
+      "id": "o-trip-f17",
+      "collection": "trip",
+      "family": "f17",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f17-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f17-1"
+        },
+        {
+          "id": "f17-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-f17-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    },
+    {
+      "id": "o-trip-f18",
+      "collection": "trip",
+      "family": "f18",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f18-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f18-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    },
+    {
+      "id": "o-trip-f19",
+      "collection": "trip",
+      "family": "f19",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f19-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f19-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    },
+    {
+      "id": "o-trip-f20",
+      "collection": "trip",
+      "family": "f20",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "f20-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-f20-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Never starts an attempt: the unpaid families a reminder can go to."
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "id": "trip-end",
+      "description": "Every scripted read applied and the three live payers have paid in full. Also the state to compare before and after moving the app midway (D8): take the state after order 16 as the checkpoint.",
+      "afterOrder": 99,
+      "collection": {
+        "received": "345000000000",
+        "owed": "600000000000",
+        "outstanding": "255000000000",
+        "excess": "0"
+      },
+      "obligationStates": {
+        "paid": 11,
+        "open": 9
+      }
+    }
+  ]
+}

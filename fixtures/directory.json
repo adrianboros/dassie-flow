@@ -1,0 +1,479 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "directory",
+  "description": "Wallets (from the demo network), organisations, people, collectors and the twenty trip families. Every other file refers to these by id.",
+  "serves": {
+    "scenarios": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10"
+    ],
+    "failureCases": [],
+    "properties": [
+      "P9",
+      "P14"
+    ]
+  },
+  "wallets": [
+    {
+      "id": "w-school-dsusd",
+      "address": "https://d6.localhost:26006/pay/dsusd",
+      "node": "d6",
+      "assetCode": "USD",
+      "assetScale": 9,
+      "label": "runtime observation",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "The DSUSD address of the school node; reports USD at scale 9."
+    },
+    {
+      "id": "w-school-xrp",
+      "address": "https://d6.localhost:26006/pay/xrp",
+      "node": "d6",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "label": "runtime observation",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "The school node's XRP address (answered 200); its incoming payments book on its XRP owner book."
+    },
+    {
+      "id": "w-assoc-xrp",
+      "address": "https://d7.localhost:26007/pay/xrp",
+      "node": "d7",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "label": "runtime observation",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "The association node's only wallet address."
+    },
+    {
+      "id": "w-p1-xrp",
+      "address": "https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/pay/xrp",
+      "node": "d8",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "label": "runtime observation",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "Parent 1's XRP address through the front door (answered 200)."
+    },
+    {
+      "id": "w-p1-dsusd",
+      "address": "https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/pay/dsusd",
+      "node": "d8",
+      "assetCode": "USD",
+      "assetScale": 9,
+      "label": "untested",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "Parent 1 pays DSUSD. Inference: this address answers as the school's does, since the node runs the same schemes; only /pay/xrp was tried on d8."
+    },
+    {
+      "id": "w-p2-dsusd",
+      "address": "https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost/pay/dsusd",
+      "node": "d9",
+      "assetCode": "USD",
+      "assetScale": 9,
+      "label": "untested",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "Parent 2 pays DSUSD. Only /.well-known/pay was tried on d9; /pay/dsusd is an inference."
+    },
+    {
+      "id": "w-p3-xrp",
+      "address": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp",
+      "node": "d10",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "label": "runtime observation",
+      "evidence": "notes/demo-network.md#wallet-addresses",
+      "note": "Parent 3 pays XRP."
+    }
+  ],
+  "organisations": [
+    {
+      "id": "org-school",
+      "kind": "school",
+      "name": "Synthetic School"
+    },
+    {
+      "id": "org-assoc",
+      "kind": "association",
+      "name": "Synthetic Parents' Association"
+    }
+  ],
+  "members": [
+    {
+      "id": "m-organiser",
+      "kind": "organiser",
+      "displayName": "Organiser O1",
+      "organisation": "org-school"
+    },
+    {
+      "id": "m-teacher",
+      "kind": "teacher",
+      "displayName": "Teacher T1",
+      "organisation": "org-school"
+    },
+    {
+      "id": "m-parent-collector",
+      "kind": "guardian",
+      "displayName": "Guardian C1 (collects for a trip)"
+    },
+    {
+      "id": "m-f01-a",
+      "kind": "guardian",
+      "displayName": "Guardian F01-A",
+      "family": "f01"
+    },
+    {
+      "id": "m-f01-b",
+      "kind": "guardian",
+      "displayName": "Guardian F01-B",
+      "family": "f01"
+    },
+    {
+      "id": "m-f02-a",
+      "kind": "guardian",
+      "displayName": "Guardian F02-A",
+      "family": "f02"
+    },
+    {
+      "id": "m-f03-a",
+      "kind": "guardian",
+      "displayName": "Guardian F03-A",
+      "family": "f03"
+    },
+    {
+      "id": "m-f04-a",
+      "kind": "guardian",
+      "displayName": "Guardian F04-A",
+      "family": "f04"
+    },
+    {
+      "id": "m-f04-b",
+      "kind": "guardian",
+      "displayName": "Guardian F04-B",
+      "family": "f04"
+    },
+    {
+      "id": "m-f05-a",
+      "kind": "guardian",
+      "displayName": "Guardian F05-A",
+      "family": "f05"
+    },
+    {
+      "id": "m-f06-a",
+      "kind": "guardian",
+      "displayName": "Guardian F06-A",
+      "family": "f06"
+    },
+    {
+      "id": "m-f07-a",
+      "kind": "guardian",
+      "displayName": "Guardian F07-A",
+      "family": "f07"
+    },
+    {
+      "id": "m-f08-a",
+      "kind": "guardian",
+      "displayName": "Guardian F08-A",
+      "family": "f08"
+    },
+    {
+      "id": "m-f08-b",
+      "kind": "guardian",
+      "displayName": "Guardian F08-B",
+      "family": "f08"
+    },
+    {
+      "id": "m-f09-a",
+      "kind": "guardian",
+      "displayName": "Guardian F09-A",
+      "family": "f09"
+    },
+    {
+      "id": "m-f10-a",
+      "kind": "guardian",
+      "displayName": "Guardian F10-A",
+      "family": "f10"
+    },
+    {
+      "id": "m-f11-a",
+      "kind": "guardian",
+      "displayName": "Guardian F11-A",
+      "family": "f11"
+    },
+    {
+      "id": "m-f12-a",
+      "kind": "guardian",
+      "displayName": "Guardian F12-A",
+      "family": "f12"
+    },
+    {
+      "id": "m-f12-b",
+      "kind": "guardian",
+      "displayName": "Guardian F12-B",
+      "family": "f12"
+    },
+    {
+      "id": "m-f13-a",
+      "kind": "guardian",
+      "displayName": "Guardian F13-A",
+      "family": "f13"
+    },
+    {
+      "id": "m-f14-a",
+      "kind": "guardian",
+      "displayName": "Guardian F14-A",
+      "family": "f14"
+    },
+    {
+      "id": "m-f15-a",
+      "kind": "guardian",
+      "displayName": "Guardian F15-A",
+      "family": "f15"
+    },
+    {
+      "id": "m-f16-a",
+      "kind": "guardian",
+      "displayName": "Guardian F16-A",
+      "family": "f16"
+    },
+    {
+      "id": "m-f16-b",
+      "kind": "guardian",
+      "displayName": "Guardian F16-B",
+      "family": "f16"
+    },
+    {
+      "id": "m-f17-a",
+      "kind": "guardian",
+      "displayName": "Guardian F17-A",
+      "family": "f17"
+    },
+    {
+      "id": "m-f18-a",
+      "kind": "guardian",
+      "displayName": "Guardian F18-A",
+      "family": "f18"
+    },
+    {
+      "id": "m-f19-a",
+      "kind": "guardian",
+      "displayName": "Guardian F19-A",
+      "family": "f19"
+    },
+    {
+      "id": "m-f20-a",
+      "kind": "guardian",
+      "displayName": "Guardian F20-A",
+      "family": "f20"
+    },
+    {
+      "id": "m-f20-b",
+      "kind": "guardian",
+      "displayName": "Guardian F20-B",
+      "family": "f20"
+    }
+  ],
+  "collectors": [
+    {
+      "id": "c-school",
+      "kind": "school",
+      "name": "School as collector",
+      "owner": "org-school",
+      "wallet": "w-school-dsusd"
+    },
+    {
+      "id": "c-teacher",
+      "kind": "teacher",
+      "name": "Teacher as collector",
+      "owner": "m-teacher",
+      "wallet": "w-p2-dsusd",
+      "note": "No teacher node exists in the demo network; the teacher's receiving wallet is a second role for Parent 2's node (d9). Design choice; see notes/fixtures.md."
+    },
+    {
+      "id": "c-parent",
+      "kind": "parent",
+      "name": "Parent as collector",
+      "owner": "m-parent-collector",
+      "wallet": "w-p1-xrp",
+      "note": "Parent 1's node (d8) in the role of a collecting parent. Design choice; XRP, because the observed d8 address is /pay/xrp."
+    },
+    {
+      "id": "c-assoc",
+      "kind": "association",
+      "name": "Association as collector",
+      "owner": "org-assoc",
+      "wallet": "w-assoc-xrp"
+    },
+    {
+      "id": "c-school-xrp",
+      "kind": "school",
+      "name": "School as collector, XRP address",
+      "owner": "org-school",
+      "wallet": "w-school-xrp"
+    }
+  ],
+  "families": [
+    {
+      "id": "f01",
+      "label": "Family 01",
+      "guardians": [
+        "m-f01-a",
+        "m-f01-b"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "f02",
+      "label": "Family 02",
+      "guardians": [
+        "m-f02-a"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "f03",
+      "label": "Family 03",
+      "guardians": [
+        "m-f03-a"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    },
+    {
+      "id": "f04",
+      "label": "Family 04",
+      "guardians": [
+        "m-f04-a",
+        "m-f04-b"
+      ]
+    },
+    {
+      "id": "f05",
+      "label": "Family 05",
+      "guardians": [
+        "m-f05-a"
+      ]
+    },
+    {
+      "id": "f06",
+      "label": "Family 06",
+      "guardians": [
+        "m-f06-a"
+      ]
+    },
+    {
+      "id": "f07",
+      "label": "Family 07",
+      "guardians": [
+        "m-f07-a"
+      ]
+    },
+    {
+      "id": "f08",
+      "label": "Family 08",
+      "guardians": [
+        "m-f08-a",
+        "m-f08-b"
+      ]
+    },
+    {
+      "id": "f09",
+      "label": "Family 09",
+      "guardians": [
+        "m-f09-a"
+      ]
+    },
+    {
+      "id": "f10",
+      "label": "Family 10",
+      "guardians": [
+        "m-f10-a"
+      ]
+    },
+    {
+      "id": "f11",
+      "label": "Family 11",
+      "guardians": [
+        "m-f11-a"
+      ]
+    },
+    {
+      "id": "f12",
+      "label": "Family 12",
+      "guardians": [
+        "m-f12-a",
+        "m-f12-b"
+      ]
+    },
+    {
+      "id": "f13",
+      "label": "Family 13",
+      "guardians": [
+        "m-f13-a"
+      ]
+    },
+    {
+      "id": "f14",
+      "label": "Family 14",
+      "guardians": [
+        "m-f14-a"
+      ]
+    },
+    {
+      "id": "f15",
+      "label": "Family 15",
+      "guardians": [
+        "m-f15-a"
+      ]
+    },
+    {
+      "id": "f16",
+      "label": "Family 16",
+      "guardians": [
+        "m-f16-a",
+        "m-f16-b"
+      ]
+    },
+    {
+      "id": "f17",
+      "label": "Family 17",
+      "guardians": [
+        "m-f17-a"
+      ]
+    },
+    {
+      "id": "f18",
+      "label": "Family 18",
+      "guardians": [
+        "m-f18-a"
+      ]
+    },
+    {
+      "id": "f19",
+      "label": "Family 19",
+      "guardians": [
+        "m-f19-a"
+      ]
+    },
+    {
+      "id": "f20",
+      "label": "Family 20",
+      "guardians": [
+        "m-f20-a",
+        "m-f20-b"
+      ]
+    }
+  ]
+}

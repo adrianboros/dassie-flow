@@ -1,0 +1,1669 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "network-payments",
+  "description": "One obligation per network scenario that is a payment rather than a collection: a direct payment (D1), a cross-asset one (D4), a routed one (D5), thirty small ones for a settlement run (D6) and two for the outage (D9). D7 needs only the wallets in directory.json: the three parents' front-door addresses.",
+  "serves": {
+    "scenarios": [
+      "D1",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D9"
+    ],
+    "failureCases": [],
+    "properties": [
+      "P9",
+      "P14",
+      "P15"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-d1-fam",
+      "kind": "guardian",
+      "displayName": "Guardian D1-FAM",
+      "family": "d1-fam"
+    },
+    {
+      "id": "m-d4-fam",
+      "kind": "guardian",
+      "displayName": "Guardian D4-FAM",
+      "family": "d4-fam"
+    },
+    {
+      "id": "m-d5-fam",
+      "kind": "guardian",
+      "displayName": "Guardian D5-FAM",
+      "family": "d5-fam"
+    },
+    {
+      "id": "m-s6-01",
+      "kind": "guardian",
+      "displayName": "Guardian S6-01",
+      "family": "s6-01"
+    },
+    {
+      "id": "m-s6-02",
+      "kind": "guardian",
+      "displayName": "Guardian S6-02",
+      "family": "s6-02"
+    },
+    {
+      "id": "m-s6-03",
+      "kind": "guardian",
+      "displayName": "Guardian S6-03",
+      "family": "s6-03"
+    },
+    {
+      "id": "m-s6-04",
+      "kind": "guardian",
+      "displayName": "Guardian S6-04",
+      "family": "s6-04"
+    },
+    {
+      "id": "m-s6-05",
+      "kind": "guardian",
+      "displayName": "Guardian S6-05",
+      "family": "s6-05"
+    },
+    {
+      "id": "m-s6-06",
+      "kind": "guardian",
+      "displayName": "Guardian S6-06",
+      "family": "s6-06"
+    },
+    {
+      "id": "m-s6-07",
+      "kind": "guardian",
+      "displayName": "Guardian S6-07",
+      "family": "s6-07"
+    },
+    {
+      "id": "m-s6-08",
+      "kind": "guardian",
+      "displayName": "Guardian S6-08",
+      "family": "s6-08"
+    },
+    {
+      "id": "m-s6-09",
+      "kind": "guardian",
+      "displayName": "Guardian S6-09",
+      "family": "s6-09"
+    },
+    {
+      "id": "m-s6-10",
+      "kind": "guardian",
+      "displayName": "Guardian S6-10",
+      "family": "s6-10"
+    },
+    {
+      "id": "m-s6-11",
+      "kind": "guardian",
+      "displayName": "Guardian S6-11",
+      "family": "s6-11"
+    },
+    {
+      "id": "m-s6-12",
+      "kind": "guardian",
+      "displayName": "Guardian S6-12",
+      "family": "s6-12"
+    },
+    {
+      "id": "m-s6-13",
+      "kind": "guardian",
+      "displayName": "Guardian S6-13",
+      "family": "s6-13"
+    },
+    {
+      "id": "m-s6-14",
+      "kind": "guardian",
+      "displayName": "Guardian S6-14",
+      "family": "s6-14"
+    },
+    {
+      "id": "m-s6-15",
+      "kind": "guardian",
+      "displayName": "Guardian S6-15",
+      "family": "s6-15"
+    },
+    {
+      "id": "m-s6-16",
+      "kind": "guardian",
+      "displayName": "Guardian S6-16",
+      "family": "s6-16"
+    },
+    {
+      "id": "m-s6-17",
+      "kind": "guardian",
+      "displayName": "Guardian S6-17",
+      "family": "s6-17"
+    },
+    {
+      "id": "m-s6-18",
+      "kind": "guardian",
+      "displayName": "Guardian S6-18",
+      "family": "s6-18"
+    },
+    {
+      "id": "m-s6-19",
+      "kind": "guardian",
+      "displayName": "Guardian S6-19",
+      "family": "s6-19"
+    },
+    {
+      "id": "m-s6-20",
+      "kind": "guardian",
+      "displayName": "Guardian S6-20",
+      "family": "s6-20"
+    },
+    {
+      "id": "m-s6-21",
+      "kind": "guardian",
+      "displayName": "Guardian S6-21",
+      "family": "s6-21"
+    },
+    {
+      "id": "m-s6-22",
+      "kind": "guardian",
+      "displayName": "Guardian S6-22",
+      "family": "s6-22"
+    },
+    {
+      "id": "m-s6-23",
+      "kind": "guardian",
+      "displayName": "Guardian S6-23",
+      "family": "s6-23"
+    },
+    {
+      "id": "m-s6-24",
+      "kind": "guardian",
+      "displayName": "Guardian S6-24",
+      "family": "s6-24"
+    },
+    {
+      "id": "m-s6-25",
+      "kind": "guardian",
+      "displayName": "Guardian S6-25",
+      "family": "s6-25"
+    },
+    {
+      "id": "m-s6-26",
+      "kind": "guardian",
+      "displayName": "Guardian S6-26",
+      "family": "s6-26"
+    },
+    {
+      "id": "m-s6-27",
+      "kind": "guardian",
+      "displayName": "Guardian S6-27",
+      "family": "s6-27"
+    },
+    {
+      "id": "m-s6-28",
+      "kind": "guardian",
+      "displayName": "Guardian S6-28",
+      "family": "s6-28"
+    },
+    {
+      "id": "m-s6-29",
+      "kind": "guardian",
+      "displayName": "Guardian S6-29",
+      "family": "s6-29"
+    },
+    {
+      "id": "m-s6-30",
+      "kind": "guardian",
+      "displayName": "Guardian S6-30",
+      "family": "s6-30"
+    },
+    {
+      "id": "m-d9-single-uplink-fam",
+      "kind": "guardian",
+      "displayName": "Guardian D9-SINGLE-UPLINK-FAM",
+      "family": "d9-single-uplink-fam"
+    },
+    {
+      "id": "m-d9-second-uplink-fam",
+      "kind": "guardian",
+      "displayName": "Guardian D9-SECOND-UPLINK-FAM",
+      "family": "d9-second-uplink-fam"
+    }
+  ],
+  "families": [
+    {
+      "id": "d1-fam",
+      "label": "Family d1-fam",
+      "guardians": [
+        "m-d1-fam"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    },
+    {
+      "id": "d4-fam",
+      "label": "Family d4-fam",
+      "guardians": [
+        "m-d4-fam"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    },
+    {
+      "id": "d5-fam",
+      "label": "Family d5-fam",
+      "guardians": [
+        "m-d5-fam"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-01",
+      "label": "Settlement-run family 01",
+      "guardians": [
+        "m-s6-01"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-02",
+      "label": "Settlement-run family 02",
+      "guardians": [
+        "m-s6-02"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-03",
+      "label": "Settlement-run family 03",
+      "guardians": [
+        "m-s6-03"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-04",
+      "label": "Settlement-run family 04",
+      "guardians": [
+        "m-s6-04"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-05",
+      "label": "Settlement-run family 05",
+      "guardians": [
+        "m-s6-05"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-06",
+      "label": "Settlement-run family 06",
+      "guardians": [
+        "m-s6-06"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-07",
+      "label": "Settlement-run family 07",
+      "guardians": [
+        "m-s6-07"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-08",
+      "label": "Settlement-run family 08",
+      "guardians": [
+        "m-s6-08"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-09",
+      "label": "Settlement-run family 09",
+      "guardians": [
+        "m-s6-09"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-10",
+      "label": "Settlement-run family 10",
+      "guardians": [
+        "m-s6-10"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-11",
+      "label": "Settlement-run family 11",
+      "guardians": [
+        "m-s6-11"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-12",
+      "label": "Settlement-run family 12",
+      "guardians": [
+        "m-s6-12"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-13",
+      "label": "Settlement-run family 13",
+      "guardians": [
+        "m-s6-13"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-14",
+      "label": "Settlement-run family 14",
+      "guardians": [
+        "m-s6-14"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-15",
+      "label": "Settlement-run family 15",
+      "guardians": [
+        "m-s6-15"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-16",
+      "label": "Settlement-run family 16",
+      "guardians": [
+        "m-s6-16"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-17",
+      "label": "Settlement-run family 17",
+      "guardians": [
+        "m-s6-17"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-18",
+      "label": "Settlement-run family 18",
+      "guardians": [
+        "m-s6-18"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-19",
+      "label": "Settlement-run family 19",
+      "guardians": [
+        "m-s6-19"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-20",
+      "label": "Settlement-run family 20",
+      "guardians": [
+        "m-s6-20"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-21",
+      "label": "Settlement-run family 21",
+      "guardians": [
+        "m-s6-21"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-22",
+      "label": "Settlement-run family 22",
+      "guardians": [
+        "m-s6-22"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-23",
+      "label": "Settlement-run family 23",
+      "guardians": [
+        "m-s6-23"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-24",
+      "label": "Settlement-run family 24",
+      "guardians": [
+        "m-s6-24"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-25",
+      "label": "Settlement-run family 25",
+      "guardians": [
+        "m-s6-25"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-26",
+      "label": "Settlement-run family 26",
+      "guardians": [
+        "m-s6-26"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-27",
+      "label": "Settlement-run family 27",
+      "guardians": [
+        "m-s6-27"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-28",
+      "label": "Settlement-run family 28",
+      "guardians": [
+        "m-s6-28"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "s6-29",
+      "label": "Settlement-run family 29",
+      "guardians": [
+        "m-s6-29"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    },
+    {
+      "id": "s6-30",
+      "label": "Settlement-run family 30",
+      "guardians": [
+        "m-s6-30"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "d9-single-uplink-fam",
+      "label": "Family d9-single-uplink-fam",
+      "guardians": [
+        "m-d9-single-uplink-fam"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "d9-second-uplink-fam",
+      "label": "Family d9-second-uplink-fam",
+      "guardians": [
+        "m-d9-second-uplink-fam"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "d1-direct",
+      "purpose": "Synthetic association membership contribution",
+      "kind": "direct",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-assoc",
+      "asset": {
+        "assetCode": "XRP",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "d4-cross-asset",
+      "purpose": "Trip seat paid in XRP, received in DSUSD",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "d5-routing",
+      "purpose": "Trip seat paid in DSUSD through the Kidgarten node",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "d6-settlement-run",
+      "purpose": "Many small payments to run until peers ask to settle",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09",
+      "runHint": "Pay obligations in order and stop at the first settlement request seen in the Kidgarten node's logs or the dashboard; if none after all 30, the amounts are too small and the run records that."
+    },
+    {
+      "id": "d9-single-uplink",
+      "purpose": "Trip seat paid while the Kidgarten node is down (single-uplink)",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09",
+      "runHint": "Parent 1's node pinned to the Kidgarten node alone; stop that node, then pay."
+    },
+    {
+      "id": "d9-second-uplink",
+      "purpose": "Trip seat paid while the Kidgarten node is down (second-uplink)",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09",
+      "runHint": "Parent 1's node pinned to two uplinks; stop the Kidgarten node, then pay."
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-d1-direct",
+      "collection": "d1-direct",
+      "family": "d1-fam",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d1-fam-l1",
+          "label": "Synthetic association membership contribution",
+          "amount": "10000000000",
+          "participant": "p-d1-fam-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "10000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "10000000000"
+      }
+    },
+    {
+      "id": "o-d4-cross-asset",
+      "collection": "d4-cross-asset",
+      "family": "d4-fam",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d4-fam-l1",
+          "label": "Trip seat paid in XRP, received in DSUSD",
+          "amount": "25000000000",
+          "participant": "p-d4-fam-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "25000000000"
+      }
+    },
+    {
+      "id": "o-d5-routing",
+      "collection": "d5-routing",
+      "family": "d5-fam",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d5-fam-l1",
+          "label": "Trip seat paid in DSUSD through the Kidgarten node",
+          "amount": "25000000000",
+          "participant": "p-d5-fam-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "25000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-01",
+      "collection": "d6-settlement-run",
+      "family": "s6-01",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-01-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-02",
+      "collection": "d6-settlement-run",
+      "family": "s6-02",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-02-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-03",
+      "collection": "d6-settlement-run",
+      "family": "s6-03",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-03-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-04",
+      "collection": "d6-settlement-run",
+      "family": "s6-04",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-04-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-05",
+      "collection": "d6-settlement-run",
+      "family": "s6-05",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-05-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-06",
+      "collection": "d6-settlement-run",
+      "family": "s6-06",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-06-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-07",
+      "collection": "d6-settlement-run",
+      "family": "s6-07",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-07-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-08",
+      "collection": "d6-settlement-run",
+      "family": "s6-08",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-08-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-09",
+      "collection": "d6-settlement-run",
+      "family": "s6-09",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-09-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-10",
+      "collection": "d6-settlement-run",
+      "family": "s6-10",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-10-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-11",
+      "collection": "d6-settlement-run",
+      "family": "s6-11",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-11-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-12",
+      "collection": "d6-settlement-run",
+      "family": "s6-12",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-12-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-13",
+      "collection": "d6-settlement-run",
+      "family": "s6-13",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-13-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-14",
+      "collection": "d6-settlement-run",
+      "family": "s6-14",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-14-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-15",
+      "collection": "d6-settlement-run",
+      "family": "s6-15",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-15-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-16",
+      "collection": "d6-settlement-run",
+      "family": "s6-16",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-16-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-17",
+      "collection": "d6-settlement-run",
+      "family": "s6-17",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-17-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-18",
+      "collection": "d6-settlement-run",
+      "family": "s6-18",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-18-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-19",
+      "collection": "d6-settlement-run",
+      "family": "s6-19",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-19-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-20",
+      "collection": "d6-settlement-run",
+      "family": "s6-20",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-20-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-21",
+      "collection": "d6-settlement-run",
+      "family": "s6-21",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-21-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-22",
+      "collection": "d6-settlement-run",
+      "family": "s6-22",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-22-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-23",
+      "collection": "d6-settlement-run",
+      "family": "s6-23",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-23-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-24",
+      "collection": "d6-settlement-run",
+      "family": "s6-24",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-24-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-25",
+      "collection": "d6-settlement-run",
+      "family": "s6-25",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-25-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-26",
+      "collection": "d6-settlement-run",
+      "family": "s6-26",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-26-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-27",
+      "collection": "d6-settlement-run",
+      "family": "s6-27",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-27-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-28",
+      "collection": "d6-settlement-run",
+      "family": "s6-28",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-28-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-29",
+      "collection": "d6-settlement-run",
+      "family": "s6-29",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-29-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d6-s6-30",
+      "collection": "d6-settlement-run",
+      "family": "s6-30",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "s6-30-l1",
+          "label": "Small payment",
+          "amount": "5000000000"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "5000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "5000000000"
+      }
+    },
+    {
+      "id": "o-d9-single-uplink",
+      "collection": "d9-single-uplink",
+      "family": "d9-single-uplink-fam",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d9-single-uplink-fam-l1",
+          "label": "Trip seat paid while the Kidgarten node is down (single-uplink)",
+          "amount": "25000000000",
+          "participant": "p-d9-single-uplink-fam-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "25000000000"
+      }
+    },
+    {
+      "id": "o-d9-second-uplink",
+      "collection": "d9-second-uplink",
+      "family": "d9-second-uplink-fam",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "d9-second-uplink-fam-l1",
+          "label": "Trip seat paid while the Kidgarten node is down (second-uplink)",
+          "amount": "25000000000",
+          "participant": "p-d9-second-uplink-fam-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "25000000000"
+      }
+    }
+  ]
+}

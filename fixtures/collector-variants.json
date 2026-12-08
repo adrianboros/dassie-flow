@@ -1,0 +1,401 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "collector-variants",
+  "description": "The first-milestone slice, once per collector kind: two families (one with two guardians, two seats and the second discounted, paying live; one left unpaid for a reminder), as a draft collection whose collector is the school, a teacher or a parent. Draft so a test can open it and also switch its collector (P9).",
+  "serves": {
+    "scenarios": [
+      "D2"
+    ],
+    "failureCases": [],
+    "properties": [
+      "P4",
+      "P9",
+      "P14",
+      "P17",
+      "P20"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-v-school-fa-1",
+      "kind": "guardian",
+      "displayName": "Guardian V-SCHOOL-A1",
+      "family": "v-school-fa"
+    },
+    {
+      "id": "m-v-school-fa-2",
+      "kind": "guardian",
+      "displayName": "Guardian V-SCHOOL-A2",
+      "family": "v-school-fa"
+    },
+    {
+      "id": "m-v-school-fb-1",
+      "kind": "guardian",
+      "displayName": "Guardian V-SCHOOL-B1",
+      "family": "v-school-fb"
+    },
+    {
+      "id": "m-v-teacher-fa-1",
+      "kind": "guardian",
+      "displayName": "Guardian V-TEACHER-A1",
+      "family": "v-teacher-fa"
+    },
+    {
+      "id": "m-v-teacher-fa-2",
+      "kind": "guardian",
+      "displayName": "Guardian V-TEACHER-A2",
+      "family": "v-teacher-fa"
+    },
+    {
+      "id": "m-v-teacher-fb-1",
+      "kind": "guardian",
+      "displayName": "Guardian V-TEACHER-B1",
+      "family": "v-teacher-fb"
+    },
+    {
+      "id": "m-v-parent-fa-1",
+      "kind": "guardian",
+      "displayName": "Guardian V-PARENT-A1",
+      "family": "v-parent-fa"
+    },
+    {
+      "id": "m-v-parent-fa-2",
+      "kind": "guardian",
+      "displayName": "Guardian V-PARENT-A2",
+      "family": "v-parent-fa"
+    },
+    {
+      "id": "m-v-parent-fb-1",
+      "kind": "guardian",
+      "displayName": "Guardian V-PARENT-B1",
+      "family": "v-parent-fb"
+    }
+  ],
+  "families": [
+    {
+      "id": "v-school-fa",
+      "label": "Variant family A (school)",
+      "guardians": [
+        "m-v-school-fa-1",
+        "m-v-school-fa-2"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "v-school-fb",
+      "label": "Variant family B (school)",
+      "guardians": [
+        "m-v-school-fb-1"
+      ]
+    },
+    {
+      "id": "v-teacher-fa",
+      "label": "Variant family A (teacher)",
+      "guardians": [
+        "m-v-teacher-fa-1",
+        "m-v-teacher-fa-2"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "v-teacher-fb",
+      "label": "Variant family B (teacher)",
+      "guardians": [
+        "m-v-teacher-fb-1"
+      ]
+    },
+    {
+      "id": "v-parent-fa",
+      "label": "Variant family A (parent)",
+      "guardians": [
+        "m-v-parent-fa-1",
+        "m-v-parent-fa-2"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    },
+    {
+      "id": "v-parent-fb",
+      "label": "Variant family B (parent)",
+      "guardians": [
+        "m-v-parent-fb-1"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "trip-school",
+      "purpose": "Synthetic trip collected by a school",
+      "kind": "trip",
+      "state": "draft",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-16",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "trip-teacher",
+      "purpose": "Synthetic trip collected by a teacher",
+      "kind": "trip",
+      "state": "draft",
+      "organiser": "m-organiser",
+      "collector": "c-teacher",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-16",
+      "opensOn": "2026-12-09"
+    },
+    {
+      "id": "trip-parent",
+      "purpose": "Synthetic trip collected by a parent",
+      "kind": "trip",
+      "state": "draft",
+      "organiser": "m-organiser",
+      "collector": "c-parent",
+      "asset": {
+        "assetCode": "XRP",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-16",
+      "opensOn": "2026-12-09"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-school-a",
+      "collection": "trip-school",
+      "family": "v-school-fa",
+      "state": "draft",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "v-school-fa-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-v-school-fa-1"
+        },
+        {
+          "id": "v-school-fa-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-v-school-fa-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "45000000000"
+      }
+    },
+    {
+      "id": "o-school-b",
+      "collection": "trip-school",
+      "family": "v-school-fb",
+      "state": "draft",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "v-school-fb-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-v-school-fb-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Stays unpaid so the organiser can send or resend a reminder."
+      }
+    },
+    {
+      "id": "o-teacher-a",
+      "collection": "trip-teacher",
+      "family": "v-teacher-fa",
+      "state": "draft",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "v-teacher-fa-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-v-teacher-fa-1"
+        },
+        {
+          "id": "v-teacher-fa-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-v-teacher-fa-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "45000000000"
+      }
+    },
+    {
+      "id": "o-teacher-b",
+      "collection": "trip-teacher",
+      "family": "v-teacher-fb",
+      "state": "draft",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "v-teacher-fb-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-v-teacher-fb-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Stays unpaid so the organiser can send or resend a reminder."
+      }
+    },
+    {
+      "id": "o-parent-a",
+      "collection": "trip-parent",
+      "family": "v-parent-fa",
+      "state": "draft",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "v-parent-fa-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-v-parent-fa-1"
+        },
+        {
+          "id": "v-parent-fa-l2",
+          "label": "Trip seat, second child (discounted)",
+          "amount": "20000000000",
+          "participant": "p-v-parent-fa-2"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "45000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "45000000000"
+      }
+    },
+    {
+      "id": "o-parent-b",
+      "collection": "trip-parent",
+      "family": "v-parent-fb",
+      "state": "draft",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "v-parent-fb-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-v-parent-fb-1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-16",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "simulated"
+      },
+      "simulation": {
+        "reads": [],
+        "note": "Stays unpaid so the organiser can send or resend a reminder."
+      }
+    }
+  ]
+}
