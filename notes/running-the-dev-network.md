@@ -127,8 +127,49 @@ directory.
 - **A periphery node cannot pay from its wallet** without a reachable name: d1 answered 401 and
   contacted the public `dassiepay.net` host (`s2-1-periphery.md`). A core node can still pay it over
   STREAM (`../harness/s2-1-stream-pay/`).
-- **No front door in a plain scenario:** it is an option of a test (source: `spec/areas/dev.md`);
-  left for S2.2.
+- **No front door in a plain scenario:** it is an option of a test (**source:** `spec/areas/dev.md`;
+  `apps/dev/main.ts` has no flag for it). See "The front door" below.
+- **`is running` does not mean the hub is ready** (hub scenarios): members join about a minute
+  later. See "Hub scenarios" below.
+
+## Hub scenarios (`hub`, `two-hubs`, `market-maker`)
+
+Same start command as above with `--scenario hub` (or `two-hubs`, `market-maker`), a state
+directory of its own and `--port-offset 20000 --no-proxy --headless`; evidence in
+`../evidence/s2-2-hub.md`, `s2-2-two-hubs.md`, `s2-2-market-maker.md`.
+
+- **Runtime observation:** `info <scenario> is running` came after about 40 s (`hub`), 2 minutes
+  (`two-hubs`) and 90 s (`market-maker`), and the members' hub accounts and peerings appeared about
+  a minute after that. Wait until `node --run cli -- dN status` shows `Hub … account …, in sync; 4 of
+  4 validators answering` and a peer line before paying.
+- **Runtime observation:** these scenarios start from scratch on every start, a restart on a used state
+  directory too (`hub`: "founds its hub on a new fake ledger … start from scratch"; a payment made
+  before the restart was gone afterwards). The hub-scenario logs say so at the top.
+- Node numbers: `hub` d1–d4 validators (d1 sponsor), d5–d6 members; `two-hubs` d1–d4 validators,
+  d5 XRP hub only, d6 and d7 both, d8 DSUSD hub only; `market-maker` d1–d4 validators, d5 core node,
+  d6 periphery node pinned to d5 (**source:** `scenarios.ts`; **runtime observation**).
+- Wallets of members with a hostname are at `https://dN.localhost:25000+N/` (links with the login on
+  the dashboard); a periphery node's wallet is at `https://localhost:25000+N/`.
+- A payment across the hubs is made in the sender's wallet to the pointer of a node in the other hub
+  (`$d8.localhost:25008` from d5 in `two-hubs`). The nodes' debug pages (`/debug/packets`,
+  `/debug/routing`, `/debug/ledger` under the node's wallet) show the packets and routes.
+- `DASSIE_LOG=debug` in front of the command makes the log very large in `two-hubs` (the peer's
+  per-request lines): about 850 KB in 2 minutes.
+
+## The front door (through the end-to-end test)
+
+There is no way to start a front door from the dev server (**source:** `ScenarioOptions.frontDoor`
+is set only by tests). To observe one, from `dassie/`:
+
+    . ~/.nvm/nvm.sh && nvm use 26 --silent
+    node --run build:wallet && node --run build:e2e                       # once; minutes
+    CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      node --test --test-reporter=spec tests/e2e/front_door_test.ts       # passed in 8.4 s
+
+The test needs `mkcert` and Chrome (not Pebble). Its ports are fixed (front door 18870, offset
+14600), so do not run the dev scenarios at the same offsets at the same time. The test prints no
+front-door log; `../harness/s2-2-front-door-log/` repeats its first step with the logs shown
+(see `../evidence/s2-2-front-door.md`).
 
 ## The deterministic simulation (no dev environment needed)
 
