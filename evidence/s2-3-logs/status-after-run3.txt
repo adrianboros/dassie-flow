@@ -1,0 +1,23 @@
+== d5
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, the node owes 0.178687743 XRP
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.848576 USD, owes the node 0.067105 USD
+               uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     1002.255557257 XRP
+               hub-xrpl-testnet-xrp+xrp: 99.855587257 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 95.39993 USD, in sync
+  Packets      took 50 Prepares: 43 forwarded, 7 answered at once
+               settlements 8 delivered, 9 applied, 0 again, 9 requested; 0 channels closed
+== d6
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.7125 USD, the node owes 0.067105 USD
+  Balances     999.99998 XRP
+               hub-xrpl-testnet-dsusd+usd: 99.7999 USD, in sync
+  Packets      took 42 Prepares: 42 forwarded, 0 answered at once
+               settlements 1 delivered, 4 applied, 0 again, 4 requested; 0 channels closed
+== d7
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.809375 XRP, owes the node 0.178687743 XRP
+  Balances     997.744242743 XRP
+               hub-xrpl-testnet-xrp+xrp: 95.544252743 XRP, in sync
+  Packets      took 46 Prepares: 34 forwarded, 12 answered at once
+               settlements 5 delivered, 1 applied, 0 again, 1 requested; 0 channels closed

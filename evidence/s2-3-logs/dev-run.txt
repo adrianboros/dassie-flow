@@ -1,0 +1,42 @@
+Dassie//dev  Starting the development environment…
+building the wallet and the dashboard…
+[dev-dashboard] built in 734ms.
+[wallet] built in 740ms.
+info kidgarten-demo founds its hub on a new fake ledger, since its escrow stays on the old one: its nodes start from scratch
+info starting kidgarten-demo from scratch
+[front-door]  INFO dassie::front_door: nodes name this front door as their relay with DASSIE_RELAY='{"id":"fnagkiz64hfxl5zcbbudkqjvm2pt66mg4tnkjai","publicKey":"L4um8_WM-JHQ6YdSQHIxn66mSe-I3Vpp9xc4KDKjlFg","slhDsaPublicKey":"-s2MtbPW7_mmF-CIRorGUb1hdKvI3Z4SIBNZEHlVfrM","url":"https://localhost:33300"}'
+[front-door]  INFO dassie::front_door: front door serving domain=kidgarten.localhost
+[front-door]  WARN dassie::front_door: no bootstrap nodes: no names are served (set DASSIE_BOOTSTRAP_NODES)
+[d5]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d8]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d2]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d6]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d10]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d3]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d4]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d1]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d9]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d7]  WARN dassie::http: serving a development build of the wallet dir=~/dassie-dev/s2-3-worktree/apps/wallet/dist-dev
+[d7]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d3]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d8]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d10]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d5]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d1]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d4]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d2]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d9]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d6]  WARN dassie::daemon: Node identity is not configured; `sudo dassie setup-url` prints the setup URL
+[d1]  WARN dassie::hub: the hub's escrow is not set up yet url=ws://127.0.0.1:33200 problem=cannot fund the escrow: the XRP scheme cannot pay now: Unavailable
+[d1]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=1749b9cd329135ca73d5ef48c7c5fa91821b474b4a7766d0eb71e66975c30cfb
+[d1]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=fe31595976067878788bfd0f6de15b44df01f87861291d3e3129102861d76940
+[d2]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=1749b9cd329135ca73d5ef48c7c5fa91821b474b4a7766d0eb71e66975c30cfb
+[d2]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=fe31595976067878788bfd0f6de15b44df01f87861291d3e3129102861d76940
+[d4]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=1749b9cd329135ca73d5ef48c7c5fa91821b474b4a7766d0eb71e66975c30cfb
+[d3]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=1749b9cd329135ca73d5ef48c7c5fa91821b474b4a7766d0eb71e66975c30cfb
+[d4]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=fe31595976067878788bfd0f6de15b44df01f87861291d3e3129102861d76940
+[d3]  WARN dassie::hub: the hub's escrow is not set up as its rules say: no deposits are credited hub=fe31595976067878788bfd0f6de15b44df01f87861291d3e3129102861d76940
+info kidgarten-demo is running
+
+  Dashboard: https://localhost:33100/  <- Start here
+stopping…

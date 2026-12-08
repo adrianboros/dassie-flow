@@ -1,0 +1,18 @@
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.26875 USD, the node owes 0.44375 USD
+               uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99994 XRP
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 96.39995 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 96.64997 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 5, 95.1812 DSUSD, in sync; 4 of 4 validators answering
+  Packets      took 21 Prepares: 15 forwarded, 6 answered at once
+               settlements 6 delivered, 5 applied, 0 again, 5 requested; 0 channels closed
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.7125 USD, owes the node 0.44375 USD
+  Balances     999.99998 XRP
+               hub-xrpl-testnet-dsusd+usd: 98.79994 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 6, 98.08744 DSUSD, in sync; 4 of 4 validators answering
+  Packets      took 14 Prepares: 14 forwarded, 0 answered at once
+               settlements 1 delivered, 2 applied, 0 again, 2 requested; 0 channels closed

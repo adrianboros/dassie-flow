@@ -1,0 +1,27 @@
+
+22:40:32.559 [info] Running S23.ClientServer with Bandit 1.15.0 at 127.0.0.1:33401 (https)
+RESULT wallet_address.get(with port) fail kind=validation status=nil code=nil description="Invalid Open Payments wallet URL" validation=[%{message: "must be a wallet URL without user-info, port, query or fragment; HTTP development URLs may use a port", field: :wallet_address}]
+RESULT wallet_address.get(payee) pass {"assetCode":"USD","assetScale":9,"authServer":"https://d6.localhost:28006/gnap","dassie":{"nodeId":"eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by"},"id":"https://d6.localhost:28006/pay/dsusd","publicName":"d6","resourceServer":"https://d6.localhost:28006"}
+RESULT wallet_address.get(payer) pass {"assetCode":"USD","assetScale":9,"authServer":"https://d5.localhost:28005/gnap","dassie":{"nodeId":"5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa"},"id":"https://d5.localhost:28005/pay/dsusd","publicName":"d5","resourceServer":"https://d5.localhost:28005"}
+RESULT wallet_address.get_keys(payee) pass {"keys":[{"alg":"EdDSA","crv":"Ed25519","kid":"dassie-9a5e4a0436428f71","kty":"OKP","use":"sig","x":"H8mcg9AN8-kvL50WP71s691z-BdiHLCsGaBW8nnOL_c"}]}
+RESULT grant.request(incoming, default client) fail kind=http status=401 code="invalid_client" description="the client's keys: the other wallet cannot be reached: the request failed: client error (Connect)" validation=[]
+RESULT grant.request(incoming) pass {"access_token":{"access":[{"actions":["create","read","list","complete"],"identifier":"https://d6.localhost:28006/pay/dsusd","type":"incoming-payment"}],"expires_in":3600,"manage":"https://d6.localhost:28006/gnap/token/31cb8880-9010-433f-97ea-7741251dd815","value":"<redacted>"},"continue":{"access_token":{"value":"<redacted>"},"uri":"https://d6.localhost:28006/gnap/continue/c0b2fa00-c861-4e91-9cfb-f39d45fda58f"}}
+RESULT incoming_payment.create pass {"completed":false,"createdAt":"2026-12-08T20:40:32.699Z","expiresAt":"2026-12-09T20:40:32.699Z","id":"https://d6.localhost:28006/incoming-payments/7cb5b374-aa81-477c-9e34-05da47fa0b7d","incomingAmount":{"assetCode":"USD","assetScale":9,"value":"1000000000"},"methods":[{"ilpAddress":"test.das.eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by.stream-hub-xrpl-testnet-dsusd.<redacted>","sharedSecret":"<redacted>","type":"ilp"}],"receivedAmount":{"assetCode":"USD","assetScale":9,"value":"0"},"walletAddress":"https://d6.localhost:28006/pay/dsusd"}
+RESULT incoming_payment.get pass {"completed":false,"createdAt":"2026-12-08T20:40:32.699Z","expiresAt":"2026-12-09T20:40:32.699Z","id":"https://d6.localhost:28006/incoming-payments/7cb5b374-aa81-477c-9e34-05da47fa0b7d","incomingAmount":{"assetCode":"USD","assetScale":9,"value":"1000000000"},"methods":[{"ilpAddress":"test.das.eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by.stream-hub-xrpl-testnet-dsusd.<redacted>","sharedSecret":"<redacted>","type":"ilp"}],"receivedAmount":{"assetCode":"USD","assetScale":9,"value":"0"},"walletAddress":"https://d6.localhost:28006/pay/dsusd"}
+RESULT incoming_payment.get_public pass {"authServer":"https://d6.localhost:28006/gnap","receivedAmount":{"assetCode":"USD","assetScale":9,"value":"0"}}
+RESULT grant.request(outgoing, interactive) fail kind=http status=400 code="invalid_request" description="the grant request is not accepted" validation=[]
+** (MatchError) no match of right hand side value:
+
+    {:error,
+     #OpenPayments.Error<
+       kind: :http,
+       status: 400,
+       code: "invalid_request",
+       validation_errors: [],
+       operation: :request_grant,
+       ...
+     >}
+
+    (s23_sdk_check 0.0.0) lib/run.ex:106: S23.Run.main/0
+    (stdlib 8.1.1) erl_eval.erl:1048: :erl_eval.do_apply/7
+    (elixir 1.20.4) lib/code.ex:649: Code.validated_eval_string/4
