@@ -1,0 +1,8 @@
+seed 0: Result: 140 passed (31 properties, 109 tests)
+seed 1: Result: 140 passed (31 properties, 109 tests)
+seed 42: Result: 140 passed (31 properties, 109 tests)
+seed 4242: Result: 140 passed (31 properties, 109 tests)
+seed 99999: Result: 140 passed (31 properties, 109 tests)
+format=ok
+Generated orchestrator app
+Generated orchestrator app
