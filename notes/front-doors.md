@@ -5,8 +5,11 @@ door in between can and cannot see or do, and what a wallet address under a fron
 depends on.
 
 **Revision.** Every *source* tag is at Dassie commit `610efe75` (the pin in `README.md`); paths are
-relative to the Dassie repository. Labels: **source**, **inference**, **untested**. Nothing was run
-for this note.
+relative to the Dassie repository. Labels: **source**, **inference**, **untested**, and
+**runtime observation** for what D7 later ran ([`../evidence/s5-3-d7.md`](../evidence/s5-3-d7.md)).
+*Changed after D7 (12 Dec):* the signature point below now says that Dassie's own node checks
+signatures only under `dassiepay.net`; "In the dev environment" records how clients reached the dev
+front door; and the last checked statement now has a run behind it.
 
 Read with: [network.md](network.md) (periphery nodes, relays), [peer-protocol.md](peer-protocol.md)
 (relayed streams, tunnels).
@@ -41,7 +44,19 @@ Read with: [network.md](network.md) (periphery nodes, relays), [peer-protocol.md
 - **What it cannot do to a checking client.** The node signs its responses with its node key; a
   Dassie-aware client checks the key against the node ID in the name (or the name's holder in its
   own view), so the front door cannot impersonate the node to it. *source:
-  `spec/decisions/core-and-periphery.md#decision`, `spec/areas/http.md#front-doors`*
+  `spec/decisions/core-and-periphery.md#decision`, `spec/areas/http.md#front-doors`*. *Runtime
+  observation (D7):* every answer through the dev front door was signed by the node of the label. A
+  stand-in at the front door's position that changed, stripped, re-signed or replayed answers was
+  refused by an independent checker each time. The Open Payments SDK, which does not check, took
+  all of them (`../evidence/s5-3-d7.md` §2–3).
+- **Who is a checking client.** *Source:* Dassie's own node checks answers only at hosts under
+  `dassiepay.net`; at any other front door's domain "answers are taken as they come"
+  (`spec/areas/payments.md#signed-responses`, `crates/dassie-node/src/open_payments/client.rs`).
+  Plain Open Payments clients do not check at all. So under a front door of one's own, the node's
+  signature protects only clients that implement the check themselves. *Inference, untested:* such a
+  front door could answer for a node to other Dassie nodes, for example with a key set of its own
+  when a receiving node fetches a payer's keys there. *(Added after D7; the note said only what a
+  checking client is protected from.)*
 - **Availability.** A node without a connection to it is 503 at its name; a front door reaches only
   nodes that chose it as their relay (reaching others via records and home nodes is not built).
   *source: `spec/areas/http.md#front-doors`, `spec/roadmap.md#periphery`*
@@ -84,8 +99,11 @@ domain, and clients that do not check signatures trust the provider with incomin
 - A front door is not a dev scenario one picks: it is an option a test passes
   (`ScenarioOptions.frontDoor`), implemented in `apps/dev/src/front_door.ts`; the node-level tests
   are in `crates/dassie-node/tests/front_door.rs`. *source: those paths*
-- *untested:* how a client resolves `<node ID>.<domain>` on a local network with no DNS for the
-  dev domain, and whether every dev hostname sits under `localhost`.
+- *Runtime observation (D7):* no resolver knows the dev domain, and the front door listens on
+  `127.0.0.1:<10300 + offset>`. Clients send `https://<node ID>.<domain>/…` to that port, keeping the
+  name for TLS and `Host`. The demo's domain is `kidgarten.localhost`, so Erlang and browsers resolve
+  it to loopback by themselves. A `Host` that carries the port is answered 421. Port 443 needs the
+  forwarder in `../harness/dev-443-forwarder/` (`../evidence/s5-3-d7.md` "Setup"). *(Was untested.)*
 
 ## Checked statements
 
@@ -95,4 +113,4 @@ domain, and clients that do not check signatures trust the provider with incomin
 | Human-readable names are on the roadmap | **Corrected:** names are built for the test realm; only fees and the live realm wait | source: `spec/areas/network.md#names` |
 | The front door creates payments and holds grants | **Corrected:** it passes Open Payments on and shows its own consent page, which follows the node's signed grant state; the owner approves in their own wallet or a paired app | source: `spec/areas/http.md#front-doors`, `spec/designs/periphery.md#6-owner-apps` |
 | A front door operator holds no keys | **Confirmed for node keys;** it holds its own key, and reads incoming STREAM secrets | source: `spec/areas/http.md#front-doors` |
-| A community keeps its addresses when the hosting app changes | **Holds only for addresses not under the provider's domain:** a node-ID or name address under a provider's front door moves with that domain. *untested* by a change of front door | inference from the sources above |
+| A community keeps its addresses when the hosting app changes | **Holds only for addresses not under the provider's domain:** a node-ID or name address under a provider's front door moves with that domain. *Runtime observation (D7, start of D8):* with the front door's domain changed, the same node (same ID and keys) answered at a new address, and the old one failed TLS at the new front door, or got 421 | inference from the sources above; runtime observation `../evidence/s5-3-d7.md` §7 |
