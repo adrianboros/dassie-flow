@@ -825,6 +825,27 @@
         },
         "consentExpiresAt": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "quote": {
+          "description": "What the payer's wallet quoted for this receive amount, before consent: the debit in the payer's asset and the receive amount in the collector's. Diagnostic: it moves no money.",
+          "type": "object",
+          "required": [
+            "debitAmount",
+            "receiveAmount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "debitAmount": {
+              "$ref": "#/$defs/Amount"
+            },
+            "receiveAmount": {
+              "$ref": "#/$defs/Amount"
+            }
+          }
+        },
+        "debitLimit": {
+          "description": "The most the grant asked for lets the payment debit, in the payer's asset.",
+          "$ref": "#/$defs/Amount"
         }
       },
       "if": {

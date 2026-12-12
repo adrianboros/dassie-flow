@@ -297,7 +297,12 @@ these; then there are no payer events, and the attempt is moved only by observat
   the grant, nonce and continuation under the `authorisationId` it mints.
 - **Result:** `authorisationId` and `status`: `consent_required` with `interactionUrl` (and
   `consentExpiresAt` when the provider's policy is known: on Dassie, 10 minutes after the request,
-  *source* above), or `approved` if the provider issued a token at once.
+  *source* above), or `approved` if the provider issued a token at once. Optional, from the
+  quote taken before the grant: `quote` (`debitAmount` in the payer's asset, `receiveAmount` in the
+  collector's) and `debitLimit` (what the grant asks to let the payment debit), so a screen can
+  show the price and the rate before the payer approves. Diagnostic; they move no money
+  (*decision*, after the run in `../evidence/s5-1-d4.md`, H3: the wallet's consent shows only a
+  total).
 - **Events:** `payer.consentRequired` with the same URL.
 - **Errors:** `wallet_address_unknown`, `invalid_input`, `access_denied`, `rate_limited` (Dassie
   lets one client have at most 4 grants waiting for an owner; *source:* `auth.rs`

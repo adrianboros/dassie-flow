@@ -618,7 +618,19 @@ defmodule Orchestrator.Provider.OpenPayments do
          {:ok, quote_token} <- quote_grant(h, payer),
          {:ok, quote} <- first_quote(h, payer, quote_token, receiver, receive_amount) do
       limit = headroom(quote.debit_amount)
-      request_interactive(h, input, payer, receiver, limit)
+
+      # What the payer's wallet quoted and the limit asked for, so the payer can see the price
+      # and the rate before approving (contract §6.1).
+      priced = %{
+        "quote" => %{
+          "debitAmount" => amount(quote.debit_amount),
+          "receiveAmount" => amount(quote.receive_amount)
+        },
+        "debitLimit" => limit
+      }
+
+      with {:ok, out} <- request_interactive(h, input, payer, receiver, limit),
+           do: {:ok, Map.merge(out, priced)}
     end
   end
 

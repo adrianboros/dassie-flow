@@ -70,9 +70,16 @@ defmodule OrchestratorWeb.PayerLive do
     {:noreply, socket |> assign(returned: nil) |> load()}
   end
 
+  # Again after an error, or for what is still due after a failed payment, a refused or lapsed
+  # consent or a callback that could not be used: on the same attempt and request, for what the
+  # request still expects once the collector's wallet has been read.
   def handle_event("ask_again", _params, socket) do
-    if a = socket.assigns.active, do: Flow.authorise(a.id, payer: payer_for(socket.assigns))
-    {:noreply, load(socket)}
+    if a = socket.assigns.active do
+      Flow.refresh(socket.assigns.oid)
+      Flow.authorise(a.id, payer: payer_for(socket.assigns))
+    end
+
+    {:noreply, socket |> assign(returned: nil) |> load()}
   end
 
   def handle_event("check", _params, socket) do
@@ -108,7 +115,8 @@ defmodule OrchestratorWeb.PayerLive do
       last_session: last_session || %{},
       payer: payer,
       page: page,
-      periphery?: page != nil and page.periphery?
+      periphery?: page != nil and page.periphery?,
+      lapsed?: consent_lapsed?(session)
     )
   end
 
@@ -169,6 +177,12 @@ defmodule OrchestratorWeb.PayerLive do
         <div class="flow-row">
           <span>Requested</span><strong>{money(@active.requested, @c.asset.code)}</strong>
         </div>
+        <div :if={@session[:quote]} class="flow-note" id="quote">
+          Your wallet quoted {amount(@session.quote["debitAmount"])} for {amount(
+            @session.quote["receiveAmount"]
+          )}: {rate(@session.quote)}. You approve up to {amount(@session[:debit_limit])}, a margin
+          in case the rate moves; the payment debits only what it needs.
+        </div>
 
         <%= case stage(@session) do %>
           <% :awaiting_consent -> %>
@@ -176,7 +190,9 @@ defmodule OrchestratorWeb.PayerLive do
               <li :if={@periphery?}>
                 <strong>Open the approval page</strong>
                 <span class="flow-sub">
-                  It waits while you approve in your wallet, then brings you back here.
+                  It waits while you approve in your wallet, then brings you back here. If it
+                  does not move on (some built-in browsers block its status checks), use the
+                  "Back to …" link your wallet shows once you approve: it does the same.
                 </span>
                 <a
                   class="flow-btn flow-btn-blue"
@@ -222,11 +238,22 @@ defmodule OrchestratorWeb.PayerLive do
                 </span>
               </li>
             </ol>
+            <div :if={@lapsed?} class="flow-warn" id="consent-lapsed">
+              The approval request has lapsed without an answer.
+            </div>
+            <.ask_rest
+              :if={@lapsed? and @active.url != nil}
+              due={money(@view.outstanding, @c.asset.code)}
+            />
           <% :submitted -> %>
             <div :if={@session[:outgoing]["state"] == "failed"} class="flow-warn" id="payer-failed">
               Your wallet reports that this payment failed. Only the collector's wallet decides
               what arrived; the amount above follows it.
             </div>
+            <.ask_rest
+              :if={@session[:outgoing]["state"] == "failed" and @active.url != nil}
+              due={money(@view.outstanding, @c.asset.code)}
+            />
             <div :if={@session[:outgoing]["state"] != "failed"} class="flow-note">
               Approved and sent from your wallet. Waiting for the collector's wallet to confirm.
             </div>
@@ -236,6 +263,7 @@ defmodule OrchestratorWeb.PayerLive do
             <button class="flow-btn" phx-click="ask_again">Ask my wallet again</button>
           <% _ -> %>
             <div class="flow-warn">{error_text(@session)}</div>
+            <.ask_rest :if={@active.url != nil} due={money(@view.outstanding, @c.asset.code)} />
         <% end %>
 
         <button class="flow-btn flow-btn-quiet" phx-click="check">Check status</button>
@@ -258,6 +286,21 @@ defmodule OrchestratorWeb.PayerLive do
         <p :if={@attempts == []} class="flow-sub">No attempt yet.</p>
       </details>
     </Layouts.app>
+    """
+  end
+
+  attr :due, :string, required: true
+
+  # The way on after a payment that failed, a consent refused or lapsed, or a callback that could
+  # not be used, while the attempt is still active: a new approval on the same request.
+  defp ask_rest(assigns) do
+    ~H"""
+    <button class="flow-btn" phx-click="ask_again" id="ask-rest">
+      Ask my wallet for the rest ({@due})
+    </button>
+    <p class="flow-sub">
+      Pays what is still due into the same payment request; what already arrived counts.
+    </p>
     """
   end
 
@@ -285,7 +328,20 @@ defmodule OrchestratorWeb.PayerLive do
   defp stage(_), do: nil
 
   defp error_text(%{error: %{"message" => m, "code" => c}}), do: "#{m} (#{c})"
+
+  defp error_text(s) when s == nil or s == %{},
+    do: "this app no longer knows how the approval went (it was restarted)"
+
   defp error_text(_), do: "no detail"
+
+  defp consent_lapsed?(%{stage: :awaiting_consent, consent_expires_at: at}) when is_binary(at) do
+    case DateTime.from_iso8601(at) do
+      {:ok, t, _} -> DateTime.compare(DateTime.utc_now(), t) == :gt
+      _ -> false
+    end
+  end
+
+  defp consent_lapsed?(_), do: false
 
   defp status(%{state: :paid}, _), do: "paid"
   defp status(_, %{state: :receiving}), do: "arriving"

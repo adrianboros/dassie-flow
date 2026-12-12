@@ -7,6 +7,23 @@
     "authorisationId": "auth-0001",
     "status": "consent_required",
     "interactionUrl": "https://d8.localhost:26008/gnap/interact/7f3a/9c1d",
-    "consentExpiresAt": "2026-12-08T09:11:00Z"
+    "consentExpiresAt": "2026-12-08T09:11:00Z",
+    "quote": {
+      "debitAmount": {
+        "value": "50509192259",
+        "assetCode": "XRP",
+        "assetScale": 9
+      },
+      "receiveAmount": {
+        "value": "25000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      }
+    },
+    "debitLimit": {
+      "value": "55560111485",
+      "assetCode": "XRP",
+      "assetScale": 9
+    }
   }
 }

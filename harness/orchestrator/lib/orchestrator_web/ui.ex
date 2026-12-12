@@ -43,6 +43,28 @@ defmodule OrchestratorWeb.UI do
     if frac == "", do: "#{group(whole)} #{code}", else: "#{group(whole)}.#{frac} #{code}"
   end
 
+  @doc """
+  A quote's rate, the debit per unit received, to four places: `50509192259` XRP for
+  `25000000000` USD (both scale 9) → `2.0204 XRP per USD`. `nil` for a quote that receives
+  nothing.
+  """
+  def rate(%{"debitAmount" => d, "receiveAmount" => r}) do
+    dv = String.to_integer(d["value"])
+    rv = String.to_integer(r["value"])
+
+    if rv == 0 do
+      nil
+    else
+      num = dv * Integer.pow(10, r["assetScale"]) * 10_000
+      den = rv * Integer.pow(10, d["assetScale"])
+      q = div(num + div(den, 2), den)
+      frac = q |> rem(10_000) |> Integer.to_string() |> String.pad_leading(4, "0")
+      "#{group(div(q, 10_000))}.#{frac} #{d["assetCode"]} per #{r["assetCode"]}"
+    end
+  end
+
+  def rate(_), do: nil
+
   defp group(n), do: n |> Integer.to_string() |> String.replace(~r/(\d)(?=(\d{3})+$)/, "\\1,")
 
   attr :tone, :atom, default: :neutral

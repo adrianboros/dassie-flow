@@ -268,6 +268,12 @@ defmodule Orchestrator.OpenPaymentsAdapterTest do
       assert url == ctx.url
       assert String.starts_with?(g.finish_uri, "https://harness.example/finish?authorisation=")
 
+      # The quote and the limit asked for come back with the result (contract §6.1), so the payer
+      # can see the price and the rate before approving.
+      assert a["quote"]["debitAmount"]["value"] == "45450000000"
+      assert a["quote"]["receiveAmount"]["value"] == "45000000000"
+      assert a["debitLimit"]["value"] == "49995000000"
+
       assert {:ok, %{"status" => "approved"}} =
                call(
                  ctx,

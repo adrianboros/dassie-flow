@@ -70,7 +70,12 @@ defmodule Orchestrator.Flow do
     end
   end
 
-  @doc "Asks the payer's wallet for consent for an open attempt (again, after an error)."
+  @doc """
+  Asks the payer's wallet for consent for an open attempt: the first time, again after an error,
+  and again for what is still due after a payment that failed, a consent that was refused or
+  lapsed, or a callback that could not be used. Each time it asks for what the attempt's request
+  still expects (requested less received), on the same request, under a new authorisation.
+  """
   def authorise(aid, opts \\ []) do
     if payer = opts[:payer], do: put_session(aid, payer: payer)
 
@@ -92,10 +97,15 @@ defmodule Orchestrator.Flow do
       {:ok, %{"authorisationId" => auth} = out} ->
         :ok = Store.transact(store(), &Ledger.note_authorisation(&1, aid, auth))
 
+        # A new authorisation: what the payer's side said about an earlier one (its outgoing
+        # payment) no longer describes this attempt's next payment.
         put_session(aid,
           stage: :awaiting_consent,
           interaction_url: out["interactionUrl"],
           consent_expires_at: out["consentExpiresAt"],
+          quote: out["quote"],
+          debit_limit: out["debitLimit"],
+          outgoing: nil,
           error: nil
         )
 
