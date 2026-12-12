@@ -9,5 +9,7 @@ over Open Payments, and records what happened for the evidence and the network v
 - [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md): what the rules leave open, and where the domain stops
   short.
 - The `s2-1-…`, `s2-2-…`, `s3-1-…` and `s3-2-…` folders hold helpers of earlier network runs.
+- [`s5-1-books/`](s5-1-books/): read a dev node's books, hub accounts and packet links, set its fee
+  and spread, and pay as its owner, over the owner RPC (used for D4, D5 and F5).
 - [`s2-3-sdk-check/`](s2-3-sdk-check/): a throwaway Mix project that drives the Open Payments Elixir
   SDK through one payment against a dev node and records each operation.
