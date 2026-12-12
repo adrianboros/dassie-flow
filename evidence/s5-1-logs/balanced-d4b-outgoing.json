@@ -1,0 +1,34 @@
+{
+  "$typeName": "dassie.owner.v1.ListOutgoingPaymentsResponse",
+  "payments": [
+    {
+      "$typeName": "dassie.owner.v1.OutgoingPayment",
+      "id": "1f2399bc-3978-4622-b60b-25b7cb11dd32",
+      "url": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/outgoing-payments/1f2399bc-3978-4622-b60b-25b7cb11dd32",
+      "walletAddress": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp",
+      "ledger": "hub-xrpl-testnet-xrp+xrp",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "receiver": "https://d6.localhost:32006/incoming-payments/40082f22-c858-4b38-94c0-78d00578fcfe",
+      "debitAmount": "51275724647",
+      "sentAmount": "50892074863",
+      "state": "completed",
+      "failure": "",
+      "client": "https://localhost:4453/client",
+      "quoteUrl": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/quotes/9bb3847d-f0d2-4183-a406-bee2569e7be1",
+      "metadataJson": "",
+      "createdAtUnixMs": "1797081172221",
+      "recipientUrl": "",
+      "recipientPointer": "",
+      "fixedDebit": false,
+      "deliveredAmount": "25000000000",
+      "receiveAmount": {
+        "$typeName": "dassie.owner.v1.OpenPaymentsAmount",
+        "value": "25000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "finishedAtUnixMs": "1797081199126"
+    }
+  ]
+}

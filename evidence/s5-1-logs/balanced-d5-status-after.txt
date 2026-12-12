@@ -1,0 +1,8 @@
+  Balances     1050.888954863 XRP
+               474.99963 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 943.99737 XRP, in sync
+               xrpl-testnet-dsusd+usd: 379.119167 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 103.291584863 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 93.280463 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 102.341584 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 5, 91.638503 DSUSD, in sync; 4 of 4 validators answering
