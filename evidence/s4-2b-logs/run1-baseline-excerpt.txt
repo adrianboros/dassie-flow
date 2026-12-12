@@ -1,0 +1,30 @@
+# run 1 (baseline, Dassie 4b54d3b2 unpatched), DASSIE_LOG=debug, offset 24000, timestamps UTC added on receipt
+# whole log:    12215 lines, 07:23:32Z-07:30:45Z
+# 'kidgarten-demo is running':
+07:24:46.421Z info kidgarten-demo is running
+# connections to non-loopback addresses, whole run:
+07:30:21.339Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.148.247.112:443
+# lines naming dassiepay.net, whole run:
+1
+# d10 status line order (CLI, 07:25Z): first Address is the main name
+#   https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.dassiepay.net/ (Open Payments only)
+#   https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/ (Open Payments only)
+# one start_payment at 07:30:21.121Z; every line 07:30:21.0-22.2 but peer-protocol polling:
+07:30:21.216Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:4443
+07:30:21.216Z [d7] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:4443
+07:30:21.256Z [d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", localhost:4443)
+07:30:21.257Z [d7] DEBUG dassie::payment: grant approved grant=70a90ef9-dba2-4d1c-837e-ee3d3671eab9 client=https://localhost:4443/client
+07:30:21.265Z [d7] DEBUG dassie::payment: incoming payment created id=45541c7a-16f2-432a-aac0-880d034e0ab6 ledger=hub-xrpl-testnet-xrp+xrp
+07:30:21.284Z [d10] DEBUG dassie::http: serving a relayed stream client=s3yvaxt2haba7qqxeudwk37fhhwdstubolr4q7i relay=127.0.0.1:34300
+07:30:21.287Z [d10] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:4443
+07:30:21.287Z [d10] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:4443
+07:30:21.297Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", localhost:4443)
+07:30:21.298Z [d10] DEBUG dassie::payment: grant approved grant=e7aafb6e-b0b1-4d14-a5ea-246d8c89881d client=https://localhost:4443/client
+07:30:21.302Z [d10] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:29007
+07:30:21.303Z [d10] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:29007
+07:30:21.309Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", d7.localhost:29007)
+07:30:21.310Z [d10] DEBUG hyper_util::client::legacy::pool: reuse idle connection for ("https", d7.localhost:29007)
+07:30:21.339Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.148.247.112:443
+07:30:21.471Z [d7] DEBUG hyper_util::client::legacy::connect::http: connected to 34.148.247.112:443
+07:30:21.945Z [d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.dassiepay.net)
+07:30:21.945Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", d7.localhost:29007)

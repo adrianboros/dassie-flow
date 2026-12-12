@@ -1,0 +1,117 @@
+# Safari (iOS 27.2 simulator) console and network of the front door's waiting page, read over the simulator's
+# Web Inspector socket (webinspectord_sim) with Console/Network/Runtime enabled; interaction key redacted
+07:51:46Z attached to page 7 of com.apple.mobilesafari
+07:51:46Z target page
+07:51:46Z error {'code': -32601, 'message': "'Console' domain was not found", 'data': [{'code': -32601, 'message': "'Console' domain was not found"}]}
+07:51:46Z error {'code': -32601, 'message': "'Network' domain was not found", 'data': [{'code': -32601, 'message': "'Network' domain was not found"}]}
+07:51:46Z console other warning 210 console messages are not shown. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z net request GET https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:46Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:46Z console security error Blocked by Content Security Policy. 
+07:51:46Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:46Z net failed Blocked by Content Security Policy. blocked: False
+07:51:46Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:49Z net request GET https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state
+07:51:49Z console security error Refused to connect to https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state because it does not appear in the connect-src directive of the Content Security Policy. 
+07:51:49Z console security error Blocked by Content Security Policy. 
+07:51:49Z console javascript error Fetch API cannot load https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state due to access control checks. 
+07:51:49Z net failed Blocked by Content Security Policy. blocked: False
+07:51:49Z console network error Failed to load resource: Blocked by Content Security Policy. https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/0a59b208-127e-4bec-82c0-6c9ec0d39327/<key>/state

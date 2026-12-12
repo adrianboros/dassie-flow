@@ -1,0 +1,23 @@
+# Dassie's Nix dev shell (flake.nix devShell, aarch64-linux) in a nixos/nix container on this Mac's Docker;
+# source: git archive of 610efe75, then the same with the three patches applied; flake config (Dassie's binary cache) accepted.
+# Commands: cargo test -p dassie-node --test front_door --test op_names (pin); patched run adds --test rpc_frames --test peer_permits,
+# cargo test -p dassie-node --lib -- front_door:: open_payments:: env::, and cargo clippy -p dassie-node --all-targets.
+# --- unpatched pin
+== 2026-12-12T09:16:37Z entering the dev shell (pin)
+== 2026-12-12T09:17:19Z in the dev shell: Linux aarch64, rustc 1.98.1 (48a229cea 2026-09-01), cargo 1.98.1 (797e8a9bc 2026-08-05), node v26.11.1
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.46s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+== 2026-12-12T09:19:18Z done
+exit=0
+# --- with demo-scenario, periphery-main-name and front-door-consent-csp patches
+== 2026-12-12T09:19:47Z entering the dev shell (patched)
+== 2026-12-12T09:19:52Z in the dev shell: Linux aarch64, rustc 1.98.1 (48a229cea 2026-09-01), cargo 1.98.1 (797e8a9bc 2026-08-05), node v26.11.1
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.62s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 667 filtered out; finished in 0.19s
+clippy=done
+== 2026-12-12T09:21:36Z done
+exit=0
+# (test-result lines in order: front_door, op_names, peer_permits, rpc_frames, then the lib filter; clippy printed no warning or error)

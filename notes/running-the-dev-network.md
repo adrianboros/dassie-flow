@@ -126,7 +126,9 @@ directory.
   **runtime observation:** `s2-1-two-nodes.md`).
 - **A periphery node cannot pay from its wallet** without a reachable name: d1 answered 401 and
   contacted the public `dassiepay.net` host (`s2-1-periphery.md`). A core node can still pay it over
-  STREAM (`../harness/s2-1-stream-pay/`).
+  STREAM (`../harness/s2-1-stream-pay/`). In `kidgarten-demo`, the fix is
+  `../patches/periphery-main-name.patch` plus port 443 forwarded to the scenario's front door
+  (`../evidence/s4-2b-periphery-names.md`).
 - **No front door in a plain scenario:** it is an option of a test (**source:** `spec/areas/dev.md`;
   `apps/dev/main.ts` has no flag for it). See "The front door" below.
 - **`is running` does not mean the hub is ready** (hub scenarios): members join about a minute

@@ -1,0 +1,92 @@
+# run 2 (fix, Dassie 4b54d3b2 + s4-2b patch, DASSIE_DEV_MAIN_PUBLIC_NAME=1 on d8-d10), DASSIE_LOG=debug, offset 24000
+# whole log:    14476 lines
+# 'kidgarten-demo is running':
+07:31:07.343Z info kidgarten-demo is running
+# connections to non-loopback addresses, whole run, with the host pooled:
+07:30:57.271Z [d8] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.271Z [d6] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.271Z [d9] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.271Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.271Z [d5] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.272Z [d1] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.272Z [d4] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.272Z [d10] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.273Z [d3] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.277Z [d2] DEBUG hyper_util::client::legacy::connect::http: connecting to 18.165.171.114:443
+07:30:57.281Z [d1] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.281Z [d9] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d6] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d10] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d5] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d8] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d2] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d3] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.282Z [d4] DEBUG hyper_util::client::legacy::connect::http: connecting to 34.8.62.140:443
+07:30:57.437Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.482Z [d1] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.424Z [d1] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.428Z [d2] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.424Z [d2] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.524Z [d3] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d3] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.437Z [d4] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d4] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.437Z [d5] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d5] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.428Z [d6] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d6] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.434Z [d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.424Z [d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.495Z [d8] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d8] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+07:30:57.437Z [d9] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", unl.xrplf.org)
+07:30:57.426Z [d9] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", vl.ripple.com)
+# lines naming dassiepay.net, whole run:
+0
+# d10 status line order (CLI, 07:31Z): first Address is the main name
+#   https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/ (Open Payments only)
+#   https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.dassiepay.net/ (Open Payments only)
+# payment 1 started from Safari 07:31:38.5Z; d7 and d10 lines 07:31:38.57-.70 but peer polling:
+07:31:38.588Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:4443
+07:31:38.588Z [d7] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:4443
+07:31:38.600Z [d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", localhost:4443)
+07:31:38.601Z [d7] DEBUG dassie::payment: grant approved grant=6b108558-a07c-430c-9fe3-a3d200263ed9 client=https://localhost:4443/client
+07:31:38.609Z [d7] DEBUG dassie::payment: incoming payment created id=b7db4a3b-056a-4ebb-bd5d-da5bf5ef482f ledger=hub-xrpl-testnet-xrp+xrp
+07:31:38.625Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:31:38.628Z [d10] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:4443
+07:31:38.629Z [d10] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:4443
+07:31:38.639Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", localhost:4443)
+07:31:38.640Z [d10] DEBUG dassie::payment: grant approved grant=320bad20-87e4-45ae-ab6e-1c7a07fb6071 client=https://localhost:4443/client
+07:31:38.645Z [d10] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:29007
+07:31:38.645Z [d10] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:29007
+07:31:38.652Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", d7.localhost:29007)
+07:31:38.652Z [d10] DEBUG hyper_util::client::legacy::pool: reuse idle connection for ("https", d7.localhost:29007)
+07:31:38.653Z [d7] DEBUG hyper_util::client::legacy::connect::http: connecting to 127.0.0.1:443
+07:31:38.653Z [d7] DEBUG hyper_util::client::legacy::connect::http: connected to 127.0.0.1:443
+07:31:38.667Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:31:38.668Z [d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost)
+07:31:38.668Z [d7] DEBUG dassie::payment: grant approved grant=78a2bdbc-6e33-40bd-bccf-de9f7dcedbfc client=https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/.well-known/pay
+07:31:38.669Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", d7.localhost:29007)
+07:31:38.669Z [d10] DEBUG hyper_util::client::legacy::pool: reuse idle connection for ("https", d7.localhost:29007)
+07:31:38.670Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", d7.localhost:29007)
+07:31:38.678Z [d7] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=1455012965 bytes=88
+07:31:38.686Z [d10] DEBUG hyper_util::client::legacy::pool: reuse idle connection for ("https", localhost:4443)
+07:31:38.692Z [d10] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", localhost:4443)
+07:31:38.692Z [d10]  INFO dassie::payment: a grant waits for the owner grant=83403f23-0ed2-42de-be0e-410ba1bf68ff client=https://localhost:4443/client
+# relayed streams on d10 and grant decisions, whole run:
+07:31:38.601Z [d7] DEBUG dassie::payment: grant approved grant=6b108558-a07c-430c-9fe3-a3d200263ed9 client=https://localhost:4443/client
+07:31:38.625Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:31:38.640Z [d10] DEBUG dassie::payment: grant approved grant=320bad20-87e4-45ae-ab6e-1c7a07fb6071 client=https://localhost:4443/client
+07:31:38.667Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:31:38.668Z [d7] DEBUG dassie::payment: grant approved grant=78a2bdbc-6e33-40bd-bccf-de9f7dcedbfc client=https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/.well-known/pay
+07:31:38.692Z [d10]  INFO dassie::payment: a grant waits for the owner grant=83403f23-0ed2-42de-be0e-410ba1bf68ff client=https://localhost:4443/client
+07:32:51.178Z [d10]  INFO dassie::payment: the owner decided a grant grant=83403f23-0ed2-42de-be0e-410ba1bf68ff approve=true
+07:33:51.274Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:34:11.034Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:34:43.754Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:34:43.755Z [d10] DEBUG dassie::payment: grant approved grant=59ee74dd-629f-452a-95bf-c25b4db506b9 client=https://localhost:4443/client
+07:34:43.788Z [d10]  INFO dassie::payment: a grant waits for the owner grant=423ec598-8ff6-4046-a095-1751dd1ee1ab client=https://localhost:4443/client
+07:35:35.093Z [d10] DEBUG dassie::http: serving a relayed stream client=hve7g6cajwwbnb5xxle3kdsijxiveu22zzb53za relay=127.0.0.1:34300
+07:35:53.936Z [d10]  INFO dassie::payment: the owner decided a grant grant=423ec598-8ff6-4046-a095-1751dd1ee1ab approve=true

@@ -1,0 +1,5 @@
+# run 3 (final patch form), lines naming dassiepay.net: 0
+07:42:52.857Z [d6] DEBUG dassie::payment: grant approved grant=2e07d175-91c0-4e6f-a879-9611f7d23b49 client=https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/.well-known/pay
+07:42:52.879Z [d8]  INFO dassie::payment: a grant waits for the owner grant=6b970952-e4e9-4c48-a42a-cf191da76040 client=https://localhost:4443/client
+07:42:53.168Z [d7] DEBUG dassie::payment: grant approved grant=bf094e8d-ea66-4dc7-a889-4e4c73d3c241 client=https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/.well-known/pay
+07:42:53.187Z [d10]  INFO dassie::payment: a grant waits for the owner grant=28517ed6-849e-4977-aa42-8019df65a0ed client=https://localhost:4443/client

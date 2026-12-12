@@ -118,9 +118,15 @@ own code: the front door starts before the nodes, and each periphery node gets
 - The front door's key stays in `<state>/front-door/` and was the same in both runs (relay ID
   `hmmdxbxz…`; **runtime observation**), while the nodes started from scratch.
 - **Inference:** a browser cannot open these names without a proxy that maps them, as Dassie's
-  front-door end-to-end test does for Chrome (`tests/e2e/front_door_test.ts`); and the parents'
-  own wallet pages may still be unable to pay over Open Payments, since the receiving node looks the
-  payer up at its name on port 443 (see `../evidence/s2-1-periphery.md`). **Untested** here.
+  front-door end-to-end test does for Chrome (`tests/e2e/front_door_test.ts`).
+- **A parent cannot pay over Open Payments with this patch alone.** A periphery node signs as a
+  client by its main name, which at the pin is always `<node ID>.dassiepay.net` (**source:**
+  `Names::new`, `crates/dassie-node/src/open_payments/mod.rs`). The receiving node then looks for
+  its keys on the public internet and answers 401 (**runtime observation**,
+  `../evidence/s4-2b-periphery-names.md`). With
+  [`../patches/periphery-main-name.patch`](../patches/periphery-main-name.patch) applied on top of
+  this one, and port 443 forwarded to the front door, the parents' quotes pass and a parent's
+  payment ran to `paid` from Safari (same evidence).
 
 ## Start
 

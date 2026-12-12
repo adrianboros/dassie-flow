@@ -1,0 +1,15 @@
+# run 5: front door with the CSP patch; Safari (iOS 27.2 simulator)
+# consent page header served by the front door:
+content-security-policy: default-src 'none'; script-src 'sha256-GUD9asdxpPZ84E6xpXyu4t/KAzEaGWn7RC8TAqQCTX4='; style-src 'sha256-6qclauwb099gLpQGpXRSsx2TLrLffT9xgxaqb03t+UY='; connect-src 'self' https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox allow-scripts
+# Safari console/network of the waiting page (interaction 3c16f440), read over webinspectord_sim, 08:01:45Z-08:01:50Z:
+08:01:45Z net request GET https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/3c16f440-0ffa-40a4-821f-607ffe7087f3/<key>/state
+08:01:45Z net response 200 https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap/interact/3c16f440-0ffa-40a4-821f-607ffe7087f3/<key>/state
+08:01:47Z net request GET …/3c16f440-…/<key>/state
+08:01:47Z net response 200 …/3c16f440-…/<key>/state
+08:01:49Z net request GET …/3c16f440-…/<key>/state
+08:01:49Z net response 200 …/3c16f440-…/<key>/state
+(no console message)
+# d10 owner decision and what followed:
+08:02:48.908Z [d10]  INFO dassie::payment: the owner decided a grant grant=3c16f440-0ffa-40a4-821f-607ffe7087f3 approve=true
+56:[info] GET /finish
+# Safari tab list afterwards: the waiting tab (page 12) is at https://localhost:4443/pay/o-d1-direct?returned=ok

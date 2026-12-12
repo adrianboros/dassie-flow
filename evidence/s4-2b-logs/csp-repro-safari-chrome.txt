@@ -1,0 +1,54 @@
+# CSP repro: four policies, each page fetches its own path + /state once
+# a = Dassie's form: connect-src 'self'; sandbox allow-scripts
+# b = connect-src 'self' (no sandbox)
+# c = connect-src https://localhost:4445; sandbox allow-scripts
+# d = connect-src 'self'; sandbox allow-scripts allow-same-origin
+# --- Safari, iOS 27.2 simulator, via the inspector socket, page reloaded while attached
+[a] 07:51:57Z console security error Refused to connect to https://localhost:4445/csp/a/state because it does not appear in the connect-src directive of the Content Security Policy. 
+[a] 07:51:57Z console security error Blocked by Content Security Policy. 
+[a] 07:51:57Z console javascript error Fetch API cannot load https://localhost:4445/csp/a/state due to access control checks. 
+[a] 07:51:57Z console network error Failed to load resource: Blocked by Content Security Policy. https://localhost:4445/csp/a/state
+[a] 07:51:57Z net request GET https://localhost:4445/csp/a
+[a] 07:51:57Z net response 200 https://localhost:4445/csp/a
+[a] 07:51:57Z net request GET https://localhost:4445/csp/a/state
+[a] 07:51:57Z console security error Refused to connect to https://localhost:4445/csp/a/state because it does not appear in the connect-src directive of the Content Security Policy. 
+[a] 07:51:57Z console security error Blocked by Content Security Policy. 
+[a] 07:51:57Z console javascript error Fetch API cannot load https://localhost:4445/csp/a/state due to access control checks. 
+[a] 07:51:57Z net failed Blocked by Content Security Policy. blocked: False
+[a] 07:51:57Z console network error Failed to load resource: Blocked by Content Security Policy. https://localhost:4445/csp/a/state
+[b] 07:52:06Z net request GET https://localhost:4445/csp/b
+[b] 07:52:06Z net response 200 https://localhost:4445/csp/b
+[b] 07:52:06Z net request GET https://localhost:4445/csp/b/state
+[b] 07:52:06Z net response 200 https://localhost:4445/csp/b/state
+[c] 07:52:15Z net request GET https://localhost:4445/csp/c
+[c] 07:52:15Z net response 200 https://localhost:4445/csp/c
+[c] 07:52:15Z net request GET https://localhost:4445/csp/c/state
+[c] 07:52:15Z net response 200 https://localhost:4445/csp/c/state
+[d] 07:52:24Z net request GET https://localhost:4445/csp/d
+[d] 07:52:24Z net response 200 https://localhost:4445/csp/d
+[d] 07:52:24Z net request GET https://localhost:4445/csp/d/state
+[d] 07:52:24Z net response 200 https://localhost:4445/csp/d/state
+# --- Chrome 158 headless (puppeteer-core)
+Chrome/158.0.8127.108 a a: fetched true 
+Chrome/158.0.8127.108 b b: fetched true 
+Chrome/158.0.8127.108 c c: fetched true 
+Chrome/158.0.8127.108 d d: fetched true An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.
+# --- the repro server's own log (which /state requests arrived)
+csp repro on 4445
+2026-12-12T07:49:55.749Z variant b: /state reached the server, origin=-, ua=safari
+2026-12-12T07:50:07.937Z variant c: /state reached the server, origin=null, ua=safari
+2026-12-12T07:50:20.137Z variant d: /state reached the server, origin=-, ua=safari
+2026-12-12T07:50:54.201Z variant b: /state reached the server, origin=-, ua=safari
+2026-12-12T07:51:03.279Z variant c: /state reached the server, origin=null, ua=safari
+2026-12-12T07:51:12.364Z variant d: /state reached the server, origin=-, ua=safari
+2026-12-12T07:51:23.442Z variant a: /state reached the server, origin=null, ua=chrome
+2026-12-12T07:51:24.299Z variant b: /state reached the server, origin=-, ua=chrome
+2026-12-12T07:51:25.147Z variant c: /state reached the server, origin=null, ua=chrome
+2026-12-12T07:51:25.992Z variant d: /state reached the server, origin=-, ua=chrome
+2026-12-12T07:52:06.240Z variant b: /state reached the server, origin=-, ua=safari
+2026-12-12T07:52:15.315Z variant c: /state reached the server, origin=null, ua=safari
+2026-12-12T07:52:24.377Z variant d: /state reached the server, origin=-, ua=safari
+2026-12-12T07:52:28.314Z variant a: /state reached the server, origin=null, ua=chrome
+2026-12-12T07:52:29.158Z variant b: /state reached the server, origin=-, ua=chrome
+2026-12-12T07:52:30.002Z variant c: /state reached the server, origin=null, ua=chrome
+2026-12-12T07:52:30.841Z variant d: /state reached the server, origin=-, ua=chrome

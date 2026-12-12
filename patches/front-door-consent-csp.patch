@@ -1,0 +1,199 @@
+From e17342a414b0399e6b503eef42f660640555c3a1 Mon Sep 17 00:00:00 2001
+From: Adrian Boros <adrian@interledger.foundation>
+Date: Sat, 12 Dec 2026 11:28:05 +0200
+Subject: [PATCH] fix(front-door): name the consent page's origin in
+ connect-src
+
+The consent page runs in `sandbox allow-scripts`, which gives it an
+opaque origin. Safari matches `connect-src 'self'` against that origin,
+so it refused every fetch of the grant's state, and the page never took
+the browser on to the finish URI; Chrome matches `'self'` against the
+page's URL, which is why the e2e test passed. The policy is now built
+per answer with the name the front door answers under,
+`connect-src 'self' https://<name>`, so the sandbox stays. A host that
+is not a plain name gets `'self'` alone, and a header that cannot be
+written falls back to `default-src 'none'; sandbox`.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crates/dassie-node/src/front_door/consent.rs | 89 +++++++++++++++-----
+ crates/dassie-node/tests/front_door.rs       |  2 +-
+ spec/areas/http.md                           |  2 +-
+ 3 files changed, 69 insertions(+), 24 deletions(-)
+
+diff --git a/crates/dassie-node/src/front_door/consent.rs b/crates/dassie-node/src/front_door/consent.rs
+index 1f8a2ce1..a85ab0f6 100644
+--- a/crates/dassie-node/src/front_door/consent.rs
++++ b/crates/dassie-node/src/front_door/consent.rs
+@@ -44,16 +44,38 @@ const _: () = assert!(
+     "the page follows a grant for longer than it waits for the owner"
+ );
+ 
+-/// The page's Content Security Policy: only its own script and style run,
+-/// by their hashes (`'sha256-…'` of [`SCRIPT`] and [`STYLE`], checked by a
+-/// test); the script may fetch from the page's own name, nothing else
+-/// loads, no form is sent and no one frames it. A sandbox that allows
+-/// scripts and nothing more gives the page an origin of its own, so it
+-/// shares nothing with the name's other answers.
+-pub const CONTENT_SECURITY_POLICY: &str = "default-src 'none'; \
++/// The page's Content Security Policy, but for the sources it may fetch
++/// from: only its own script and style run, by their hashes (`'sha256-…'`
++/// of [`SCRIPT`] and [`STYLE`], checked by a test); nothing else loads, no
++/// form is sent and no one frames it. A sandbox that allows scripts and
++/// nothing more gives the page an origin of its own, so it shares nothing
++/// with the name's other answers. [`policy`] puts in the one source the
++/// script may fetch from: the page's own name.
++const POLICY_START: &str = "default-src 'none'; \
+      script-src 'sha256-GUD9asdxpPZ84E6xpXyu4t/KAzEaGWn7RC8TAqQCTX4='; \
+-     style-src 'sha256-6qclauwb099gLpQGpXRSsx2TLrLffT9xgxaqb03t+UY='; connect-src 'self'; \
+-     base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox allow-scripts";
++     style-src 'sha256-6qclauwb099gLpQGpXRSsx2TLrLffT9xgxaqb03t+UY='; connect-src 'self'";
++const POLICY_END: &str =
++    "; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox allow-scripts";
++
++/// The page's Content Security Policy under `host`, the name the browser
++/// reached it at: the script may fetch from that name and nothing else.
++/// The name is written out beside `'self'`, since the sandbox gives the
++/// page an opaque origin, and a browser that takes `'self'` to be that
++/// origin, as Safari does, would let the script reach nothing; one that
++/// takes it to be the page's URL, as Chrome does, reads both as the same
++/// name. A host that is not a plain name gets `'self'` alone.
++#[must_use]
++pub fn policy(host: &str) -> String {
++    let plain = !host.is_empty()
++        && host
++            .bytes()
++            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'.' || byte == b'-');
++    if plain {
++        format!("{POLICY_START} https://{host}{POLICY_END}")
++    } else {
++        format!("{POLICY_START}{POLICY_END}")
++    }
++}
+ 
+ /// The page's script: it asks for the grant's state every [`POLL_MS`] while
+ /// the grant waits, at most [`MAX_POLLS`] times, and once the owner
+@@ -139,13 +161,18 @@ pub fn is_interaction(path: &str) -> bool {
+ /// each of its characters were escaped, to at most six.
+ pub const MAX_PAGE_BYTES: usize = 16 * 1024;
+ 
++/// The first label of the name `reached`.
++fn label<'a>(reached: &Reached<'a>) -> &'a str {
++    match reached {
++        Reached::Id(id) => id.as_str(),
++        Reached::Name(name) => name.as_str(),
++    }
++}
++
+ /// The page for an interaction under the name `reached` under `domain`.
+ #[must_use]
+ pub fn render(domain: &str, reached: Reached<'_>) -> String {
+-    let first = match reached {
+-        Reached::Id(id) => id.as_str(),
+-        Reached::Name(name) => name.as_str(),
+-    };
++    let first = label(&reached);
+     let parts = [
+         Part::Html(
+             "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n\
+@@ -190,14 +217,16 @@ pub fn render(domain: &str, reached: Reached<'_>) -> String {
+ /// key from it.
+ #[must_use]
+ pub fn response(domain: &str, reached: Reached<'_>) -> Response<Body> {
++    let host = format!("{}.{domain}", label(&reached));
+     let page = render(domain, reached);
+     let mut response = response::with_body(StatusCode::OK, "text/html; charset=utf-8", page);
+     let headers = response.headers_mut();
+     response::secure(headers, true);
+-    headers.insert(
+-        header::CONTENT_SECURITY_POLICY,
+-        HeaderValue::from_static(CONTENT_SECURITY_POLICY),
+-    );
++    // The policy is plain text by construction; were it not, nothing would
++    // run rather than everything.
++    let csp = HeaderValue::from_str(&policy(&host))
++        .unwrap_or_else(|_| HeaderValue::from_static("default-src 'none'; sandbox"));
++    headers.insert(header::CONTENT_SECURITY_POLICY, csp);
+     headers.insert(
+         header::X_CONTENT_TYPE_OPTIONS,
+         HeaderValue::from_static("nosniff"),
+@@ -233,14 +262,15 @@ mod tests {
+ 
+     #[test]
+     fn the_policy_pins_the_script_and_the_style_by_their_hashes() {
++        let policy = policy("node.dassiepay.net");
+         assert!(
+-            CONTENT_SECURITY_POLICY.contains(&format!("script-src {};", hash(SCRIPT))),
++            policy.contains(&format!("script-src {};", hash(SCRIPT))),
+             "script-src {}",
+             hash(SCRIPT)
+         );
+-        assert!(CONTENT_SECURITY_POLICY.contains(&format!("style-src {};", hash(STYLE))));
+-        assert!(CONTENT_SECURITY_POLICY.starts_with("default-src 'none';"));
+-        assert!(CONTENT_SECURITY_POLICY.ends_with("; sandbox allow-scripts"));
++        assert!(policy.contains(&format!("style-src {};", hash(STYLE))));
++        assert!(policy.starts_with("default-src 'none';"));
++        assert!(policy.ends_with("; sandbox allow-scripts"));
+         let id = node();
+         let page = render("dassiepay.net", Reached::Id(&id));
+         assert_eq!(page.matches("<script>").count(), 1);
+@@ -249,6 +279,21 @@ mod tests {
+         assert!(page.contains(&format!("<style>{STYLE}</style>")));
+     }
+ 
++    // A sandboxed page's origin is opaque: Safari matches `'self'` against
++    // it, so the page's own name is written out, or its fetch is refused.
++    #[test]
++    fn the_script_may_fetch_from_the_pages_own_name_alone() {
++        let id = node();
++        let host = format!("{}.dassiepay.net", id.as_str());
++        assert!(policy(&host).contains(&format!("; connect-src 'self' https://{host}; ")));
++        assert_eq!(policy(&host).matches("https://").count(), 1);
++        for odd in ["", "a b", "a;b", "a:443", "a/b", "*.example", "a'b"] {
++            let refused = policy(odd);
++            assert!(refused.contains("; connect-src 'self'; "), "{odd:?}");
++            assert!(!refused.contains("https://"), "{odd:?}");
++        }
++    }
++
+     #[test]
+     fn the_page_asks_for_nothing() {
+         let id = node();
+@@ -333,7 +378,7 @@ mod tests {
+         );
+         assert_eq!(
+             headers.get(header::CONTENT_SECURITY_POLICY).unwrap(),
+-            CONTENT_SECURITY_POLICY
++            &policy(&format!("{}.dassiepay.net", id.as_str()))
+         );
+         assert_eq!(headers.get(header::CACHE_CONTROL).unwrap(), "no-store");
+         assert_eq!(headers.get(header::REFERRER_POLICY).unwrap(), "no-referrer");
+diff --git a/crates/dassie-node/tests/front_door.rs b/crates/dassie-node/tests/front_door.rs
+index 5561f380..b0db2680 100644
+--- a/crates/dassie-node/tests/front_door.rs
++++ b/crates/dassie-node/tests/front_door.rs
+@@ -722,7 +722,7 @@ async fn the_front_door_serves_only_its_names_and_open_payments() {
+         );
+         assert_eq!(
+             reply.header("content-security-policy"),
+-            Some(front_door::consent::CONTENT_SECURITY_POLICY)
++            Some(front_door::consent::policy(&host).as_str())
+         );
+         assert!(reply.text().contains("Approve this in your Dassie app"));
+         assert!(reply.header("signature").is_none());
+diff --git a/spec/areas/http.md b/spec/areas/http.md
+index 21b61493..f15d18f4 100644
+--- a/spec/areas/http.md
++++ b/spec/areas/http.md
+@@ -43,7 +43,7 @@ A front door lets ordinary Open Payments clients reach a node without a public a
+ - **What it passes on:** Open Payments' routes alone, by the node's own predicate (`is_open_payments_path`), with the node's bound on bodies and bounded heads; everything else, but for the front door's own pages, at a name's root and at an app's interaction, below, and the tunnels on the relay's host above, is 404 and never reaches a node, upgrades included. It passes `Host` unchanged, since the node answers under it and checks signatures against it, and only end-to-end headers: no hop-by-hop headers and nothing a proxy adds (`Forwarded`, `X-Forwarded-*`), which the node would not trust anyway.
+ - **What it returns:** the node's status and body, so the node's signature still verifies ([Payments](payments.md#signed-responses)), and of its headers only those an Open Payments client needs, by an allowlist (`ANSWER_HEADERS` in `front_door/https.rs`): the body's type and digest, the signature, CORS, and what the node's answers set for caching and grants. `WWW-Authenticate` passes only as the GNAP challenge, the only one a node sends: any other scheme, such as `Basic`, would have a browser show its sign-in dialog on the front door's names and send what is typed there to the node. Every other header is dropped, whatever a node sends (`Content-Disposition`, which would serve a download from the front door's names, cookies, `Location`, `Refresh`, `Alt-Svc`), so that no header a browser acts on reaches its names, not even one nobody thought of; the body's length is written anew for the body the front door holds. Only JSON comes back, with exactly one `Content-Type`, which the front door writes anew as plain `application/json`, or no body: a node's answer of any other type, with two types (a browser takes the last), or over a bound, is 502. On every answer, its own and those it passes on, the front door sets `nosniff` and a Content Security Policy under which nothing runs or loads, replacing the node's; the node's signature covers neither. So no page of a node's, no download and no cookie is ever served on a front door's names, whatever a node sends, and the pages served there are the front door's own, below: that is why its names need no place on the Public Suffix List, and why a node cannot toss cookies onto the shared domain, put a phishing page on it, or ask for passwords there.
+ - **Its one page.** `GET` and `HEAD` of exactly `/` under a node's name show a static page that tells someone who typed the name into a browser what it is: the address of the Dassie node with that ID (and no more: any valid node ID has a page, even one no key gives), its name and node ID, whether the node is connected to this front door now, that the address serves Open Payments only, the node's wallet address, and that the owner manages the node in its own wallet (`front_door/page.rs`). Under a name it shows the name, the node ID of its holder, and that the name is the node's while the registrars list it for the node. The front door writes it alone, and nothing of it ever comes from the node or the request: its only variable parts are the node ID, or the name, which has the syntax of names and a holder in the front door's view, the node ID, the front door's own domain, and whether it holds the node's connection, each escaped. It is static HTML that runs nothing and loads nothing, under a policy of its own that allows only its one style, by its hash, in a sandbox, framed by no one; it is never stored, since the node's state, and a name's holder, change, and sets no cookie. It is the same page whatever the client accepts, since the root has no JSON of its own and the front door negotiates nowhere else, and it is 200 whether or not the node is connected: the page itself is always there, and the node's absence is what it reports, while the node's routes stay 503 for the clients that act on it. Other methods at `/`, other paths, and hosts that are neither a node's label nor a name with a holder keep the answers above.
+-- **Its consent page.** `GET` and `HEAD` of an app's interaction, `/gnap/interact/{id}/{key}` under a node's name, by its shape alone, show a page of the front door's own: an app sent the browser there to ask the owner of the node at that name for access, and the owner approves or denies it in their Dassie app, which lists the grants that wait ([the design](../designs/periphery.md#6-owner-apps), `front_door/consent.rs`). The page asks for nothing. Its one script asks every few seconds for the grant's state below it, `…/state`, JSON the node answers and signs, which the front door passes on as any Open Payments route ([Payments](payments.md#the-owners-consent)), for longer than a grant waits; once the owner approved, it takes the browser to the finish URI the state names, only an `http(s)` one, as the wallet's consent page does; after a refusal, or once the grant lapsed or is gone, it says so and goes nowhere. As at the root, the front door writes the page alone: its one variable part is the name, escaped. Its policy allows its one script and its one style, by their hashes, a fetch from its own name and nothing else, in a sandbox that allows scripts and nothing more, framed by no one; it is never stored, sends no referrer, so the finish URI never learns the interaction's key from it, and sets no cookie. It is the same page whether the grant waits, whether it exists and whether the node is connected: what it says of the grant comes only from the node's signed state. Other methods, and every other path under `/gnap/interact/`, are 404.
++- **Its consent page.** `GET` and `HEAD` of an app's interaction, `/gnap/interact/{id}/{key}` under a node's name, by its shape alone, show a page of the front door's own: an app sent the browser there to ask the owner of the node at that name for access, and the owner approves or denies it in their Dassie app, which lists the grants that wait ([the design](../designs/periphery.md#6-owner-apps), `front_door/consent.rs`). The page asks for nothing. Its one script asks every few seconds for the grant's state below it, `…/state`, JSON the node answers and signs, which the front door passes on as any Open Payments route ([Payments](payments.md#the-owners-consent)), for longer than a grant waits; once the owner approved, it takes the browser to the finish URI the state names, only an `http(s)` one, as the wallet's consent page does; after a refusal, or once the grant lapsed or is gone, it says so and goes nowhere. As at the root, the front door writes the page alone: its one variable part is the name, escaped. Its policy allows its one script and its one style, by their hashes, a fetch from its own name and nothing else, in a sandbox that allows scripts and nothing more, framed by no one. The policy names the page's own name outright rather than only as the page's origin: the sandbox makes that origin opaque, and a browser that reads the origin so, as Safari does, would otherwise let the script reach nothing; it is never stored, sends no referrer, so the finish URI never learns the interaction's key from it, and sets no cookie. It is the same page whether the grant waits, whether it exists and whether the node is connected: what it says of the grant comes only from the node's signed state. Other methods, and every other path under `/gnap/interact/`, are 404.
+ - **Its own answers.** A node that holds no connection to it, or has no stream to spare, is 503; one that does not answer in time is 504; a stream that breaks is 502. The front door answers the consent route with its consent page, above, and never passes it on.
+ - **Connections to nodes.** It keeps a few relayed streams per node, each a keep-alive HTTP/1.1 connection, within the share a relay gives one client address of a destination ([Peer protocol](peer-protocol.md#relayed-streams)), and a bounded number in all; when all are taken, the stream idle longest, of any node, is closed for a new one. A request that finds its node's streams all in use waits a moment for one before it is 503. A stream left idle is closed before the node's own header timeout would close it. Before each request on a stream it waits until the connection is ready: hyper's HTTP/1 client cancels a request sent before then.
+ - **Limits,** as a node's HTTPS listener has: connections in all and per client, a rate limit on requests per client address, at the rate the node's Open Payments allows one client, and bounded handshakes, heads and bodies (`front_door/https.rs`). Nodes connected at once are bounded in all and per address too (`front_door/relay.rs`), below the QUIC endpoint's links by one per registrar, so a front door full of nodes still reads the name lists and holds a link to every node it took; a node over a tunnel counts among them as over UDP, by its TCP connection's address.
+-- 
+2.54.0 (Apple Git-157)
+
