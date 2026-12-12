@@ -1,0 +1,3 @@
+[{"label":"d10 /pay/xrp","host":"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi","path":"/pay/xrp","nonce":true},
+ {"label":"d10 /pay/xrp again (new nonce)","host":"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi","path":"/pay/xrp","nonce":true},
+ {"label":"d8 /pay/dsusd","host":"w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq","path":"/pay/dsusd","nonce":true}]

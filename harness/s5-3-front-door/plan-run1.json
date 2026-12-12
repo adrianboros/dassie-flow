@@ -1,0 +1,199 @@
+[
+ {
+  "label": "resolve d8 /pay/dsusd",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/pay/dsusd",
+  "nonce": true
+ },
+ {
+  "label": "keys d8 /pay/dsusd/jwks.json",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/pay/dsusd/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "resolve d8 /pay/xrp",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/pay/xrp",
+  "nonce": true
+ },
+ {
+  "label": "keys d8 /pay/xrp/jwks.json",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/pay/xrp/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "resolve d8 /.well-known/pay",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/.well-known/pay",
+  "nonce": true
+ },
+ {
+  "label": "resolve d9 /pay/dsusd",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/pay/dsusd",
+  "nonce": true
+ },
+ {
+  "label": "keys d9 /pay/dsusd/jwks.json",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/pay/dsusd/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "resolve d9 /pay/xrp",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/pay/xrp",
+  "nonce": true
+ },
+ {
+  "label": "keys d9 /pay/xrp/jwks.json",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/pay/xrp/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "resolve d9 /.well-known/pay",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/.well-known/pay",
+  "nonce": true
+ },
+ {
+  "label": "resolve d10 /pay/xrp",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp",
+  "nonce": true
+ },
+ {
+  "label": "keys d10 /pay/xrp/jwks.json",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "resolve d10 /.well-known/pay",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/.well-known/pay",
+  "nonce": true
+ },
+ {
+  "label": "d10 answer checked against d9's ID",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp",
+  "nonce": true,
+  "expect": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a"
+ },
+ {
+  "label": "d10 /pay/xrp without a nonce",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp",
+  "nonce": false
+ },
+ {
+  "label": "one node, other wallet path /pay/alice",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/alice",
+  "nonce": true
+ },
+ {
+  "label": "one node, other wallet path /pay/xrp2",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp2",
+  "nonce": true
+ },
+ {
+  "label": "one node, asset it has no scheme for /pay/dsusd",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/dsusd",
+  "nonce": true
+ },
+ {
+  "label": "front door page at the root",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/",
+  "nonce": false,
+  "headers": {
+   "accept": "text/html"
+  }
+ },
+ {
+  "label": "front door consent page",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/gnap/interact/00000000-0000-0000-0000-000000000000/k",
+  "nonce": false,
+  "headers": {
+   "accept": "text/html"
+  }
+ },
+ {
+  "label": "grant state through the front door (no such grant)",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/gnap/interact/00000000-0000-0000-0000-000000000000/k/state",
+  "nonce": true
+ },
+ {
+  "label": "wallet UI path /login",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/login",
+  "nonce": false
+ },
+ {
+  "label": "owner API /api/session",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/api/session",
+  "nonce": false
+ },
+ {
+  "label": "owner RPC /rpc",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/rpc",
+  "nonce": false,
+  "method": "POST",
+  "body": {}
+ },
+ {
+  "label": "discovery /.well-known/dassie",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/.well-known/dassie",
+  "nonce": false
+ },
+ {
+  "label": "tunnel path /quic under a node's name",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/quic",
+  "nonce": false
+ },
+ {
+  "label": "label that is no node",
+  "host": "nosuchnode",
+  "path": "/pay/xrp",
+  "nonce": false
+ },
+ {
+  "label": "a name label (no registrars in dev)",
+  "host": "kidgarten",
+  "path": "/pay/xrp",
+  "nonce": false
+ },
+ {
+  "label": "core node d5, not relayed through this front door",
+  "host": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+  "path": "/pay/xrp",
+  "nonce": false
+ },
+ {
+  "label": "host outside the domain (SNI under the domain)",
+  "host": "d7.localhost",
+  "path": "/pay/xrp",
+  "nonce": false,
+  "sni": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi"
+ },
+ {
+  "label": "a node's ID under another domain (SNI under the domain)",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.other.localhost",
+  "path": "/pay/xrp",
+  "nonce": false,
+  "sni": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi"
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "label": "new domain: resolve d8 /pay/dsusd",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/pay/dsusd",
+  "nonce": true
+ },
+ {
+  "label": "new domain: keys d8",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+  "path": "/pay/dsusd/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "old address of d8 at the new front door (SNI new, Host old)",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost",
+  "path": "/pay/dsusd",
+  "nonce": false,
+  "sni": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq"
+ },
+ {
+  "label": "old address of d8, as a client would send it (SNI and Host old)",
+  "host": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost",
+  "path": "/pay/dsusd",
+  "nonce": false
+ },
+ {
+  "label": "new domain: resolve d9 /pay/dsusd",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/pay/dsusd",
+  "nonce": true
+ },
+ {
+  "label": "new domain: keys d9",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a",
+  "path": "/pay/dsusd/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "old address of d9 at the new front door (SNI new, Host old)",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost",
+  "path": "/pay/dsusd",
+  "nonce": false,
+  "sni": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a"
+ },
+ {
+  "label": "old address of d9, as a client would send it (SNI and Host old)",
+  "host": "zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost",
+  "path": "/pay/dsusd",
+  "nonce": false
+ },
+ {
+  "label": "new domain: resolve d10 /pay/xrp",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp",
+  "nonce": true
+ },
+ {
+  "label": "new domain: keys d10",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi",
+  "path": "/pay/xrp/jwks.json",
+  "nonce": true
+ },
+ {
+  "label": "old address of d10 at the new front door (SNI new, Host old)",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost",
+  "path": "/pay/xrp",
+  "nonce": false,
+  "sni": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi"
+ },
+ {
+  "label": "old address of d10, as a client would send it (SNI and Host old)",
+  "host": "uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost",
+  "path": "/pay/xrp",
+  "nonce": false
+ }
+]
