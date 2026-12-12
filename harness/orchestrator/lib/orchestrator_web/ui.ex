@@ -16,6 +16,33 @@ defmodule OrchestratorWeb.UI do
     "#{group(whole)}.#{frac} #{code}"
   end
 
+  @doc """
+  An Open Payments amount in its own asset, at its own scale: `%{"value" => "50130312347",
+  "assetCode" => "XRP", "assetScale" => 9}` → `50.130312347 XRP`. For what a payer's wallet reports,
+  which is in the payer's asset, not the collection's.
+  """
+  def amount(nil), do: "—"
+
+  def amount(%{"value" => v, "assetCode" => code, "assetScale" => scale})
+      when is_binary(v) and is_integer(scale) and scale >= 0 do
+    value = String.to_integer(v)
+    unit = Integer.pow(10, scale)
+    whole = div(value, unit)
+
+    frac =
+      if scale == 0,
+        do: "",
+        else:
+          value
+          |> rem(unit)
+          |> Integer.to_string()
+          |> String.pad_leading(scale, "0")
+          |> String.trim_trailing("0")
+          |> String.pad_trailing(min(2, scale), "0")
+
+    if frac == "", do: "#{group(whole)} #{code}", else: "#{group(whole)}.#{frac} #{code}"
+  end
+
   defp group(n), do: n |> Integer.to_string() |> String.replace(~r/(\d)(?=(\d{3})+$)/, "\\1,")
 
   attr :tone, :atom, default: :neutral

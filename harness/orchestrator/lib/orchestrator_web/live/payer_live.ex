@@ -250,10 +250,9 @@ defmodule OrchestratorWeb.PayerLive do
           <span class="flow-sub">requested {money(a.requested, @c.asset.code)}</span>
           <span :if={a.url} class="flow-mono">{a.url}</span>
           <span :if={Flow.session(a.id)[:outgoing]} class="flow-sub">
-            payer's side: {Flow.session(a.id)[:outgoing]["state"]}, sent {money(
-              String.to_integer(Flow.session(a.id)[:outgoing]["sentAmount"]["value"]),
-              @c.asset.code
-            )} (diagnostic; only the collector's wallet counts)
+            payer's side: {Flow.session(a.id)[:outgoing]["state"]}, sent {amount(
+              Flow.session(a.id)[:outgoing]["sentAmount"]
+            )} (diagnostic, in the payer's asset; only the collector's wallet counts)
           </span>
         </div>
         <p :if={@attempts == []} class="flow-sub">No attempt yet.</p>
