@@ -1,17 +1,17 @@
-From 042add3c5c93295459616e54f07f28881812d780 Mon Sep 17 00:00:00 2001
+From d9a293460a5fe23f5827fc2b805a355f1b1888e5 Mon Sep 17 00:00:00 2001
 From: Adrian Boros <adrian@interledger.foundation>
 Date: Tue, 8 Dec 2026 18:33:08 +0200
 Subject: [PATCH] feat(dev): add the kidgarten-demo scenario with its own front
  door
 
 ---
- apps/dev/src/scenario/mod.ts            | 10 ++++-
- apps/dev/src/scenario/scenarios.ts      | 55 +++++++++++++++++++++++++
- apps/dev/src/scenario/scenarios_test.ts | 24 +++++++++++
- 3 files changed, 87 insertions(+), 2 deletions(-)
+ apps/dev/src/scenario/mod.ts            | 25 +++++--
+ apps/dev/src/scenario/scenarios.ts      | 93 +++++++++++++++++++++++--
+ apps/dev/src/scenario/scenarios_test.ts | 43 ++++++++++++
+ 3 files changed, 153 insertions(+), 8 deletions(-)
 
 diff --git a/apps/dev/src/scenario/mod.ts b/apps/dev/src/scenario/mod.ts
-index c6047a10..79577212 100644
+index c6047a10..13e1b205 100644
 --- a/apps/dev/src/scenario/mod.ts
 +++ b/apps/dev/src/scenario/mod.ts
 @@ -51,6 +51,7 @@ import {
@@ -22,7 +22,15 @@ index c6047a10..79577212 100644
    hubConfig,
    invalid,
    type IssuedToken,
-@@ -286,12 +287,17 @@ export class Scenario {
+@@ -59,6 +60,7 @@ import {
+   MAINNET_DEPOSIT_DROPS,
+   MAX_NODES,
+   minted,
++  mintValue,
+   peripheryOf,
+   poolDrops,
+   type ScenarioDef,
+@@ -286,12 +288,17 @@ export class Scenario {
          "127.0.0.1",
        ], options.layout.caRoot);
        scenario.rates = await startRates(rates, options.portOffset ?? 0);
@@ -42,11 +50,57 @@ index c6047a10..79577212 100644
            options.onLine &&
              ((stream, line) => options.onLine?.("front-door", stream, line)),
          );
+@@ -348,7 +355,13 @@ export class Scenario {
+         await Promise.all(
+           scenario.nodes
+             .filter((node) => scenario.#minted(node.index))
+-            .map((node) => scenario.mintToken(node, mint.token, mint.value)),
++            .map((node) =>
++              scenario.mintToken(
++                node,
++                mint.token,
++                mintValue(def, node.index) ?? mint.value,
++              )
++            ),
+         );
+       }
+     } catch (error) {
+@@ -695,7 +708,11 @@ export class Scenario {
+     const node = await this.#startNode(this.nodes.length);
+     await this.#fund(node);
+     if (this.def.mint !== undefined && this.#minted(node.index)) {
+-      await this.mintToken(node, this.def.mint.token, this.def.mint.value);
++      await this.mintToken(
++        node,
++        this.def.mint.token,
++        mintValue(this.def, node.index) ?? this.def.mint.value,
++      );
+     }
+     return node;
+   }
 diff --git a/apps/dev/src/scenario/scenarios.ts b/apps/dev/src/scenario/scenarios.ts
-index 12b6ab63..25f71dad 100644
+index 12b6ab63..d531cb3a 100644
 --- a/apps/dev/src/scenario/scenarios.ts
 +++ b/apps/dev/src/scenario/scenarios.ts
-@@ -66,8 +66,19 @@ export interface ScenarioDef {
+@@ -24,10 +24,14 @@ export interface ScenarioDef {
+   /**
+    * What the fake ledger's issuers mint each node that runs the token's
+    * scheme, once its trust line exists: a token and its value in dollars,
+-   * such as DSUSD `"100"`. Only the fake ledger mints on demand, so such a
+-   * scenario needs it.
++   * such as DSUSD `"100"`, or what `byNode` names for its index instead.
++   * Only the fake ledger mints on demand, so such a scenario needs it.
+    */
+-  readonly mint?: { readonly token: IssuedToken; readonly value: string };
++  readonly mint?: {
++    readonly token: IssuedToken;
++    readonly value: string;
++    readonly byNode?: Readonly<Record<number, string>>;
++  };
+   /**
+    * Nodes set up without a hostname, so periphery nodes, by index, each
+    * pinned to the core nodes it names (`DASSIE_UPLINKS`,
+@@ -66,8 +70,19 @@ export interface ScenarioDef {
     * with the scheme of its asset (`hubs.ts`).
     */
    readonly hubs?: readonly (HubDef & { readonly token?: IssuedToken })[];
@@ -66,7 +120,7 @@ index 12b6ab63..25f71dad 100644
  /**
   * A settlement hub of a scenario (spec/areas/hubs.md#founding-a-hub): the
   * nodes that validate it, by a validator file that lists the sponsor; the
-@@ -435,6 +446,47 @@ export const SCENARIOS: readonly ScenarioDef[] = [
+@@ -435,6 +450,50 @@ export const SCENARIOS: readonly ScenarioDef[] = [
        },
      ],
    },
@@ -74,7 +128,7 @@ index 12b6ab63..25f71dad 100644
 +    id: "kidgarten-demo",
 +    name: "Kidgarten Demo Network",
 +    description:
-+      "Four nodes validate an XRP hub and a DSUSD hub that the first of them founds on the fake ledger; a Kidgarten core node joins both and converts between them, a school node joins the DSUSD hub, an association node the XRP hub, and three parents' periphery nodes, pinned to the Kidgarten node and named under the scenario's front door, join the DSUSD hub (two) and the XRP hub (one)",
++      "Four nodes validate an XRP hub and a DSUSD hub that the first of them founds on the fake ledger; a Kidgarten core node, minted 500 DSUSD to match its XRP, joins both and converts between them, a school node joins the DSUSD hub, an association node the XRP hub, and three parents' periphery nodes, pinned to the Kidgarten node and named under the scenario's front door, join the DSUSD hub (two) and the XRP hub (one)",
 +    schemes: [
 +      // d1–d4: the validators; d1 sponsors both hubs.
 +      [HUB_OWNER_BOOK],
@@ -99,7 +153,10 @@ index 12b6ab63..25f71dad 100644
 +      { node: 8, uplinks: [4] },
 +      { node: 9, uplinks: [4] },
 +    ],
-+    mint: { token: "DSUSD", value: "100" },
++    // The Kidgarten node holds as much DSUSD as XRP at the dev rates (its
++    // 1,000 test XRP are $500), so that its conversions start at spot; the
++    // others get 100.
++    mint: { token: "DSUSD", value: "100", byNode: { 4: "500" } },
 +    hubs: [
 +      { validators: [0, 1, 2, 3], sponsor: 0, members: [4, 6, 9] },
 +      {
@@ -114,7 +171,46 @@ index 12b6ab63..25f71dad 100644
    {
      id: "one-node",
      name: "One Node",
-@@ -590,6 +642,9 @@ function invalidPeriphery(def: ScenarioDef): string | undefined {
+@@ -538,6 +597,14 @@ export function peripheryOf(
+   return def.periphery?.find((entry) => entry.node === index);
+ }
+ 
++/** What node `index` of `def` is minted of its token, if it is minted. */
++export function mintValue(
++  def: ScenarioDef,
++  index: number,
++): string | undefined {
++  return def.mint?.byNode?.[index] ?? def.mint?.value;
++}
++
+ /** Whether a node of `def` that runs `schemes` is minted its token. */
+ export function minted(def: ScenarioDef, schemes: readonly string[]): boolean {
+   return def.mint !== undefined &&
+@@ -582,7 +649,22 @@ export function poolDrops(value: string, xrpPerDollar: string): bigint {
+  * or with its hub ({@linkcode invalidHub}).
+  */
+ export function invalid(def: ScenarioDef): string | undefined {
+-  return invalidPeriphery(def) ?? invalidHub(def);
++  return invalidPeriphery(def) ?? invalidMint(def) ?? invalidHub(def);
++}
++
++/** What is wrong with what `def` mints by node: an index that is no node
++ * of it, or a node that runs no scheme of the token. */
++function invalidMint(def: ScenarioDef): string | undefined {
++  for (const key of Object.keys(def.mint?.byNode ?? {})) {
++    const schemes = def.schemes[Number(key)];
++    if (!/^\d+$/.test(key) || schemes === undefined) {
++      return `no node ${key} to mint`;
++    }
++    if (!minted(def, schemes)) {
++      return `node ${key} runs no ${def.mint!.token} scheme to be minted`;
++    }
++  }
++  return undefined;
+ }
+ 
+ function invalidPeriphery(def: ScenarioDef): string | undefined {
+@@ -590,6 +672,9 @@ function invalidPeriphery(def: ScenarioDef): string | undefined {
    const inRange = (index: number) =>
      Number.isSafeInteger(index) && index >= 0 && index < count;
    const periphery = def.periphery ?? [];
@@ -125,10 +221,18 @@ index 12b6ab63..25f71dad 100644
    if (nodes.size !== periphery.length) return "a periphery node twice";
    for (const { node, uplinks } of periphery) {
 diff --git a/apps/dev/src/scenario/scenarios_test.ts b/apps/dev/src/scenario/scenarios_test.ts
-index 09ba62a8..00168f68 100644
+index 09ba62a8..890177f1 100644
 --- a/apps/dev/src/scenario/scenarios_test.ts
 +++ b/apps/dev/src/scenario/scenarios_test.ts
-@@ -540,3 +540,27 @@ test("the live-hub scenario: an XRP hub and an RLUSD hub on mainnet", async () =
+@@ -16,6 +16,7 @@ import {
+   MAX_NODES,
+   micros,
+   minted,
++  mintValue,
+   peripheryOf,
+   poolDrops,
+   resumes,
+@@ -540,3 +541,45 @@ test("the live-hub scenario: an XRP hub and an RLUSD hub on mainnet", async () =
      true,
    );
  });
@@ -154,6 +258,24 @@ index 09ba62a8..00168f68 100644
 +  assertEquals(
 +    invalid({ ...def, periphery: [], frontDoor: { domain: "x.test" } }),
 +    "a front door with no periphery node",
++  );
++  // The Kidgarten node is minted as much DSUSD as its XRP is worth at the
++  // dev rates; the other DSUSD nodes the scenario's 100.
++  assertEquals(mintValue(def, 4), "500");
++  for (const node of [5, 7, 8]) assertEquals(mintValue(def, node), "100");
++  assertEquals(
++    invalid({
++      ...def,
++      mint: { token: "DSUSD", value: "1", byNode: { 6: "1" } },
++    }),
++    "node 6 runs no DSUSD scheme to be minted",
++  );
++  assertEquals(
++    invalid({
++      ...def,
++      mint: { token: "DSUSD", value: "1", byNode: { 42: "1" } },
++    }),
++    "no node 42 to mint",
 +  );
 +});
 -- 

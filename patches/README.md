@@ -5,8 +5,8 @@ Dassie commit it applies to and how to apply it.
 
 | Patch | Applies to | What |
 |---|---|---|
-| [`demo-scenario.patch`](demo-scenario.patch) | Dassie `610efe75602a6b7e6ecbf0b3de6605c39c51a8c5` | the `kidgarten-demo` dev scenario and its own front door; see `../notes/demo-network.md` |
-| [`periphery-main-name.patch`](periphery-main-name.patch) | `demo-scenario.patch` applied on `610efe75` (its commit `4b54d3b2`) | a debug-build-only switch, `DASSIE_DEV_MAIN_PUBLIC_NAME=1`, that makes a periphery node's first added name (its name at the scenario's front door) its main name, so it signs as a client there and not at `dassiepay.net`; the scenario sets it for periphery nodes behind its front door. See `../evidence/s4-2b-periphery-names.md` |
+| [`demo-scenario.patch`](demo-scenario.patch) | Dassie `610efe75602a6b7e6ecbf0b3de6605c39c51a8c5` | the `kidgarten-demo` dev scenario and its own front door, and a per-node override of what a scenario mints (`mint.byNode`), used to mint the Kidgarten node 500 DSUSD against the others' 100; see `../notes/demo-network.md` |
+| [`periphery-main-name.patch`](periphery-main-name.patch) | `demo-scenario.patch` applied on `610efe75` | a debug-build-only switch, `DASSIE_DEV_MAIN_PUBLIC_NAME=1`, that makes a periphery node's first added name (its name at the scenario's front door) its main name, so it signs as a client there and not at `dassiepay.net`; the scenario sets it for periphery nodes behind its front door. See `../evidence/s4-2b-periphery-names.md` |
 | [`front-door-consent-csp.patch`](front-door-consent-csp.patch) | Dassie `610efe75` alone, or after the two above | the front door's consent page names its own origin in `connect-src` beside `'self'`, so its status checks are not refused in Safari, where `'self'` matches nothing in a sandboxed page. Independent of the demo; an upstream fix candidate. See `../evidence/s4-2b-periphery-names.md` |
 
 Apply the first two, in order, on a local branch of Dassie at the pin:
