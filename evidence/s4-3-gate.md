@@ -20,7 +20,35 @@ Labels: *source* (code or documentation, by path; Dassie paths are relative to i
 | F4 reconcile twice | totals, receipts and states **unchanged** |
 | Review | 9 defects found and fixed (R1–R9; R1, R4 and R5 the ones that matter for money or honesty), 6 more recorded (N1–N6) |
 | Patches | read and checked; the periphery switch is dev-only by construction, and weakens client identity if it were ever used outside dev (below) |
-| Checks | `mix test` 131 passed on five seeds; format and warnings-as-errors clean (dev, test); `make check` clean |
+| Code review | `/code-review high` on the S4.2/S4.2b diff: 10 findings; 7 already fixed by this session, 2 more fixed, 1 escalated (below) |
+| Checks | `mix test` 134 passed on five seeds after the code-review fixes (131 before them); format and warnings-as-errors clean (dev, test); `make check` clean |
+
+## The code review (`/code-review` at level `high`)
+
+Run at the owner's instruction, on the S4.2 and S4.2b diff (`51f5741..9e6f4ff`: `harness/orchestrator`,
+the two patches, and the notes and evidence those sessions left). Level **`high`**: four
+finder angles (line-by-line, removed behaviour, cross-file callers, CLAUDE.md conventions), no
+separate verification pass, at most 10 findings. It ran **after** this session's own review and
+fixes, so 7 of its 10 findings overlap with R1–R5 and with defects this session had already fixed.
+It does not replace the review below, and the runs did not depend on it.
+
+| # | Finding (code review) | Severity | Outcome |
+|---|---|---|---|
+| CR1 | Re-entry on `/finish` submits a second outgoing payment (`flow.ex`, `submit_payment`) | important | **fixed**: same as R1 |
+| CR2 | Lost creations are never resolved by the running harness (`payments.ex`) | important | **fixed**: same as R4 |
+| CR3 | Listing by `attemptId` reads only the first page (`open_payments.ex` `list_receiving_requests`; contract §5.3 says the adapter pages itself), so a lost creation could be judged absent while it exists on a later page, failed after expiry and its request orphaned | important | **fixed, new:** with `attemptId` the adapter follows `nextCursor` to the end; `providerTime` is the last page's. The fake server now pages. Test: an attempt on the third page of 2 is found after 3 list calls. *Not run on the network* (the run's wallets had at most 3 requests) |
+| CR4 | Callback `hash` and `interact_ref` logged in clear | important | **fixed**: same as R3 |
+| CR5 | A hash-only callback skips the adapter's hash check | important | **fixed**: same as R2 (Dassie refuses such a continuation itself) |
+| CR6 | Any 401 on a continuation is reported as `consent_denied`, though Dassie's 401 `invalid_continuation` means a wrong reference or a grant already continued (`consent.rs`), and the adapter then emits a `denied` payer signal | nit | **fixed, new:** `invalid_continuation` → `invalid_input`, no `payer.authorisationChanged` event. Test with the fake's new `:invalid` answer. A real denial's answer on Dassie stays untested (G5, N3) |
+| CR7 | A read reports the wallet address the adapter guessed (`wallet_of_url/2`), not the node's; d6 serves two wallet addresses on one resource server | nit | **fixed, new:** the observation takes the node's `walletAddress` first. Test: a second adapter that discovered `/pay/xrp` reads a USD request and reports the USD address (fails without the fix). *Runtime observation:* the node's `walletAddress` strings in this run's record equal the collections' wallets, so the run's matching is unchanged |
+| CR8 | Simulated reminders shown as "sent" | nit | **fixed**: same as R5 |
+| CR9 | A failed late callback shows "no detail" | nit | **fixed**: same as R6 |
+| CR10 | `patches/front-door-consent-csp.patch` carries an AI co-author trailer; `CLAUDE.md`: "No AI co-author trailers" | nit | **escalated** to the owner: the text is the upstream pull request's commit message. Changing it here would make the stored patch differ from what was filed. Same as N5 |
+
+Not in its report but noticed while running it (*source:* `open_payments.ex`): `create_receiving_request`
+crashes on an `expiresAt` that is not RFC 3339 instead of answering `invalid_input`. The orchestrator
+always sends a valid one, so this is recorded and not fixed. Checks after these fixes: `mix test` 134 passed on five seeds,
+format and warnings-as-errors clean ([`s4-3-logs/checks-after-code-review.txt`](s4-3-logs/checks-after-code-review.txt)).
 
 ## The review: adapter and screens against the contract
 

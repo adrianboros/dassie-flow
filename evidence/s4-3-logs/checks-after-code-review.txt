@@ -1,0 +1,16 @@
+== seed 0
+Result: 134 passed (31 properties, 103 tests)
+== seed 1
+Result: 134 passed (31 properties, 103 tests)
+== seed 42
+Result: 134 passed (31 properties, 103 tests)
+== seed 4242
+Result: 134 passed (31 properties, 103 tests)
+== seed 99999
+Result: 134 passed (31 properties, 103 tests)
+== format
+clean
+== warnings-as-errors dev
+Generated orchestrator app
+== warnings-as-errors test
+Generated orchestrator app
