@@ -33,41 +33,25 @@ defmodule OrchestratorWeb.Layouts do
 
   slot :inner_block, required: true
 
+  attr :title, :string, default: "Dassie Flow"
+  attr :back, :string, default: nil
+
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
-        </a>
-      </div>
-      <div class="flex-none">
-        <ul class="flex flex-column px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-          <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </header>
-
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
+    <div class="flow-shell">
+      <header class="flow-bar">
+        <a :if={@back} href={@back} class="flow-back" aria-label="Back">&#8249;</a>
+        <a :if={!@back} href="/" class="flow-mark" aria-label="Home">DF</a>
+        <div class="flow-bar-title">{@title}</div>
+        <div class="flow-bar-tag">test money</div>
+      </header>
+      <main class="flow-main">
         {render_slot(@inner_block)}
-      </div>
-    </main>
-
+      </main>
+      <footer class="flow-foot">
+        Synthetic people, test assets on a local Dassie network. No real money.
+      </footer>
+    </div>
     <.flash_group flash={@flash} />
     """
   end

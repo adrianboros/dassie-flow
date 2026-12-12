@@ -5,8 +5,10 @@ contribution obligations, payment attempts and settlement records, the state mac
 them, reconciliation from the receiving side, and a payment provider behaviour with a mock
 adapter. It implements [`../../notes/money-rules.md`](../../notes/money-rules.md) and the adapter
 contract [`../../notes/adapter-contract.md`](../../notes/adapter-contract.md), and seeds from
-[`../../fixtures/`](../../fixtures/). There are no screens yet beyond what Phoenix generates; no
-Open Payments client is wired in yet, and nothing here talks to a network.
+[`../../fixtures/`](../../fixtures/). Since S4.2 it also has an Open Payments adapter
+(`lib/orchestrator/provider/open_payments.ex`, on the `open_payments_elixir` SDK 1.0.1 from Hex)
+and phone-first screens (below). Without `ORCH_DEMO` set nothing here talks to a network: the
+tests use the mock adapter and a fake Open Payments server.
 
 The questions the first build found in the rules, and their answers:
 [`../OPEN_QUESTIONS.md`](../OPEN_QUESTIONS.md). None is open.
@@ -127,6 +129,63 @@ validates every message the mock produces against `notes/adapter-contract.schema
 (draft 2020-12, formats asserted), after checking that the validator accepts the contract's 33
 examples and rejects its 7 invalid ones: a worked scenario covering all ten operations, every
 observation status and every event type, and a property test over random operation sequences.
+
+## The Open Payments adapter
+
+`Orchestrator.Provider.OpenPayments` implements the contract on `open_payments_elixir` 1.0.1
+(Hex). Labels: *design choice* unless marked.
+
+- **Wallet discovery** uses `allow_wallet_address_port: true`: the dev network's nodes listen on
+  high ports, and the SDK refuses a wallet address with a port otherwise (*source:* the SDK's
+  `Client.new_public/1` documentation says to use the option only for development or staging
+  servers not on port 443). A production deployment would leave it off.
+- **Receiving:** one incoming-payment grant per wallet address (create, read, list, complete),
+  kept and renewed when it nearly runs out; the attempt identifier travels in `metadata`.
+- **Paying:** a quote is taken first under a quote-only grant (Dassie gives that without an
+  owner); the interactive grant then carries a **debit limit** of the quote's debit plus 10 %
+  (*source:* Dassie refuses a receive limit alone; the SDK refuses debit and receive together).
+  The adapter adds `authorisation=<id>` to the finish URI so the callback finds its session, and
+  verifies the callback hash with the SDK's default (`:auto`) before continuing the grant.
+- **Nothing is replayed.** A mutation that gets no complete answer reports `outcome: "unknown"`;
+  the domain's lost-creation rule resolves it by listing.
+- **Transport** (`provider/open_payments/transport.ex`) is a Req adapter that routes a front-door
+  name on port 443 to the front door's port when no proxy holds 443, keeps the `Date` header (the
+  list's `providerTime`), and can record every call with secrets redacted (`ORCH_RECORD`).
+- **Tests:** `test/orchestrator/open_payments_adapter_test.exs` drives the real SDK against
+  `test/support/fake_open_payments.ex`, whose answers have the shapes the nodes gave in the S4.2
+  run, and validates every request, result, error and event against the contract's schema.
+
+## The screens
+
+Phone-first LiveView, one visual style, no external assets. Routes: `/` (the demo's collections),
+`/organiser/:collection` (family totals, reminders), `/pay/:obligation` (review, approve in the
+wallet, return), `/progress/:collection` (a fundraiser's progress). `/finish` is the grant's
+callback; `/client` and `/client/jwks.json` are the harness's client identity, which the nodes
+fetch to verify its signatures, so the harness serves HTTPS (a local development certificate).
+A payer on a periphery node does the two-tab flow (the front door's waiting page, the wallet at
+the node's own port, a passphrase login, back); a core node's consent page is the node's wallet.
+`/pay/:obligation?payer=core` pays from the Kidgarten core node instead (see
+`evidence/s4-2-runs.md` for why that was needed in the run).
+
+## Running against the demo network
+
+The demo network is `kidgarten-demo` (see `notes/running-the-dev-network.md`). With it running at
+a port offset and no proxy, from this folder (certificate and key from `mkcert`, an Ed25519 key
+file for the client; keep all three out of git):
+
+```sh
+ORCH_DEMO=1 ORCH_STATE=$STATE ORCH_OFFSET=24000 \
+  ORCH_TODAY=2026-12-17 ORCH_RECORD=$LOGS/record.jsonl mix phx.server
+```
+
+`ORCH_FRONT_DOOR_PORT=34300` is optional: set it only when nothing serves the front door's names on
+port 443. A periphery payer needs 443 served and the dev-only patches in `patches/`; see
+`evidence/s4-2b-periphery-names.md`.
+
+`ORCH_STATE` holds `client-ed25519.pem`, `cert.pem` and `key.pem`; `ORCH_PORT` (default 4443) is
+the harness's HTTPS port; `ORCH_TODAY` sets the day reminders are judged on (a *design choice* for
+runs, the trip being due 16 Dec). The seeded collections are `d1-direct`, `trip` and
+`d10-fundraiser`; the wallet addresses of the fixtures are rewritten in memory to the run's ports.
 
 ## The fixtures
 

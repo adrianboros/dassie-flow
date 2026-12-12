@@ -10,18 +10,20 @@ defmodule OrchestratorWeb.Router do
     plug :put_secure_browser_headers
   end
 
-  pipeline :api do
-    plug :accepts, ["json"]
+  # The harness's Open Payments client identity, fetched by the nodes (no session, no HTML).
+  scope "/", OrchestratorWeb do
+    get "/client", ClientController, :wallet
+    get "/client/jwks.json", ClientController, :jwks
   end
 
   scope "/", OrchestratorWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
-  end
+    get "/finish", FinishController, :show
 
-  # Other scopes may use custom stacks.
-  # scope "/api", OrchestratorWeb do
-  #   pipe_through :api
-  # end
+    live "/", HomeLive
+    live "/organiser/:cid", OrganiserLive
+    live "/pay/:oid", PayerLive
+    live "/progress/:cid", ProgressLive
+  end
 end

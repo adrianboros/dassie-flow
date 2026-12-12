@@ -1,0 +1,296 @@
+defmodule OrchestratorWeb.PayerLive do
+  @moduledoc """
+  The payer's screen: review what the family owes, start one payment, approve it in the wallet,
+  return and see the status.
+
+  The approval is Dassie's own, outside this app (`designs/periphery.md` §6 as the plan records
+  it; here only the observable steps):
+
+  - A **core** node's interaction URL is the node's own wallet consent page: one link.
+  - A **periphery** node's interaction URL is served through its front door, which shows a
+    waiting page that follows the grant's state; the owner approves in their wallet, opened in a
+    second tab at the node's own port on `localhost`, signed in with a passphrase. When the grant
+    is decided, the waiting page sends the browser to the finish URI, which is this app's
+    `/finish`. This screen shows both links, in that order.
+
+  Money is never learned here: the screen shows what reconciliation applied. A second guardian of
+  the same family who opens this screen sees the same attempt and cannot start another (P4).
+  """
+  use OrchestratorWeb, :live_view
+
+  alias Orchestrator.{Demo, Flow}
+  alias Orchestrator.Domain.Totals
+  import OrchestratorWeb.UI
+
+  def mount(%{"oid" => oid} = params, _session, socket) do
+    if connected?(socket), do: :timer.send_interval(3000, self(), :tick)
+
+    {:ok,
+     socket
+     |> assign(
+       oid: oid,
+       page_title: "Pay",
+       returned: params["returned"],
+       payer_mode: if(params["payer"] == "core", do: :core, else: :parent)
+     )
+     |> load()}
+  end
+
+  def handle_params(params, _uri, socket),
+    do: {:noreply, assign(socket, returned: params["returned"])}
+
+  def handle_info(:tick, socket) do
+    if socket.assigns.active do
+      Flow.refresh(socket.assigns.oid)
+
+      if (s = socket.assigns.session) && s[:outgoing],
+        do: Flow.read_outgoing(socket.assigns.active.id)
+    end
+
+    {:noreply, load(socket)}
+  end
+
+  def handle_event("pay", _params, socket) do
+    socket =
+      case Flow.start_payment(socket.assigns.oid, payer: payer_for(socket.assigns)) do
+        {:ok, _aid} ->
+          put_flash(socket, :info, "Payment started. Approve it in your wallet.")
+
+        {:error, {:active_attempt, _}} ->
+          put_flash(socket, :error, "A payment is already in progress for this family.")
+
+        {:error, {:authorise, _aid, e}} ->
+          put_flash(socket, :error, "Your wallet did not take the request: #{e["message"]}")
+
+        {:error, other} ->
+          put_flash(socket, :error, "Could not start: #{inspect(other)}")
+      end
+
+    {:noreply, load(socket)}
+  end
+
+  def handle_event("ask_again", _params, socket) do
+    if a = socket.assigns.active, do: Flow.authorise(a.id, payer: payer_for(socket.assigns))
+    {:noreply, load(socket)}
+  end
+
+  def handle_event("check", _params, socket) do
+    Flow.refresh(socket.assigns.oid)
+    {:noreply, load(socket)}
+  end
+
+  defp load(socket) do
+    oid = socket.assigns.oid
+    l = Flow.ledger()
+    o = Map.fetch!(l.obligations, oid)
+    c = Map.fetch!(l.collections, o.collection_id)
+    active = Flow.active_attempt(l, oid)
+    attempts = Flow.obligation_attempts(l, oid)
+    session = active && Flow.session(active.id)
+
+    payer =
+      (session && session[:payer]) ||
+        payer_for(%{oid: oid, payer_mode: socket.assigns.payer_mode})
+
+    page = payer && Demo.wallet_page(payer)
+
+    assign(socket,
+      o: o,
+      c: c,
+      view: Totals.view(l, oid, :guardian),
+      active: active,
+      attempts: attempts,
+      session: session,
+      payer: payer,
+      page: page,
+      periphery?: page != nil and page.periphery?
+    )
+  end
+
+  def render(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash} title="Pay" back="/">
+      <div class="flow-card">
+        <div class="flow-row">
+          <h2>{@c.purpose}</h2>
+          <.chip tone={status_tone(@view, @active)}>{status(@view, @active)}</.chip>
+        </div>
+        <p class="flow-sub">
+          Family {@o.family_id} · {Enum.join(Demo.guardians(@o.family_id), ", ")}
+        </p>
+        <div class="flow-big" id="amount-due">{money(@view.outstanding, @c.asset.code)}</div>
+        <p class="flow-sub">
+          still to pay, of {money(@view.owed, @c.asset.code)} · due {@c.due_date}
+        </p>
+        <div class="flow-list">
+          <div :for={l <- @o.lines} class="flow-row flow-item">
+            <span>{l.label}</span><span>{money(l.amount, @c.asset.code)}</span>
+          </div>
+        </div>
+        <p class="flow-sub">
+          To {@c.collector.id} at {host_of(@c.collector.wallet_address)}. You pay from {if @payer,
+            do: host_of(@payer),
+            else: "—"}, in your own wallet.
+        </p>
+      </div>
+
+      <div :if={@returned == "ok"} class="flow-note" id="returned-ok">
+        You approved the payment and came back. It is on its way; the status below follows the
+        collector's confirmation.
+      </div>
+      <div :if={@returned == "error"} class="flow-err" id="returned-error">
+        The approval could not be used: {error_text(@session)}
+      </div>
+
+      <div :if={@view.state == :paid} class="flow-card" id="receipt">
+        <h2>Paid</h2>
+        <p class="flow-sub">
+          The collector's wallet confirmed {money(@view.applied, @c.asset.code)}. Both guardians see the same.
+        </p>
+      </div>
+
+      <div :if={@view.state != :paid and @active == nil and @payer} class="flow-card">
+        <.mode_switch oid={@oid} mode={@payer_mode} />
+        <button class="flow-btn" phx-click="pay" id="pay">
+          Review and pay {money(@view.outstanding, @c.asset.code)}
+        </button>
+        <p class="flow-sub">
+          You will approve it in your own wallet. Only one payment can be in progress for a family.
+        </p>
+      </div>
+
+      <div :if={@active != nil} class="flow-card" id="attempt">
+        <h2>Payment in progress</h2>
+        <div class="flow-row">
+          <span>Requested</span><strong>{money(@active.requested, @c.asset.code)}</strong>
+        </div>
+
+        <%= case stage(@session) do %>
+          <% :awaiting_consent -> %>
+            <ol class="flow-steps" id="approve-steps">
+              <li :if={@periphery?}>
+                <strong>Open the approval page</strong>
+                <span class="flow-sub">
+                  It waits while you approve in your wallet, then brings you back here.
+                </span>
+                <a
+                  class="flow-btn flow-btn-blue"
+                  id="open-approval"
+                  href={@session.interaction_url}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open the approval page
+                </a>
+              </li>
+              <li :if={@periphery?}>
+                <strong>Open your wallet and approve</strong>
+                <span class="flow-sub">
+                  Your wallet is on your own node, at {@page.url}. Sign in with your passphrase,
+                  find the request and approve it.
+                </span>
+                <a
+                  class="flow-btn flow-btn-blue"
+                  id="open-wallet"
+                  href={@page.url}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open my wallet
+                </a>
+              </li>
+              <li :if={!@periphery?}>
+                <strong>Approve in your wallet</strong>
+                <span class="flow-sub">
+                  Your wallet, at {host_of(@session.interaction_url)}, shows what it will pay.
+                  Approve, and it brings you back here.
+                </span>
+                <a class="flow-btn flow-btn-blue" id="open-approval" href={@session.interaction_url}>
+                  Approve in my wallet
+                </a>
+              </li>
+              <li>
+                <strong>Come back here</strong>
+                <span class="flow-sub">
+                  This page updates by itself. The approval lapses after 10 minutes
+                  ({@session.consent_expires_at}).
+                </span>
+              </li>
+            </ol>
+          <% :submitted -> %>
+            <div class="flow-note">
+              Approved and sent from your wallet. Waiting for the collector's wallet to confirm.
+            </div>
+          <% :authorise_failed -> %>
+            <div class="flow-err">Your wallet did not take the request: {error_text(@session)}</div>
+            <.mode_switch oid={@oid} mode={@payer_mode} />
+            <button class="flow-btn" phx-click="ask_again">Ask my wallet again</button>
+          <% _ -> %>
+            <div class="flow-warn">{error_text(@session)}</div>
+        <% end %>
+
+        <button class="flow-btn flow-btn-quiet" phx-click="check">Check status</button>
+      </div>
+
+      <details class="flow-card" id="details">
+        <summary>Details</summary>
+        <div :for={a <- @attempts} class="flow-item">
+          <div class="flow-row">
+            <span class="flow-mono">{a.id}</span><.chip tone={attempt_tone(a)}>{a.state}</.chip>
+          </div>
+          <span class="flow-sub">requested {money(a.requested, @c.asset.code)}</span>
+          <span :if={a.url} class="flow-mono">{a.url}</span>
+          <span :if={Flow.session(a.id)[:outgoing]} class="flow-sub">
+            payer's side: {Flow.session(a.id)[:outgoing]["state"]}, sent {money(
+              String.to_integer(Flow.session(a.id)[:outgoing]["sentAmount"]["value"]),
+              @c.asset.code
+            )} (diagnostic; only the collector's wallet counts)
+          </span>
+        </div>
+        <p :if={@attempts == []} class="flow-sub">No attempt yet.</p>
+      </details>
+    </Layouts.app>
+    """
+  end
+
+  attr :oid, :string, required: true
+  attr :mode, :atom, required: true
+
+  defp mode_switch(assigns) do
+    ~H"""
+    <div class="flow-row">
+      <span class="flow-sub">Pay from</span>
+      <span>
+        <a :if={@mode == :core} href={"/pay/#{@oid}"} id="mode-parent">parent's own node</a>
+        <strong :if={@mode == :parent}>parent's own node</strong>
+        · <a :if={@mode == :parent} href={"/pay/#{@oid}?payer=core"} id="mode-core">Kidgarten node</a>
+        <strong :if={@mode == :core}>Kidgarten node</strong>
+      </span>
+    </div>
+    """
+  end
+
+  defp payer_for(%{oid: oid, payer_mode: :core}), do: Demo.core_payer_wallet(oid)
+  defp payer_for(%{oid: oid}), do: Demo.payer_wallet(oid)
+
+  defp stage(%{stage: s}), do: s
+  defp stage(_), do: nil
+
+  defp error_text(%{error: %{"message" => m, "code" => c}}), do: "#{m} (#{c})"
+  defp error_text(_), do: "no detail"
+
+  defp status(%{state: :paid}, _), do: "paid"
+  defp status(_, %{state: :receiving}), do: "arriving"
+  defp status(_, %{state: :open}), do: "in progress"
+  defp status(_, %{}), do: "in progress"
+  defp status(%{received: r}, _) when r > 0, do: "part paid"
+  defp status(_, _), do: "unpaid"
+
+  defp status_tone(%{state: :paid}, _), do: :good
+  defp status_tone(_, %{}), do: :wait
+  defp status_tone(_, _), do: :neutral
+
+  defp attempt_tone(%{state: :complete}), do: :good
+  defp attempt_tone(%{state: s}) when s in [:expired, :failed], do: :bad
+  defp attempt_tone(_), do: :wait
+end

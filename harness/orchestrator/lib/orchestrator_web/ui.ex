@@ -1,0 +1,45 @@
+defmodule OrchestratorWeb.UI do
+  @moduledoc """
+  What the screens share: amount formatting and the one visual style (`assets/css/app.css`,
+  classes `flow-*`). Phone width first: one column, large touch targets, nothing hidden behind
+  hover.
+  """
+  use Phoenix.Component
+
+  @doc "An integer amount at scale 9 as text: `45000000000` USD → `45.00 USD`; trailing zeros trimmed to two places."
+  def money(nil, _code), do: "—"
+
+  def money(value, code) when is_integer(value) do
+    whole = div(value, 1_000_000_000)
+    frac = value |> rem(1_000_000_000) |> Integer.to_string() |> String.pad_leading(9, "0")
+    frac = frac |> String.trim_trailing("0") |> String.pad_trailing(2, "0")
+    "#{group(whole)}.#{frac} #{code}"
+  end
+
+  defp group(n), do: n |> Integer.to_string() |> String.replace(~r/(\d)(?=(\d{3})+$)/, "\\1,")
+
+  attr :tone, :atom, default: :neutral
+  slot :inner_block, required: true
+
+  def chip(assigns) do
+    ~H"""
+    <span class={"flow-chip flow-chip-#{@tone}"}>{render_slot(@inner_block)}</span>
+    """
+  end
+
+  attr :label, :string, required: true
+  attr :value, :string, required: true
+
+  def stat(assigns) do
+    ~H"""
+    <div class="flow-stat">
+      <div class="flow-stat-value">{@value}</div>
+      <div class="flow-stat-label">{@label}</div>
+    </div>
+    """
+  end
+
+  def host_of(url),
+    do:
+      url |> URI.parse() |> then(&"#{&1.host}#{if &1.port not in [nil, 443], do: ":#{&1.port}"}")
+end

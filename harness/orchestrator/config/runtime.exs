@@ -98,3 +98,35 @@ if config_env() == :prod do
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
 end
+
+# The demo network (see README.md, "Running against the demo network"). Everything is read from
+# the environment, so nothing about a run is committed.
+if System.get_env("ORCH_DEMO") do
+  state = System.fetch_env!("ORCH_STATE")
+  port = String.to_integer(System.get_env("ORCH_PORT", "4443"))
+
+  config :orchestrator, :demo,
+    offset: String.to_integer(System.fetch_env!("ORCH_OFFSET")),
+    public_url: "https://localhost:#{port}",
+    key_file: Path.join(state, "client-ed25519.pem"),
+    today: System.get_env("ORCH_TODAY") && Date.from_iso8601!(System.get_env("ORCH_TODAY"))
+
+  config :orchestrator, Orchestrator.Provider.OpenPayments,
+    front_door_domain: "kidgarten.localhost",
+    # Optional: set when nothing serves the front door's names on port 443 (no proxy there).
+    front_door_port:
+      System.get_env("ORCH_FRONT_DOOR_PORT") &&
+        String.to_integer(System.get_env("ORCH_FRONT_DOOR_PORT")),
+    record_file: System.get_env("ORCH_RECORD")
+
+  config :orchestrator, OrchestratorWeb.Endpoint,
+    server: true,
+    url: [host: "localhost", port: port, scheme: "https"],
+    http: false,
+    https: [
+      ip: {127, 0, 0, 1},
+      port: port,
+      certfile: Path.join(state, "cert.pem"),
+      keyfile: Path.join(state, "key.pem")
+    ]
+end
