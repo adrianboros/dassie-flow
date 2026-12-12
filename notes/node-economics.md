@@ -1,7 +1,8 @@
 # Node economics, as measured: fees, spread, liquidity and exposure
 
 What it cost to pay through the demo's Kidgarten node (d5), what the node earned and booked, and
-what liquidity and capital it needed, measured on one local `kidgarten-demo` run with test assets.
+what liquidity and capital it needed, measured on two local `kidgarten-demo` runs with test assets (the second with d5's inventory
+balanced).
 **Test money only:** nothing here is a price, an income or a cost in real money, and nothing here
 says that running a node pays.
 
@@ -9,7 +10,8 @@ says that running a node pays.
 `../patches/`. Labels: **source** (Dassie spec or code, paths relative to its repository),
 **inference**, **runtime observation** (the run in
 [`../evidence/s5-1-d4.md`](../evidence/s5-1-d4.md), [`s5-1-d5.md`](../evidence/s5-1-d5.md),
-[`s5-1-f5.md`](../evidence/s5-1-f5.md), logs in `../evidence/s5-1-logs/`). Amounts: 1 largest
+[`s5-1-f5.md`](../evidence/s5-1-f5.md), [`s5-1-d4-balanced.md`](../evidence/s5-1-d4-balanced.md),
+logs in `../evidence/s5-1-logs/`). Amounts: 1 largest
 packet `P` = 0.1 XRP on an XRP ledger, $0.10 on a dollar ledger (*source:*
 `crates/dassie-connector/src/config.rs`). Dev spot rate: 1 USD = 2 XRP (*source:*
 `apps/dev/src/rates.ts`).
@@ -23,7 +25,7 @@ Read with: [connector.md](connector.md) (fees, spread, the curve, the largest pa
 |---|---|---|---|---|---|---|
 | Per-hop **fee** | each forwarding node's owner, ppm of what comes in | 0 | yes | forwarder's `<incoming ledger>:revenue/fees` | 1 % set on d5: **0.010101010 USD** on 1.0101 forwarded (D5); **0.14 XRP** on 14 XRP converted (D4-H) | source; runtime observation |
 | **Spread** | converting node's owner, ppm of what goes out | 0 | yes | not booked alone: inside the net of `revenue/fx` and `expenses/fx` | 0.5 % set on d5 for D4-H; not separable from the curve in the books | source; runtime observation |
-| **Inventory curve** | converting node's `k` (rebalancing) | 5 % | yes | inside the FX net | D4-1: **+12.6 % over spot** with fee and spread at 0; after the drain (F5): **quoted at 5.03 × spot** | source; runtime observation |
+| **Inventory curve** | converting node's `k` (rebalancing) | 5 % | yes | inside the FX net | D4-1: **+12.6 % over spot** with fee and spread at 0; after the drain (F5): **quoted at 5.03 × spot**; at balance (D4-B): **about +0.26 %** over a 25 USD payment | source; runtime observation |
 | **Quote margin** | the payer's STREAM (slippage 1 %) | 1 % | yes, as headroom | not spent: the payment sends only what delivers | quote 1.0101 × what the probe measured | source (`crates/dassie-stream/src/policy.rs`); runtime observation |
 | **Hub operation fee** | the hub's rules | 0.00001 of the hub's asset per operation (starting terms) | **no** | each member's `hub-…:expenses/fees`, for its own holds, claims, deposits, withdrawals | d5 over the run: 0.00081 XRP and 0.00131 USD; d10: 0.00134 XRP | source (`crates/dassie-hub/src/founding/mod.rs`); runtime observation |
 | **XRP Ledger fee** | the ledger | 10 drops (0.00001 XRP) per transaction | **no** | `xrpl-testnet-xrp+xrp:expenses/fees` of the node that sends | d5: 0.00003 XRP; d10: 0.00004 XRP | source (`LEDGER_BASE_FEE`, `crates/dassie-hub/src/rules.rs`); runtime observation |
@@ -58,6 +60,11 @@ d5's `/debug/ledger` page, [`d5-02-debug-ledger-fx.jpg`](../evidence/s5-1-screen
   XRP against $100 of DSUSD) and every conversion took out the asset it lacked. A node that earns
   this way also drains itself: the same mechanism that earned 12.6 % on D4-1 stopped D4-H after
   $6.09 and priced F5 at five times spot.
+- *Runtime observation* (D4-B, the second network, d5 balanced): one 25 USD payment booked
+  50.383154117 XRP on `revenue/fx`, 0.508920746 XRP on `revenue/fees` and 25.000 USD on
+  `expenses/fx`. At spot (*inference*): fee $0.254, FX net $0.192 (0.77 %), of which about $0.126
+  is the 0.5 % spread and $0.066 the curve. Balanced, the node earns what its owner set; the curve
+  adds little and costs the payer little.
 - *Source:* a converting packet's fee, and the curve's gain, count toward no next hop's routing
   weight (`spec/areas/connector.md#fees-and-spread`). Only same-ledger forwarding fees (D5's
   0.0101 USD) weigh routes.
@@ -135,6 +142,7 @@ whole packet trace, read with [`../harness/s5-1-books/links.ts`](../harness/s5-1
 |---|---|---|---|
 | Same asset, forwarded (D5, d8 → d5 → d6) | the debit on its hub ledger | working capital on the outgoing link: it paid d6 before d8's settlement arrived (its own DSUSD fell 0.47 while it earned 0.0101); net change: the fee | runtime observation; inference |
 | Cross-asset, converted (D4, d10 → d5 → d6) | the debit in XRP, moved into its hub from its owner book as needed | **the outgoing asset on the outgoing ledger** (DSUSD in its DSUSD hub account), and a curve that the payment does not push past the quote's 1 % margin; XRP arrives and is withdrawn above the ceiling | runtime observation; source (`spec/areas/connector.md#inventory-pricing`) |
+| Cross-asset, balanced (D4-B, 25 USD) | 50.89 XRP; it deposited 49.59 XRP into its hub for it | 25 USD of DSUSD on the outgoing ledger, refilled by a **deposit of 20.88 DSUSD from its owner book** during the payment; it withdrew 45.2 XRP above the ceiling; the rate moved 0.26 % | runtime observation |
 | Cross-asset, drained (F5) | as D4; it still raised its hub deposit for the quoted debit | none left to price within reach: quoted at 5 × spot, every packet refused by the receiver, failed after 10 minutes | runtime observation |
 
 *Runtime observation and inference:* the first limit a converting node hit was its **price**, not
@@ -142,7 +150,9 @@ its balance. D4-H stopped with 88 DSUSD still in d5's hub, after converting 6.5 
 (about 1 % of d5's total value), because the curve moved more than the quote allowed. Near the
 target, a packet's impact is about `4k` times its share of the node's value (*source:*
 `spec/areas/connector.md#inventory-pricing`), so with `k` = 5 % one payment can be about 5 % of the
-node's total value before a 1 % margin is used up (*inference*, untested at balance).
+node's total value before a 1 % margin is used up (*inference*). *Runtime observation* at balance
+(D4-B): d5 held about $1,000 in all, half in each asset; a 25 USD payment (2.5 % of its value)
+moved the rate 0.26 % by its middle and completed.
 
 ## Exposure to peers
 
@@ -171,14 +181,18 @@ node's total value before a 1 % margin is used up (*inference*, untested at bala
   be refilled at all; that is what made F5 permanent in this run.
 - **For a node that converts:** inventory of **each** asset sized to the largest payment it should
   carry and kept near balance in value, since the curve, not the balance, limits a payment first:
-  at d5's start (about 5:1 in value) a $25 payment failed after $6.09.
+  at d5's start (about 5:1 in value) a $25 payment failed after $6.09; with 500 DSUSD against
+  about 1,000 XRP (equal at the dev rate, 400 DSUSD of it outside the hub) the same payment paid
+  (*runtime observation*, D4 and D4-B).
 - **Together, for the demo's Kidgarten node with two hubs:** at least 2 × (1,000 + 100) `P`, that
   is 110 XRP and $110, plus whatever balanced inventory its conversions need. The demo's d5 had
-  1,000 XRP and $100: ample XRP, too few dollars, and none outside the hub.
+  1,000 XRP and $100: ample XRP, too few dollars, and none outside the hub. Given $500 of DSUSD
+  (minted by the fake ledger for the test), it carried the trip's 25 USD cross-asset payment.
 
 ## Open
 
 - A route with a second forwarder, to see fees weigh the draw (needs another scenario).
-- The curve at balance, and how large a payment a balanced converter carries in one quote.
+- How many 25 USD cross-asset payments a balanced converter carries in a row before its curve
+  outruns the quote's margin again.
 - Money in flight measured exactly, rather than from millisecond times.
 - The XRP Ledger account reserve and real fees on the public testnet (the fake ledger here).
