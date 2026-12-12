@@ -217,6 +217,12 @@ door at 34300, dashboard at 34100, harness at 4443.
    `info kidgarten-demo is running` (about 60 s here), and `node --run cli -- d10 status` shows
    `…kidgarten.localhost/` **first**, `Relay … connected` and the hub `in sync; 4 of 4 validators
    answering`.
+   **Before a parent's first payment**, also wait until the parent's routes reach the payee:
+   right after the checks above, d10's first quote to the school failed with 502 "there is no
+   route to the receiver", and nine seconds later it passed (**runtime observation**,
+   `../evidence/s5-1-d4-balanced.md`, D4-R). The owner RPC's `listRoutes` on the parent's node
+   lists the payee's node ID once it is there. The harness shows the error and offers *Ask my
+   wallet again*.
 5. **The harness**, from `harness/orchestrator` (its README): `ORCH_DEMO=1 ORCH_STATE=<dir with
    client-ed25519.pem, cert.pem, key.pem> ORCH_OFFSET=24000 ORCH_TODAY=2026-12-17 mix phx.server`,
    without `ORCH_FRONT_DOOR_PORT`, so its front door traffic goes through 443 as the nodes' and
