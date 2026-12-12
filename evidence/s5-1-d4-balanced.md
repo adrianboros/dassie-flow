@@ -171,6 +171,23 @@ DSUSD** from its hub above the ceiling. d5's hold toward d6 rose from 0.475 to 0
 **Harness:** the *Details* line read "payer's side: sending, sent **50.130312347 USD**" after the
 payment completed: the payer's XRP labelled as USD (H1) and a stale state (*runtime observation*).
 
+## Recheck after the harness fixes H1 and H5 (D4-R)
+
+Run after both harness fixes (`a4fa3de`, `00f8920`): a fresh network from the committed patches,
+default charges, the harness at those commits. *Runtime observation* (logs `s5-1-logs/recheck-*`):
+
+| | Value |
+|---|---|
+| First *Review and pay*, 13:42:03 | the quote **failed**: d10 answered 502 `unreachable`, "**there is no route to the receiver**". The harness showed "Your wallet did not take the request: there is no route to the receiver (provider_internal)" and offered *Ask my wallet again* ([`recheck-record.jsonl`](s5-1-logs/recheck-record.jsonl)) |
+| Why | d10's route table did not yet hold d6: a minute after d5 showed 5 peers and both hubs in sync, d10's `listRoutes` listed d5, d6 and d7 only when read at 13:42:08 (*runtime observation*); routes spread by link state after the peerings (*source:* `spec/areas/network.md#routing`). *Inference:* the readiness check of the runbook, d5's peers and hubs, is not enough for a parent's first payment; added to `../notes/running-the-dev-network.md` |
+| *Ask my wallet again*, 13:42:12 | quoted 50.509192259 XRP; consent "Up to XRP 55.56"; approved |
+| Payment | 13:42:24.033–13:42:50.712, `completed`: **25.000000000 USD** for **50.130310592 XRP**; route d10 → d5 (converts) → d6, 506 packets ([`recheck-route.txt`](s5-1-logs/recheck-route.txt), [`recheck-outgoing.json`](s5-1-logs/recheck-outgoing.json)) |
+| Books on d5 | `hub-xrpl-testnet-xrp+xrp:revenue/fx` +50.130310592 XRP, `hub-xrpl-testnet-dsusd+usd:expenses/fx` +25.000000000 USD ([`recheck-books-after.txt`](s5-1-logs/recheck-books-after.txt)) |
+| **H1 on screen** | during the payment "payer's side: sending, sent **0.00 XRP** (diagnostic, in the payer's asset; …)"; after it "sent **50.130310592 XRP**": the payer's own asset |
+| **H5 on screen** | after completion "payer's side: **sent**, sent 50.130310592 XRP" ([`d4r-h-01-paid-details.jpg`](s5-1-screenshots/d4r-h-01-paid-details.jpg)), while the node's outgoing payment still read `failed: false` with `sentAmount` 50.130310592 below `debitAmount` 50.509192259; the adapter read the receiver (52 `incoming_payment.get` in the record) and found it full |
+
+Both fixes behave on the network as their tests say.
+
 ## Not done
 
 - Further 25 USD payments in a row, to see after how many the curve outruns the margin again.
