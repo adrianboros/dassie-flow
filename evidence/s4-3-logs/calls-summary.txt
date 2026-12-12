@@ -1,0 +1,222 @@
+10:43:39.538 wallet_address.get           GET d7.localhost:29007/pay/xrp → 200 
+10:43:39.561 grant.request(incoming)      POST d7.localhost:29007/gnap → 200 
+10:43:39.568 incoming_payment.create      POST d7.localhost:29007/incoming-payments → 201  received 0 completed=False methods=1
+10:43:39.585 wallet_address.get           GET uq3bwexk….kidgarten.localhost/pay/xrp → 200 
+10:43:39.600 grant.request(quote)         POST uq3bwexk….kidgarten.localhost/gnap → 200 
+10:43:39.640 quote.create(for the limit)  POST uq3bwexk….kidgarten.localhost/quotes → 201  debit 10.101010102
+10:43:39.653 grant.request(outgoing)      POST uq3bwexk….kidgarten.localhost/gnap → 200  interact.redirect
+10:43:39.997 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 0 completed=False methods=1
+10:45:09.029 grant.continue               POST uq3bwexk….kidgarten.localhost/gnap/continue/05d4017b… → 200 
+10:45:09.032 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 0 completed=False methods=1
+10:45:09.053 quote.create                 POST uq3bwexk….kidgarten.localhost/quotes → 201  debit 10.101010102
+10:45:09.059 outgoing_payment.create      POST uq3bwexk….kidgarten.localhost/outgoing-payments → 201 
+10:45:09.997 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 1.1 completed=False methods=1
+10:45:11.819 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 4.5 completed=False methods=1
+10:45:12.156 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 5 completed=False methods=1
+10:45:12.997 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 6.1 completed=False methods=1
+10:45:14.818 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 9.4 completed=False methods=1
+10:45:15.155 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 10 completed=True methods=0
+10:46:11.006 wallet_address.get           GET d6.localhost:29006/pay/dsusd → 200 
+10:46:11.021 grant.request(incoming)      POST d6.localhost:29006/gnap → 200 
+10:46:11.024 incoming_payment.create      POST d6.localhost:29006/incoming-payments → 201  received 0 completed=False methods=1
+10:46:11.038 wallet_address.get           GET w6rppvwe….kidgarten.localhost/pay/dsusd → 200 
+10:46:11.053 grant.request(quote)         POST w6rppvwe….kidgarten.localhost/gnap → 200 
+10:46:11.091 quote.create(for the limit)  POST w6rppvwe….kidgarten.localhost/quotes → 201  debit 45.454545455
+10:46:11.099 grant.request(outgoing)      POST w6rppvwe….kidgarten.localhost/gnap → 200  interact.redirect
+10:46:13.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 0 completed=False methods=1
+10:47:08.665 grant.continue               POST w6rppvwe….kidgarten.localhost/gnap/continue/0f4c30a1… → 200 
+10:47:08.667 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 0 completed=False methods=1
+10:47:08.691 quote.create                 POST w6rppvwe….kidgarten.localhost/quotes → 201  debit 45.454545455
+10:47:08.695 outgoing_payment.create      POST w6rppvwe….kidgarten.localhost/outgoing-payments → 201 
+10:47:10.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 3.9 completed=False methods=1
+10:47:11.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 5.8 completed=False methods=1
+10:47:13.119 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 7.5 completed=False methods=1
+10:47:13.561 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 8.2 completed=False methods=1
+10:47:14.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 9.8 completed=False methods=1
+10:47:16.119 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 12 completed=False methods=1
+10:47:16.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 12.7 completed=False methods=1
+10:47:17.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 14.5 completed=False methods=1
+10:47:19.118 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 16.3 completed=False methods=1
+10:47:19.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 16.9 completed=False methods=1
+10:47:20.797 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 19 completed=False methods=1
+10:47:22.118 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 20.9 completed=False methods=1
+10:47:22.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 21.1 completed=False methods=1
+10:47:23.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 23.6 completed=False methods=1
+10:47:25.119 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 25.5 completed=False methods=1
+10:47:25.556 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 26.2 completed=False methods=1
+10:47:26.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 28.5 completed=False methods=1
+10:47:28.118 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 30.9 completed=False methods=1
+10:47:28.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 31.5 completed=False methods=1
+10:47:29.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 33.3 completed=False methods=1
+10:47:31.119 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 35.4 completed=False methods=1
+10:47:31.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 36.3 completed=False methods=1
+10:47:32.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 38.6 completed=False methods=1
+10:47:34.118 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 40.5 completed=False methods=1
+10:47:34.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 41.1 completed=False methods=1
+10:47:35.798 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 42.8 completed=False methods=1
+10:47:37.118 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:47:39.056 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:48:57.606 incoming_payment.list        GET d7.localhost:29007/incoming-payments → 200 
+10:49:13.227 incoming_payment.create      POST d7.localhost:29007/incoming-payments → 201  received 0 completed=False methods=1
+10:49:13.256 grant.request(quote)         POST uq3bwexk….kidgarten.localhost/gnap → 200 
+10:49:13.275 quote.create(for the limit)  POST uq3bwexk….kidgarten.localhost/quotes → 201  debit 20.202020203
+10:49:13.284 grant.request(outgoing)      POST uq3bwexk….kidgarten.localhost/gnap → 200  interact.redirect
+10:49:15.788 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 0 completed=False methods=1
+10:50:03.682 grant.continue               POST uq3bwexk….kidgarten.localhost/gnap/continue/ce1105d4… → 200 
+10:50:03.685 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 0 completed=False methods=1
+10:50:03.707 quote.create                 POST uq3bwexk….kidgarten.localhost/quotes → 201  debit 20.202020203
+10:50:03.710 outgoing_payment.create      POST uq3bwexk….kidgarten.localhost/outgoing-payments → 201 
+10:50:03.787 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 0.2 completed=False methods=1
+10:50:06.787 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 4.9 completed=False methods=1
+10:50:09.787 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 10 completed=False methods=1
+10:50:12.787 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 14.1 completed=False methods=1
+10:50:12.806 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 14.4 completed=False methods=1
+10:50:15.787 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 19.4 completed=False methods=1
+10:50:18.787 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 20 completed=True methods=0
+10:50:41.796 incoming_payment.create      POST d6.localhost:29006/incoming-payments → 201  received 0 completed=False methods=1
+10:50:41.809 wallet_address.get           GET zlaagg2u….kidgarten.localhost/pay/dsusd → 200 
+10:50:41.824 grant.request(quote)         POST zlaagg2u….kidgarten.localhost/gnap → 200 
+10:50:41.860 quote.create(for the limit)  POST zlaagg2u….kidgarten.localhost/quotes → 201  debit 25.252525253
+10:50:41.869 grant.request(outgoing)      POST zlaagg2u….kidgarten.localhost/gnap → 200  interact.redirect
+10:50:47.979 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=1
+10:52:11.979 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:52:47.781 grant.continue               POST zlaagg2u….kidgarten.localhost/gnap/continue/3be05d58… → 200 
+10:52:47.788 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:25.439 incoming_payment.create      POST d6.localhost:29006/incoming-payments → 201  received 0 completed=False methods=1
+10:53:25.455 grant.request(quote)         POST zlaagg2u….kidgarten.localhost/gnap → 200 
+10:53:25.475 quote.create(for the limit)  POST zlaagg2u….kidgarten.localhost/quotes → 201  debit 25.252525253
+10:53:25.491 grant.request(outgoing)      POST zlaagg2u….kidgarten.localhost/gnap → 200  interact.redirect
+10:53:28.222 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:28.224 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:31.222 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:31.224 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:31.380 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:31.382 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:36.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:36.596 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:36.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:36.877 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:39.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:39.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:39.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:39.879 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:40.080 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:53:42.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:42.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:42.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:42.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:45.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:45.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:45.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:45.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:47.092 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:53:48.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:48.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:48.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:48.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:51.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:51.593 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:51.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:51.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:54.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:54.593 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:54.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:54.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:56.649 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 10 completed=True methods=0
+10:53:56.651 incoming_payment.list        GET d7.localhost:29007/incoming-payments → 200 
+10:53:56.653 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:56.654 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:56.655 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:53:56.657 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:53:56.658 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 20 completed=True methods=0
+10:53:56.660 incoming_payment.list        GET d7.localhost:29007/incoming-payments → 200 
+10:53:56.661 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 10 completed=True methods=0
+10:53:56.663 incoming_payment.list        GET d7.localhost:29007/incoming-payments → 200 
+10:53:56.665 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:56.666 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:56.667 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:53:56.668 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:53:56.670 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 20 completed=True methods=0
+10:53:56.671 incoming_payment.list        GET d7.localhost:29007/incoming-payments → 200 
+10:53:56.673 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:56.674 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:56.675 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 10 completed=True methods=0
+10:53:56.676 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:53:56.677 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 20 completed=True methods=0
+10:53:56.679 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:56.680 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:56.681 incoming_payment.get         GET d7.localhost:29007/incoming-payments/d3f9a0ab… → 200  received 10 completed=True methods=0
+10:53:56.682 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:53:56.683 incoming_payment.get         GET d7.localhost:29007/incoming-payments/8066e615… → 200  received 20 completed=True methods=0
+10:53:57.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:57.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:53:57.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:53:57.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:00.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:00.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:00.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:00.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:03.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:03.596 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:03.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:03.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:06.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:06.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:06.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:06.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:09.592 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:09.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:09.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:09.878 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:12.594 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:12.598 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:12.874 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:12.876 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:15.584 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:15.586 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:15.867 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:15.868 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:16.705 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:16.707 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:16.708 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:54:16.710 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:54:16.800 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:16.802 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:16.804 incoming_payment.get         GET d6.localhost:29006/incoming-payments/17127b46… → 200  received 45 completed=True methods=0
+10:54:16.805 incoming_payment.list        GET d6.localhost:29006/incoming-payments → 200 
+10:54:18.578 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:18.580 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:18.861 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:18.863 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:21.573 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:21.575 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:21.856 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:21.858 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:24.569 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:24.571 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:24.852 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:24.853 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:27.565 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:27.567 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:27.849 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:27.851 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:30.562 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:30.564 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:30.846 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:30.848 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:33.560 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:33.562 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:33.844 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:33.846 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:36.558 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:36.560 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:36.842 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:36.843 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:39.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:39.559 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:39.840 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:39.842 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:42.555 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:42.557 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0
+10:54:42.839 incoming_payment.get         GET d6.localhost:29006/incoming-payments/63e49c9d… → 200  received 0 completed=False methods=1
+10:54:42.840 incoming_payment.get         GET d6.localhost:29006/incoming-payments/b7aebf15… → 200  received 0 completed=False methods=0

@@ -1,0 +1,143 @@
+== d5
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-12 10:42 UTC).
+  Address      https://d5.localhost:29005/
+  Certificate  installed by hand, valid until 2029-03-12 10:42 UTC; the node does not renew it
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 5
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+               zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99994 XRP
+               99.99996 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39996 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 96.64997 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 5, 95.97496 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:30005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 64 requests, 0 failed, 0 dropped; refused 1 inbound
+               link states 30 accepted, 8 dropped
+               5 peerings begun, 0 ended; 0 answers dropped
+               settlements 5 delivered, 5 applied, 0 again, 5 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+== d6
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-12 10:42 UTC).
+  Address      https://d6.localhost:29006/
+  Certificate  installed by hand, valid until 2029-03-12 10:42 UTC; the node does not renew it
+  Setup        done; the node ID is eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 1
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 6, 97.32498 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:30006
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 105 requests, 2 failed, 0 dropped; refused 0 inbound
+               link states 23 accepted, 0 dropped
+               1 peering begun, 0 ended; 0 answers dropped
+               settlements 1 delivered, 1 applied, 0 again, 1 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+== d7
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-12 10:42 UTC).
+  Address      https://d7.localhost:29007/
+  Certificate  installed by hand, valid until 2029-03-12 10:42 UTC; the node does not renew it
+  Setup        done; the node ID is 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 1
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99997 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 6, 97.32498 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:30007
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 103 requests, 0 failed, 0 dropped; refused 0 inbound
+               link states 21 accepted, 0 dropped
+               1 peering begun, 0 ended; 0 answers dropped
+               settlements 1 delivered, 1 applied, 0 again, 1 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+== d8
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-12 10:42 UTC).
+  Address      https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/ (Open Payments only)
+               https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-12 10:42 UTC; the node does not renew it
+  Setup        done; the node ID is w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:29005, connected
+  Relay        hl2ayhp5hrynsdmevw2erotpsoed3siv4nr2fby at https://localhost:34300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 7, 97.32498 DSUSD, in sync; 4 of 4 validators answering
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 98 requests, 0 failed, 0 dropped; refused 0 inbound
+               link states 21 accepted, 0 dropped
+               1 peering begun, 0 ended; 0 answers dropped
+               settlements 1 delivered, 1 applied, 0 again, 1 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+== d9
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-12 10:42 UTC).
+  Address      https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost/ (Open Payments only)
+               https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-12 10:42 UTC; the node does not renew it
+  Setup        done; the node ID is zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:29005, connected
+  Relay        hl2ayhp5hrynsdmevw2erotpsoed3siv4nr2fby at https://localhost:34300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 8, 97.32498 DSUSD, in sync; 4 of 4 validators answering
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 98 requests, 0 failed, 0 dropped; refused 0 inbound
+               link states 22 accepted, 0 dropped
+               1 peering begun, 0 ended; 0 answers dropped
+               settlements 1 delivered, 1 applied, 0 again, 1 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+== d10
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-12 10:42 UTC).
+  Address      https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/ (Open Payments only)
+               https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-12 10:42 UTC; the node does not renew it
+  Setup        done; the node ID is uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:29005, connected
+  Relay        hl2ayhp5hrynsdmevw2erotpsoed3siv4nr2fby at https://localhost:34300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99997 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.79998 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 97.32498 XRP, in sync; 4 of 4 validators answering
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 97 requests, 0 failed, 0 dropped; refused 0 inbound
+               link states 23 accepted, 0 dropped
+               1 peering begun, 0 ended; 0 answers dropped
+               settlements 1 delivered, 1 applied, 0 again, 1 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated

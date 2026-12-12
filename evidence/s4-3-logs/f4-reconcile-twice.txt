@@ -1,0 +1,78 @@
+%{
+  equal: true,
+  after: %{
+    attempts: [
+      {"att-QJ4m80Dxxho", :open},
+      {"att-Wr5vXqHhQu8", :expired},
+      {"att-Y7OC18-R5Q0", :complete},
+      {"att-w2ba88AKEss", :complete},
+      {"att-z5A_tt8hPeY", :complete}
+    ],
+    receipts: [
+      {"17127b46", 45000000000},
+      {"8066e615", 20000000000},
+      {"d3f9a0ab", 10000000000}
+    ],
+    totals: %{
+      "d1-direct" => %{
+        progress: 10000000000,
+        outstanding: 0,
+        paid: 1,
+        received: 10000000000,
+        owed: 10000000000
+      },
+      "d10-fundraiser" => %{
+        progress: 20000000000,
+        outstanding: 990000000000,
+        paid: 1,
+        received: 20000000000,
+        owed: 1010000000000
+      },
+      "trip" => %{
+        progress: 45000000000,
+        outstanding: 555000000000,
+        paid: 1,
+        received: 45000000000,
+        owed: 600000000000
+      }
+    }
+  },
+  before: %{
+    attempts: [
+      {"att-QJ4m80Dxxho", :open},
+      {"att-Wr5vXqHhQu8", :expired},
+      {"att-Y7OC18-R5Q0", :complete},
+      {"att-w2ba88AKEss", :complete},
+      {"att-z5A_tt8hPeY", :complete}
+    ],
+    receipts: [
+      {"17127b46", 45000000000},
+      {"8066e615", 20000000000},
+      {"d3f9a0ab", 10000000000}
+    ],
+    totals: %{
+      "d1-direct" => %{
+        progress: 10000000000,
+        outstanding: 0,
+        paid: 1,
+        received: 10000000000,
+        owed: 10000000000
+      },
+      "d10-fundraiser" => %{
+        progress: 20000000000,
+        outstanding: 990000000000,
+        paid: 1,
+        received: 20000000000,
+        owed: 1010000000000
+      },
+      "trip" => %{
+        progress: 45000000000,
+        outstanding: 555000000000,
+        paid: 1,
+        received: 45000000000,
+        owed: 600000000000
+      }
+    }
+  },
+  ms: 41
+}

@@ -1,0 +1,18 @@
+== seed 0
+Result: 131 passed (31 properties, 100 tests)
+== seed 1
+Result: 131 passed (31 properties, 100 tests)
+== seed 42
+Result: 131 passed (31 properties, 100 tests)
+== seed 4242
+Result: 131 passed (31 properties, 100 tests)
+== seed 99999
+Result: 131 passed (31 properties, 100 tests)
+== format
+clean
+== warnings-as-errors dev
+Compiling 35 files (.ex)
+Generated orchestrator app
+== warnings-as-errors test
+Compiling 39 files (.ex)
+Generated orchestrator app

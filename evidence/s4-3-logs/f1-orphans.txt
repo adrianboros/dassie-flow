@@ -1,0 +1,19 @@
+%{
+  scope: "own",
+  receipts: [
+    {"17127b46", %{attempt_id: "att-w2ba88AKEss", amount: 45000000000}}
+  ],
+  orphans: 0,
+  providerTime: "2026-12-12T10:53:47Z",
+  listed: [
+    {"63e49c9d", "att-QJ4m80Dxxho", "open", "0"},
+    {"b7aebf15", "att-Wr5vXqHhQu8", "expired", "0"},
+    {"17127b46", "att-w2ba88AKEss", "completed", "45000000000"}
+  ],
+  attempts_with_url: [
+    {"att-QJ4m80Dxxho", :open, "63e49c9d"},
+    {"att-Wr5vXqHhQu8", :expired, "b7aebf15"},
+    {"att-w2ba88AKEss", :complete, "17127b46"}
+  ],
+  unlisted: []
+}

@@ -1,0 +1,3 @@
+{{:ok, "att-Wr5vXqHhQu8"}, :open,
+ "https://d6.localhost:29006/incoming-payments/b7aebf15-d508-44e3-9e2a-a7ce26a0e397",
+ ~U[2026-12-12 10:52:11.790307Z], :awaiting_consent}
