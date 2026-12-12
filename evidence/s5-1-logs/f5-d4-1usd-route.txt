@@ -1,0 +1,12 @@
+1 packets  first-hop in 1  last-hop out 0
+  d10[local:4 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  d5[d10 hub-xrpl-testnet-xrp+xrp -> - ]  => rejected F02 at d5
+  example amounts: d10 1->1, d5 1->0
+482 packets  first-hop in 48001001000  last-hop out 4759745889
+  d10[local:4 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  d5[d10 hub-xrpl-testnet-xrp+xrp -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> local:6 hub-xrpl-testnet-dsusd+usd]  => rejected F99 at d6
+  example amounts: d10 1000000->1000000, d5 1000000->100349, d6 100349->100349
+1 packets  first-hop in 0  last-hop out 0
+  d10[local:4 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp]  d5[d10 hub-xrpl-testnet-xrp+xrp -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> local:6 hub-xrpl-testnet-dsusd+usd]  => fulfilled
+  example amounts: d10 0->0, d5 0->0, d6 0->0
+17 packets  first-hop in 1076494101500  last-hop out 0
+  d10[local:4 hub-xrpl-testnet-xrp+xrp -> - ]  => rejected F08 at d10
+  example amounts: d10 1000000000->0

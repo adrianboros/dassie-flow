@@ -1,0 +1,25 @@
+## set d5 fee 10000 ppm 2026-12-12T12:24:41Z
+{
+  "$typeName": "dassie.owner.v1.GetPeerSettingsResponse",
+  "settings": {
+    "$typeName": "dassie.owner.v1.PeerSettings",
+    "connectorFeePpm": 0,
+    "fxSpreadPpm": 0,
+    "rebalancePpm": 50000,
+    "offerSwaps": true,
+    "swapping": true,
+    "swapTargets": []
+  }
+}
+{
+  "$typeName": "dassie.owner.v1.SetPeerSettingsResponse",
+  "settings": {
+    "$typeName": "dassie.owner.v1.PeerSettings",
+    "connectorFeePpm": 10000,
+    "fxSpreadPpm": 0,
+    "rebalancePpm": 50000,
+    "offerSwaps": true,
+    "swapping": true,
+    "swapTargets": []
+  }
+}

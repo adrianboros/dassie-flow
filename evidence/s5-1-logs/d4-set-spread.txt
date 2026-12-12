@@ -1,0 +1,13 @@
+## set d5 fee 10000 ppm spread 5000 ppm 2026-12-12T12:25:30Z
+{
+  "$typeName": "dassie.owner.v1.SetPeerSettingsResponse",
+  "settings": {
+    "$typeName": "dassie.owner.v1.PeerSettings",
+    "connectorFeePpm": 10000,
+    "fxSpreadPpm": 5000,
+    "rebalancePpm": 50000,
+    "offerSwaps": true,
+    "swapping": true,
+    "swapTargets": []
+  }
+}

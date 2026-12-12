@@ -1,0 +1,20 @@
+{
+  "$typeName": "dassie.owner.v1.GetSwapStatusResponse",
+  "byItself": true,
+  "peers": "0",
+  "inFlight": "0",
+  "sent": "0",
+  "fulfilled": "0",
+  "rejected": "0",
+  "paidThoughRejected": "0",
+  "backoffs": "0",
+  "refused": "0",
+  "belowMinimum": "0",
+  "tooLarge": "0",
+  "dropped": "0",
+  "moved": [],
+  "backingOff": "0",
+  "waitingForSnapshot": "0",
+  "waitingForRoom": "0",
+  "shortOfRoom": "0"
+}
