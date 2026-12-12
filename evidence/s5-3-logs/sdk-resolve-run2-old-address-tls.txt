@@ -1,0 +1,20 @@
+
+16:50:24.488 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}
+
+16:50:24.507 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}

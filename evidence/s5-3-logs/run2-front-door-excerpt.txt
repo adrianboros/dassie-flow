@@ -1,0 +1,5 @@
+[front-door]  INFO dassie::front_door: nodes name this front door as their relay with DASSIE_RELAY='{"id":"to5i6aows2uklcrr2tfqvssgooz3ih2pr2nlbeq","publicKey":"IqA_3KzFtkNAQSYT-qrsKkQlnOLrBWSAYAPgxFbmHrE","slhDsaPublicKey":"EgyaKFKOcOqv6XbdHuk5QzatO74gfvG3f-YjrLePZKw","url":"https://localhost:50300"}'
+[front-door]  INFO dassie::front_door: front door serving domain=kidgarten-moved.localhost
+[d9]  INFO dassie::peer: connected to the chosen relay relay=to5i6aows2uklcrr2tfqvssgooz3ih2pr2nlbeq
+[d8]  INFO dassie::peer: connected to the chosen relay relay=to5i6aows2uklcrr2tfqvssgooz3ih2pr2nlbeq
+[d10]  INFO dassie::peer: connected to the chosen relay relay=to5i6aows2uklcrr2tfqvssgooz3ih2pr2nlbeq

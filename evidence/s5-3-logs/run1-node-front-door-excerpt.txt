@@ -1,0 +1,14 @@
+[front-door]  INFO dassie::front_door: nodes name this front door as their relay with DASSIE_RELAY='{"id":"egbqlauccuswopqhjujqgd6c553kp2uchu6trua","publicKey":"wpfi74GeWHy8Us8Dc17qFPGbCI0oUrayAjkUChi2R_s","slhDsaPublicKey":"Qu7yY7sUm4obDPKMWK3Ff8P69EPSj4wlUni8IwjvgUw","url":"https://localhost:50300"}'
+[front-door]  INFO dassie::front_door: front door serving domain=kidgarten.localhost
+[front-door]  WARN dassie::front_door: no bootstrap nodes: no names are served (set DASSIE_BOOTSTRAP_NODES)
+[d9]  INFO dassie::peer: connected to the chosen relay relay=egbqlauccuswopqhjujqgd6c553kp2uchu6trua
+[d10]  INFO dassie::peer: connected to the chosen relay relay=egbqlauccuswopqhjujqgd6c553kp2uchu6trua
+[d8]  INFO dassie::peer: connected to the chosen relay relay=egbqlauccuswopqhjujqgd6c553kp2uchu6trua
+[d10] DEBUG dassie::http: serving a relayed stream client=egbqlauccuswopqhjujqgd6c553kp2uchu6trua relay=127.0.0.1:50300
+[d8] DEBUG dassie::http: serving a relayed stream client=egbqlauccuswopqhjujqgd6c553kp2uchu6trua relay=127.0.0.1:50300
+[d9] DEBUG dassie::http: serving a relayed stream client=egbqlauccuswopqhjujqgd6c553kp2uchu6trua relay=127.0.0.1:50300
+[front-door] DEBUG dassie::front_door: no answer from the node node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa missed=NotConnected
+[d10] DEBUG dassie::payment: grant approved grant=4d4f52da-4be1-4683-a918-fec8582170bb client=https://localhost:50391/client
+[d10] DEBUG dassie::payment: incoming payment created id=3552e70d-6853-48bf-8a25-7f2a470d2e2c ledger=hub-xrpl-testnet-xrp+xrp
+[d10]  INFO dassie::payment: a grant waits for the owner grant=97690b64-6839-4cca-88f5-515543c9c9aa client=https://localhost:50391/client
+[front-door] DEBUG drive{id=1}: quinn_proto::connection::packet_builder: routine key update due to phase exhaustion

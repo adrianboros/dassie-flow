@@ -1,0 +1,22 @@
+== d8 status (run 2, domain kidgarten-moved.localhost)
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-12 14:49 UTC).
+  Address      https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten-moved.localhost/ (Open Payments only)
+               https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-12 14:49 UTC; the node does not renew it
+  Setup        done; the node ID is w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:45005, connected
+  Relay        to5i6aows2uklcrr2tfqvssgooz3ih2pr2nlbeq at https://localhost:50300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.475 USD, nothing owed
+  Balances     999.99998 XRP
+== d10 status (run 2, domain kidgarten-moved.localhost)
+Dassie 0.4.5 is running, for 1 minute (since 2026-12-12 14:49 UTC).
+  Address      https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/ (Open Payments only)
+               https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-12 14:49 UTC; the node does not renew it
+  Setup        done; the node ID is uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:45005, connected
+  Relay        to5i6aows2uklcrr2tfqvssgooz3ih2pr2nlbeq at https://localhost:50300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+  Balances     999.99997 XRP
