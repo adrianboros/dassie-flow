@@ -153,6 +153,60 @@ defmodule Orchestrator.OpenPaymentsAdapterTest do
       assert list["providerTime"] == "2026-12-17T12:00:00Z"
     end
 
+    test "listing by attemptId pages through the whole list, not the first page alone", ctx do
+      call(ctx, :get_capabilities, %{"walletAddress" => Fake.receiver()})
+      {:ok, %{"observation" => %{"url" => oldest}}} = create(ctx)
+
+      # 4 newer requests: with a page of 2, the first one is on the third page
+      for n <- 1..4 do
+        Fake.set_now(DateTime.add(@t0, n))
+
+        {:ok, _} =
+          call(ctx, :create_receiving_request, %{
+            "walletAddress" => Fake.receiver(),
+            "incomingAmount" => usd(1),
+            "expiresAt" => DateTime.to_iso8601(DateTime.add(@t0, 3600)),
+            "attemptId" => "att-n#{n}"
+          })
+      end
+
+      {:ok, out} =
+        call(ctx, :list_receiving_requests, %{
+          "walletAddress" => Fake.receiver(),
+          "attemptId" => "att-1",
+          "limit" => 2
+        })
+
+      assert [%{"url" => ^oldest, "attemptId" => "att-1"}] = out["items"]
+      assert out["nextCursor"] == nil
+      lists = for %{method: :get, path: "/incoming-payments"} = e <- Fake.log(), do: e
+      assert length(lists) == 3
+    end
+
+    test "an observation carries the wallet address the node gave, not a guess", ctx do
+      {:ok, %{"observation" => o}} = create(ctx)
+
+      # A second adapter that never created the request, but has discovered another wallet
+      # address of the same node: it may only guess where the URL belongs.
+      {:ok, key} = Elixir.OpenPayments.Key.generate("test-key-2")
+
+      {:ok, h2} =
+        Adapter.start_link(
+          key: key,
+          client_wallet: "https://harness.example/client",
+          transport: [adapter: Fake],
+          clock: fn -> Fake.state().now end
+        )
+
+      xrp = "https://receiver.example/pay/xrp"
+      {:ok, _} = Provider.call({Adapter, h2}, :get_capabilities, %{"walletAddress" => xrp})
+
+      {:ok, %{"observation" => r}} =
+        Provider.call({Adapter, h2}, :read_receiving_request, %{"url" => o["url"]})
+
+      assert r["walletAddress"] == Fake.receiver()
+    end
+
     test "an unknown wallet address and an out-of-range expiry are the contract's errors", ctx do
       Fake.script("wallet", {:fail, 404, "not_found"})
 
@@ -303,6 +357,21 @@ defmodule Orchestrator.OpenPaymentsAdapterTest do
         assert {:error, %{"code" => ^code}} =
                  call(ctx, :continue_authorisation, Map.put(callback(iu), "authorisationId", id))
       end
+    end
+
+    test "an invalid continuation is not reported as the payer's refusal", ctx do
+      Fake.continue_mode(:invalid)
+      {:ok, %{"authorisationId" => id, "interactionUrl" => iu}} = authorise(ctx, ctx.url)
+
+      assert {:error, %{"code" => "invalid_input"}} =
+               Provider.call(
+                 {Adapter, ctx.h},
+                 :continue_authorisation,
+                 Map.put(callback(iu), "authorisationId", id)
+               )
+
+      events = Provider.drain_events({Adapter, ctx.h})
+      refute Enum.any?(events, &(&1["event"] == "payer.authorisationChanged"))
     end
 
     test "a grant the payer has not yet answered is pending with a wait", ctx do

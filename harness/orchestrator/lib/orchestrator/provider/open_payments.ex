@@ -143,6 +143,7 @@ defmodule Orchestrator.Provider.OpenPayments do
     msg = OpenPayments.Error.message(e)
     extra = [status: e.status, provider_code: e.code]
     unknown = if mutation?, do: "unknown", else: "none"
+    provider_code = e.code
 
     case {e.kind, e.status} do
       {k, _} when k in [:configuration, :validation] ->
@@ -156,6 +157,11 @@ defmodule Orchestrator.Provider.OpenPayments do
 
       {:decoding, _} ->
         err("protocol", msg, [outcome: unknown] ++ extra)
+
+      # Dassie answers 401 `invalid_continuation` for a wrong reference or a grant already
+      # continued (`open_payments/consent.rs`): not the payer's refusal.
+      {:http, 401} when ctx == :consent and provider_code == "invalid_continuation" ->
+        err("invalid_input", msg, extra)
 
       {:http, s} when s in [401] and ctx == :consent ->
         err("consent_denied", msg, extra)
@@ -340,7 +346,9 @@ defmodule Orchestrator.Provider.OpenPayments do
       "url" => ip.id,
       "status" => status,
       "observedAt" => Orchestrator.Provider.time(now(h)),
-      "walletAddress" => wallet_input || ip.wallet_address,
+      # The node's own answer first: a guessed wallet (`wallet_of_url/2`) must never decide
+      # which collection a receipt counts for (P9).
+      "walletAddress" => ip.wallet_address || wallet_input,
       "attemptId" => attempt_id(ip.metadata),
       "incomingAmount" => incoming,
       "receivedAmount" => received,
@@ -502,41 +510,62 @@ defmodule Orchestrator.Provider.OpenPayments do
     limit = Map.get(input, "limit", 50)
 
     with {:ok, wallet, token} <- wrap_access(incoming_access(h, url)) do
-      Process.put(:op_label, "incoming_payment.list")
-
-      pagination =
-        %{"first" => limit}
-        |> then(&if(input["cursor"], do: Map.put(&1, "cursor", input["cursor"]), else: &1))
-
-      case IncomingPayment.list(st(h).client, wallet.resource_server, wallet.id,
-             access_token: token,
-             pagination: pagination
-           ) do
-        {:ok, page} ->
-          date = Transport.last_date()
-          provider_time = Transport.parse_http_date(date)
-
-          items =
-            for ip <- page.result,
-                is_nil(input["attemptId"]) or attempt_id(ip.metadata) == input["attemptId"] do
-              upd(h, fn s -> %{s | url_wallets: Map.put(s.url_wallets, ip.id, url)} end)
-              observation(h, ip, url, "list", date)
-            end
-
-          next = if page.pagination.has_next_page, do: page.pagination.end_cursor, else: nil
-
-          out = %{"scope" => "own", "items" => items, "nextCursor" => next}
-
-          out =
-            if provider_time,
-              do: Map.put(out, "providerTime", Orchestrator.Provider.time(provider_time)),
-              else: out
-
-          {:ok, out}
-
-        {:error, e} ->
-          translate(e, false)
+      case input["attemptId"] do
+        nil -> list_page(h, url, wallet, token, limit, input["cursor"], nil)
+        aid -> list_all_pages(h, url, wallet, token, limit, input["cursor"], aid, [])
       end
+    end
+  end
+
+  # With `attemptId`, the adapter pages through the provider's list itself (contract §5.3): a
+  # lost creation is judged absent only after the last page, never on the first alone.
+  defp list_all_pages(h, url, wallet, token, limit, cursor, aid, acc) do
+    case list_page(h, url, wallet, token, limit, cursor, aid) do
+      {:ok, %{"items" => items, "nextCursor" => nil} = out} ->
+        {:ok, %{out | "items" => acc ++ items}}
+
+      {:ok, %{"items" => items, "nextCursor" => next}} ->
+        list_all_pages(h, url, wallet, token, limit, next, aid, acc ++ items)
+
+      {:error, _} = e ->
+        e
+    end
+  end
+
+  defp list_page(h, url, wallet, token, limit, cursor, aid) do
+    Process.put(:op_label, "incoming_payment.list")
+
+    pagination =
+      %{"first" => limit}
+      |> then(&if(cursor, do: Map.put(&1, "cursor", cursor), else: &1))
+
+    case IncomingPayment.list(st(h).client, wallet.resource_server, wallet.id,
+           access_token: token,
+           pagination: pagination
+         ) do
+      {:ok, page} ->
+        date = Transport.last_date()
+        provider_time = Transport.parse_http_date(date)
+
+        items =
+          for ip <- page.result, is_nil(aid) or attempt_id(ip.metadata) == aid do
+            upd(h, fn s -> %{s | url_wallets: Map.put(s.url_wallets, ip.id, url)} end)
+            observation(h, ip, url, "list", date)
+          end
+
+        next = if page.pagination.has_next_page, do: page.pagination.end_cursor, else: nil
+
+        out = %{"scope" => "own", "items" => items, "nextCursor" => next}
+
+        out =
+          if provider_time,
+            do: Map.put(out, "providerTime", Orchestrator.Provider.time(provider_time)),
+            else: out
+
+        {:ok, out}
+
+      {:error, e} ->
+        translate(e, false)
     end
   end
 

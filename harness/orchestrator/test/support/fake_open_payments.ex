@@ -144,6 +144,13 @@ defmodule Orchestrator.Test.FakeOpenPayments do
 
   defp route(:get, host, "/pay/usd", _, _), do: {"wallet", {200, wallet(host)}}
 
+  # A second wallet address on the same node and resource server, as a Dassie node serves one
+  # per asset (`/pay/xrp` beside `/pay/dsusd`).
+  defp route(:get, host, "/pay/xrp", _, _),
+    do:
+      {"wallet",
+       {200, Map.merge(wallet(host), %{"id" => "https://#{host}/pay/xrp", "assetCode" => "XRP"})}}
+
   defp route(:post, host, "/gnap", _, %{"access_token" => %{"access" => access}} = body) do
     types = Enum.map(access, & &1["type"])
 
@@ -215,6 +222,10 @@ defmodule Orchestrator.Test.FakeOpenPayments do
 
       :lapsed ->
         {"continue", {404, %{"error" => %{"code" => "request_denied"}}}}
+
+      # Dassie's answer to a wrong reference or a second continuation (`consent.rs`).
+      :invalid ->
+        {"continue", {401, %{"error" => %{"code" => "invalid_continuation"}}}}
     end
   end
 
@@ -246,19 +257,41 @@ defmodule Orchestrator.Test.FakeOpenPayments do
     end
   end
 
-  defp route(:get, host, "/incoming-payments", _, _) do
-    items =
+  # Newest first, a page at a time: `first` items after the `cursor` (an item's id), as the
+  # Open Payments list does.
+  defp route(:get, host, "/incoming-payments", query, _) do
+    all =
       Agent.get(__MODULE__, & &1.incoming)
       |> Map.values()
       |> Enum.filter(&String.starts_with?(&1["id"], "https://#{host}/"))
+      |> Enum.sort_by(&{&1["createdAt"], &1["id"]}, :desc)
       |> Enum.map(&Map.drop(&1, ["_expired", "methods"]))
 
-    {"incoming.list",
-     {200,
-      %{
-        "result" => items,
-        "pagination" => %{"hasNextPage" => false, "hasPreviousPage" => false}
-      }}}
+    first = String.to_integer(query["first"] || "20")
+
+    rest =
+      case query["cursor"] do
+        nil -> all
+        cursor -> all |> Enum.drop_while(&(&1["id"] != cursor)) |> Enum.drop(1)
+      end
+
+    page = Enum.take(rest, first)
+    more? = length(rest) > first
+
+    pagination =
+      %{"hasNextPage" => more?, "hasPreviousPage" => query["cursor"] != nil}
+      |> then(
+        &if(page == [],
+          do: &1,
+          else:
+            Map.merge(&1, %{
+              "startCursor" => hd(page)["id"],
+              "endCursor" => List.last(page)["id"]
+            })
+        )
+      )
+
+    {"incoming.list", {200, %{"result" => page, "pagination" => pagination}}}
   end
 
   defp route(:post, host, "/incoming-payments/" <> rest, _, _) do
