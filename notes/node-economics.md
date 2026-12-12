@@ -188,7 +188,9 @@ moved the rate 0.26 % by its middle and completed.
   is 110 XRP and $110, plus whatever balanced inventory its conversions need. The demo's d5 had
   1,000 XRP and $100: ample XRP, too few dollars, and none outside the hub. Given $500 of DSUSD
   (minted by the fake ledger for the test), it carried the trip's 25 USD cross-asset payment. The
-  demo's scenario patch now mints d5 500 DSUSD from the start.
+  demo's scenario patch now mints d5 500 DSUSD from the start, and on it, with the default fee and
+  spread of 0, the same payment cost 50.130 XRP, 0.26 % over spot (*runtime observation*, D4-P in
+  [`s5-1-d4-balanced.md`](../evidence/s5-1-d4-balanced.md)).
 
 ## Open
 
