@@ -14,7 +14,6 @@ per answer with the name the front door answers under,
 is not a plain name gets `'self'` alone, and a header that cannot be
 written falls back to `default-src 'none'; sandbox`.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  crates/dassie-node/src/front_door/consent.rs | 89 +++++++++++++++-----
  crates/dassie-node/tests/front_door.rs       |  2 +-
