@@ -1,0 +1,34 @@
+######## d5
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 5
+  Balances     999.99994 XRP
+               499.99996 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79997 XRP, in sync
+               xrpl-testnet-dsusd+usd: 400 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39996 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 96.64997 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 5, 95.97496 DSUSD, in sync; 4 of 4 validators answering
+######## d6
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 1
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 6, 97.32498 DSUSD, in sync; 4 of 4 validators answering
+######## d8
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 7, 97.32498 DSUSD, in sync; 4 of 4 validators answering
+######## d9
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Balances     999.99998 XRP
+               99.99998 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.79998 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 8, 97.32498 DSUSD, in sync; 4 of 4 validators answering

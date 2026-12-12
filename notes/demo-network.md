@@ -22,11 +22,16 @@ repository), **inference**, **runtime observation** (run logs in
   `kidgarten-demo`, an optional `frontDoor` field on a scenario definition and the constant
   `FRONT_DOOR_PORT` (10300); a scenario with a front door and no periphery node is refused.
   `apps/dev/src/scenario/mod.ts` starts the scenario's own front door when the caller passes none.
-  `apps/dev/src/scenario/scenarios_test.ts` gains one test of the scenario's shape. Nothing in the
-  node, the wallet or the dashboard changes.
+  A scenario's `mint` gains an optional `byNode`, what some nodes are minted instead of its
+  `value`, checked like the rest of the definition (an index that is no node, or a node without
+  the token's scheme, is refused); `kidgarten-demo` mints d5 500 DSUSD and the other DSUSD nodes 100.
+  `apps/dev/src/scenario/scenarios_test.ts` gains one test of the scenario's shape and its mint.
+  Nothing in the node, the wallet or the dashboard changes.
 - **Checks (runtime observation):** `node --test apps/dev/src/scenario/scenarios_test.ts
   apps/dev/src/scenario/hubs_test.ts` passed (all tests, the new one included); `tsc -p apps/dev`,
-  `dprint check` and `oxlint` on the changed files were clean.
+  `dprint check` and `oxlint` on the changed files were clean. Again after `mint.byNode` was added
+  (12 Dec): 20 tests passed, `tsc -p apps/dev`, `dprint check` and `oxlint` clean, and the other two
+  patches still applied on top with `git am`.
 
 ## Nodes
 
@@ -58,8 +63,12 @@ Ports below are at port offset 21000; at offset 0 subtract 21000.
   are d1–d4, d6 and d7. The patch adds nothing for this: Dassie's scenario code already does it.
   **Runtime observation:** d5, d6, d7 reported "a member of the network, in its core".
 - **Assets (source, `mint` and the faucet):** every node's XRP Ledger account starts with 1000
-  test XRP from the fake ledger's faucet; every node that runs `xrpl-testnet-dsusd` (d5, d6, d8,
-  d9) is minted 100 test DSUSD. Each member funds about 100 of each hub's asset into its hub account
+  test XRP from the fake ledger's faucet; every node that runs `xrpl-testnet-dsusd` (d6, d8, d9) is
+  minted 100 test DSUSD, and **d5 500**, so its DSUSD is worth its 1,000 XRP at the dev rate (2 XRP
+  a dollar) and its conversions start at spot (**runtime observation:** d5 "499.99996 DSUSD", 400
+  of it on its owner book, `../evidence/s5-1-logs/patched-mint-status.txt`; why:
+  `../evidence/s5-1-d4.md` and `s5-1-d4-balanced.md`). Each member funds about 100 of each hub's
+  asset into its hub account
   from its own owner book (**runtime observation:** "100 XRP deposited", "100 DSUSD deposited" on d5).
 - **Peerings (runtime observation, both runs):** d5 peers with d6 and d8, d9 over the DSUSD hub and
   with d7 and d10 over the XRP hub (5 peers); d6, d7, d8, d9, d10 each peer with d5 alone; the

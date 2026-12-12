@@ -187,7 +187,8 @@ moved the rate 0.26 % by its middle and completed.
 - **Together, for the demo's Kidgarten node with two hubs:** at least 2 × (1,000 + 100) `P`, that
   is 110 XRP and $110, plus whatever balanced inventory its conversions need. The demo's d5 had
   1,000 XRP and $100: ample XRP, too few dollars, and none outside the hub. Given $500 of DSUSD
-  (minted by the fake ledger for the test), it carried the trip's 25 USD cross-asset payment.
+  (minted by the fake ledger for the test), it carried the trip's 25 USD cross-asset payment. The
+  demo's scenario patch now mints d5 500 DSUSD from the start.
 
 ## Open
 

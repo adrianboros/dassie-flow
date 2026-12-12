@@ -39,9 +39,12 @@ observation:* [`balanced-d4b-route.txt`](s5-1-logs/balanced-d4b-route.txt)).
   `apps/dev/src/fake_ledger.ts`). It answered `{"queued":true}`; seconds later d5's status read
   **999.99994 XRP, 499.99996 DSUSD**, with 400 DSUSD on `xrpl-testnet-dsusd+usd`
   (*runtime observation:* [`balanced-mint.txt`](s5-1-logs/balanced-mint.txt)).
-- Nothing in Dassie changed. *Inference:* the same balance could be reached by a scenario that mints
-  d5 more DSUSD (the patch's `mint` gives every DSUSD node the same 100) or by DSUSD payments into
-  d5; minting was the shortest way to a clean comparison.
+- Nothing in Dassie changed for this run. **Since then** `../patches/demo-scenario.patch` mints d5
+  500 DSUSD from the start (`mint.byNode`, see `../notes/demo-network.md`); a fresh start with the
+  changed patch showed d5 with 499.99996 DSUSD, 400 of it on its owner book, the same state as
+  this run's (*runtime observation:*
+  [`patched-mint-status.txt`](s5-1-logs/patched-mint-status.txt)). No payment was made on that
+  start.
 - At the dev rate the two assets are now equal in value, so d5's inventory curve sits at its
   target: weights 1 and 1, conversion at spot (*source:* `spec/areas/connector.md#inventory-pricing`).
 
