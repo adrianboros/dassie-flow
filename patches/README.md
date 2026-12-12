@@ -12,3 +12,8 @@ Dassie commit it applies to and how to apply it.
 Apply the first two, in order, on a local branch of Dassie at the pin:
 `git switch -c demo 610efe75 && git am ../dassie-flow/patches/demo-scenario.patch ../dassie-flow/patches/periphery-main-name.patch`,
 and `front-door-consent-csp.patch` after them for a waiting page that moves on by itself in Safari.
+
+A periphery payer also needs the front door's names on port 443: on macOS, without privileges, use
+the loopback-only forwarder in [`../harness/dev-443-forwarder/`](../harness/dev-443-forwarder/).
+The full clean start of the demo network is in `../notes/running-the-dev-network.md`, "The demo
+network, from clean"; the review of the two patches is in `../evidence/s4-3-gate.md`.

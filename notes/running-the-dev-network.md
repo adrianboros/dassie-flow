@@ -128,7 +128,7 @@ directory.
   contacted the public `dassiepay.net` host (`s2-1-periphery.md`). A core node can still pay it over
   STREAM (`../harness/s2-1-stream-pay/`). In `kidgarten-demo`, the fix is
   `../patches/periphery-main-name.patch` plus port 443 forwarded to the scenario's front door
-  (`../evidence/s4-2b-periphery-names.md`).
+  (`../evidence/s4-2b-periphery-names.md`; the forwarder is `../harness/dev-443-forwarder/`).
 - **No front door in a plain scenario:** it is an option of a test (**source:** `spec/areas/dev.md`;
   `apps/dev/main.ts` has no flag for it). See "The front door" below.
 - **`is running` does not mean the hub is ready** (hub scenarios): members join about a minute
@@ -177,3 +177,52 @@ front-door log; `../harness/s2-2-front-door-log/` repeats its first step with th
 
 See `../evidence/s2-1-simulation.md`: `cargo build --profile sim -p dassie-sim`, then
 `target/sim/dassie-sim run node 12345` and `target/sim/dassie-sim explain node 12345`.
+
+## The demo network, from clean (`kidgarten-demo` with a periphery payer)
+
+The steps that started the demo network from nothing, with every patch, for the phase 4 gate
+(**runtime observation**, `../evidence/s4-3-gate.md`). Offset 24000: nodes at 29001–29010, front
+door at 34300, dashboard at 34100, harness at 4443.
+
+1. **A Dassie worktree at the pin with the three patches**, in order (**runtime observation:**
+   they applied cleanly on `610efe75`):
+
+       git -C ../dassie worktree add --detach ../dassie-demo 610efe75602a6b7e6ecbf0b3de6605c39c51a8c5
+       cd ../dassie-demo
+       git am ../dassie-flow/patches/demo-scenario.patch \
+              ../dassie-flow/patches/periphery-main-name.patch \
+              ../dassie-flow/patches/front-door-consent-csp.patch
+
+2. **Build** (Node 26 selected): `pnpm install --frozen-lockfile`, `node --run build:wasm`,
+   `cargo build --bin dassie`, and the fake XRP Ledger:
+   `cargo build --locked -p dassie-node --features testing --example fake_ledger`.
+   - **Trap (runtime observation, source `apps/dev/main.ts`, `environment.ts`, `scenarios.ts`
+     `unavailable`):** with `--dassie <binary>`, the dev server uses the fake ledger only if
+     `target/debug/examples/fake_ledger` exists in the checkout. Without it, `kidgarten-demo` counts
+     as unavailable and the server **silently starts `two-nodes` instead** (the log says
+     `info starting two-nodes`). Check the first `starting` line.
+   - The CLI (`node --run cli`) runs `target/debug/dassie` of the checkout; build it there, or copy
+     the binary there.
+3. **Port 443.** Check `lsof -nP -iTCP:443 -sTCP:LISTEN`. It must be free for the forwarder. On the
+   machine of these runs another project's Docker container has held it before; stopping it is that
+   project's owner's call, not this runbook's.
+4. **Start**, in this order, each in its own terminal or in the background:
+
+       STATE=$HOME/dassie-dev/demo-$(date +%s)        # a new directory: a clean start
+       node --run dev -- --scenario kidgarten-demo --state-dir "$STATE" \
+         --port-offset 24000 --no-proxy --headless --no-watch --dassie target/debug/dassie
+       node ../dassie-flow/harness/dev-443-forwarder/forward-443.ts . 34300
+
+   Ready when the log says `info starting kidgarten-demo from scratch`, then
+   `info kidgarten-demo is running` (about 60 s here), and `node --run cli -- d10 status` shows
+   `…kidgarten.localhost/` **first**, `Relay … connected` and the hub `in sync; 4 of 4 validators
+   answering`.
+5. **The harness**, from `harness/orchestrator` (its README): `ORCH_DEMO=1 ORCH_STATE=<dir with
+   client-ed25519.pem, cert.pem, key.pem> ORCH_OFFSET=24000 ORCH_TODAY=2026-12-17 mix phx.server`,
+   without `ORCH_FRONT_DOOR_PORT`, so its front door traffic goes through 443 as the nodes' and
+   Safari's does.
+6. **The Simulator** trusts the dev CA: `xcrun simctl keychain <udid> add-root-cert
+   "$(mkcert -CAROOT)/rootCA.pem"`. Open `https://localhost:4443/`.
+
+**Stop:** `kill -TERM "$(cat "$STATE/dev.pid")"`, stop the forwarder and the harness, then check
+`pgrep -fl 'dassie|fake_ledger|main.ts'` prints nothing of this run.
