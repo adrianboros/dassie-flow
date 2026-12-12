@@ -128,6 +128,49 @@ The *Details* line still read "payer's side: sending, sent 0.00 USD" after the p
 [`s5-1-f5.md`](s5-1-f5.md#f5-h-from-the-harness-screens)). The verdict and amounts on the screen
 come from the collector's wallet and were right.
 
+## On the patched network, with Dassie's default charges (D4-P)
+
+Run after `../patches/demo-scenario.patch` was changed to mint d5 500 DSUSD: a new Dassie
+worktree at the pin with the three committed patches applied by `git am`, a fresh state directory,
+offset 27000, the 443 forwarder, the harness. Nothing was minted or set by hand: d5 started with
+**499.99996 DSUSD** (400 on its owner book) and Dassie's default charges, **fee 0, spread 0**,
+`k` 50,000 ppm (*runtime observation:*
+[`patched-books-before.txt`](s5-1-logs/patched-books-before.txt)).
+
+**Paid.** `o-trip-f03` from the harness screens: **25.000000000 USD** to d6 for
+**50.130312347 XRP**, in **26.0 s** (13:28:06.308–13:28:32.261), the harness showing **paid**
+(*runtime observation:* [`patched-outgoing.json`](s5-1-logs/patched-outgoing.json),
+[`d4p-h-02-paid.jpg`](s5-1-screenshots/d4p-h-02-paid.jpg)).
+
+| | Value | Label |
+|---|---|---|
+| Consent shown to the parent | "Up to **XRP 55.56**" for $ 25.00 ([`d4p-h-01-consent.jpg`](s5-1-screenshots/d4p-h-01-consent.jpg)) | runtime observation |
+| Quote | 50.509192259 XRP (2.0204 XRP/USD: spot plus STREAM's 1 % margin) | runtime observation |
+| Paid | 50.130312347 XRP, **2.0052 XRP/USD, +0.26 % over spot** | runtime observation |
+| Per 0.1 XRP delivered | 0.049995480 USD first, 0.049868598 half-way (the quote required 0.0494963) | runtime observation (d6's trace) |
+| Route | d10 → **d5 converts** (XRP hub → DSUSD hub) → d6; 506 packets fulfilled | runtime observation ([`patched-route.txt`](s5-1-logs/patched-route.txt)) |
+| Refused on the way | T04 ×7 at d5, T04 ×154 and T05 ×248 at d10, all sent again; F99 ×2 (the quote's probes); F08 ×3 at d10 | runtime observation |
+| Attempts | one attempt, one incoming payment, one outgoing payment (the first *Review and pay* click, before the page had connected, did nothing) | runtime observation ([`patched-record.jsonl`](s5-1-logs/patched-record.jsonl)) |
+
+**Where it was booked** (*runtime observation:*
+[`patched-books-after.txt`](s5-1-logs/patched-books-after.txt)): on d5,
+`hub-xrpl-testnet-xrp+xrp:revenue/fx` **+50.130312347 XRP** and
+`hub-xrpl-testnet-dsusd+usd:expenses/fx` **+25.000000000 USD**; no `revenue/fees`, as the fee is
+0. At the dev spot rate the FX net is **+$0.065 (0.26 %)**, all of it the curve (*inference*).
+
+**Every part of the total:** no hop fee, no spread, the curve's 0.26 %; STREAM's 1 % margin was in
+the quote and the consent but not spent. Hub operation and XRP Ledger fees are the nodes' own
+settlement costs, outside the total (*runtime observation and source*, as in
+[`s5-1-d4.md`](s5-1-d4.md#settlement-costs-seen-during-d4)).
+
+**Hub moves the payment caused** (*runtime observation*, same files): d10 deposited
+**50.109213 XRP** into its hub; d5 deposited **22.19567 DSUSD** from its owner book into its DSUSD
+hub and withdrew **45.99873 XRP** from its XRP hub above the ceiling; d6 withdrew **22.247445
+DSUSD** from its hub above the ceiling. d5's hold toward d6 rose from 0.475 to 0.781 USD.
+
+**Harness:** the *Details* line read "payer's side: sending, sent **50.130312347 USD**" after the
+payment completed: the payer's XRP labelled as USD (H1) and a stale state (*runtime observation*).
+
 ## Not done
 
 - Further 25 USD payments in a row, to see after how many the curve outruns the margin again.
