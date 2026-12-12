@@ -11,6 +11,10 @@ change nothing in it and only read the nodes' owner RPC.
   and left the last, and whether all hops fulfilled or where it was rejected. A hop reads
   `node[from ledger-in -> to ledger-out]`; `btp:N` is a BTP client of that node, `local:N` one of
   its own endpoints (a STREAM receiver). Node IDs are mapped to `dN` for the demo's slots.
+  It pages through each node's whole trace (`after`, 1000 a call; the trace lists oldest first):
+  before 12 Dec it read only the oldest 1000 packets per node, so on a busy node the later hops
+  of a payment were missing and a route ended early in the output (found in
+  `../../evidence/s5-1-f5.md`).
 
       node routes.ts <state-dir> <since unix ms> [until unix ms]
 

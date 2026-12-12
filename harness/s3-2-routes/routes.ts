@@ -22,7 +22,14 @@ const byCondition = new Map<string, Hop[]>();
 for (let i = 1; i <= 10; i++) {
   const n = `d${i}`;
   const c = new RpcClient({ url: "ipc", connect: ipcConnector(`${dir}/${n}.sock`) });
-  const { packets } = await c.call("listPackets", { limit: 1000 });
+  // The trace lists oldest first, at most 1000 a call: page to the end.
+  const packets = [];
+  for (let after: { epoch: bigint; sequence: bigint } | undefined; ;) {
+    const page = (await c.call("listPackets", { limit: 1000, after })).packets;
+    packets.push(...page);
+    if (page.length < 1000) break;
+    after = page[page.length - 1].trace;
+  }
   c.close();
   for (const p of packets) {
     const at = Number(p.receivedAtUnixMs);
