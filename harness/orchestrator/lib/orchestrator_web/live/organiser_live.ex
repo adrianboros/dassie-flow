@@ -60,6 +60,16 @@ defmodule OrchestratorWeb.OrganiserLive do
     )
   end
 
+  # Simulated: recorded in the ledger, delivered nowhere (no message channel in this demo).
+  defp reminded_text([]), do: "No reminder recorded: no family was eligible when checked again."
+
+  defp reminded_text(sent) do
+    n = length(sent)
+
+    "Reminders recorded for #{n} #{if n == 1, do: "family", else: "families"} " <>
+      "(not delivered: no message channel in this demo): #{Enum.join(sent, ", ")}."
+  end
+
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} title="Organiser" back="/">
@@ -86,7 +96,8 @@ defmodule OrchestratorWeb.OrganiserLive do
         <h2>Reminders</h2>
         <p class="flow-sub">
           For families overdue on {@today} with no payment in progress. The list is checked again
-          when you send.
+          when you record them. This demo has no message channel: a reminder is recorded here and
+          delivered to no one.
         </p>
         <div :if={@shown == []} class="flow-note">No family needs a reminder.</div>
         <div :for={oid <- @shown} class="flow-row">
@@ -94,17 +105,10 @@ defmodule OrchestratorWeb.OrganiserLive do
           <.chip tone={:wait}>overdue</.chip>
         </div>
         <button :if={@shown != []} class="flow-btn" phx-click="remind" id="send-reminders">
-          Send {length(@shown)} reminder{if length(@shown) != 1, do: "s"}
+          Record {length(@shown)} reminder{if length(@shown) != 1, do: "s"}
         </button>
         <div :if={@sent != nil} class="flow-note" id="reminders-sent">
-          Reminders sent to {length(@sent)} {if length(@sent) == 1, do: "family", else: "families"}{if @sent !=
-                                                                                                         [],
-                                                                                                       do:
-                                                                                                         ": " <>
-                                                                                                           Enum.join(
-                                                                                                             @sent,
-                                                                                                             ", "
-                                                                                                           )}.
+          {reminded_text(@sent)}
         </div>
       </div>
 

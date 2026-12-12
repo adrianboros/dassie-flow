@@ -147,7 +147,11 @@ observation status and every event type, and a property test over random operati
   The adapter adds `authorisation=<id>` to the finish URI so the callback finds its session, and
   verifies the callback hash with the SDK's default (`:auto`) before continuing the grant.
 - **Nothing is replayed.** A mutation that gets no complete answer reports `outcome: "unknown"`;
-  the domain's lost-creation rule resolves it by listing.
+  the domain's lost-creation rule resolves it by listing, which every reconciliation of the
+  collection, and the payer page's refresh, now does (S4.3).
+- **One submission per authorisation** (S4.3): a second callback or a reload gets the payment
+  already made, never a second one; a callback must carry both `interact_ref` and `hash`, or
+  neither. The callback's `hash` and `interact_ref` are filtered from the logs (`config/config.exs`).
 - **Transport** (`provider/open_payments/transport.ex`) is a Req adapter that routes a front-door
   name on port 443 to the front door's port when no proxy holds 443, keeps the `Date` header (the
   list's `providerTime`), and can record every call with secrets redacted (`ORCH_RECORD`).
@@ -179,8 +183,10 @@ ORCH_DEMO=1 ORCH_STATE=$STATE ORCH_OFFSET=24000 \
 ```
 
 `ORCH_FRONT_DOOR_PORT=34300` is optional: set it only when nothing serves the front door's names on
-port 443. A periphery payer needs 443 served and the dev-only patches in `patches/`; see
-`evidence/s4-2b-periphery-names.md`.
+port 443. A periphery payer needs 443 served (`../dev-443-forwarder/`) and the dev-only patches in
+`patches/`; the whole clean start is in `../../notes/running-the-dev-network.md`, "The demo network,
+from clean". Reminders are recorded on the organiser screen and delivered to no one: this demo has no
+message channel.
 
 `ORCH_STATE` holds `client-ed25519.pem`, `cert.pem` and `key.pem`; `ORCH_PORT` (default 4443) is
 the harness's HTTPS port; `ORCH_TODAY` sets the day reminders are judged on (a *design choice* for

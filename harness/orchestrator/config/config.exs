@@ -56,6 +56,10 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# The wallet's callback (`/finish`) carries the interaction reference and its hash; with the
+# grant's continuation they continue a grant, so they are never logged (with Phoenix's default).
+config :phoenix, :filter_parameters, ["password", "hash", "interact_ref"]
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

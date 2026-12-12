@@ -161,8 +161,17 @@ defmodule Orchestrator.Flow do
 
   @doc "Reads every incoming payment of the obligation's attempts and applies what it shows."
   def refresh(oid) do
-    for a <- Store.read(store(), &Ledger.attempts_of(&1, oid)), a.url != nil do
-      Payments.reconcile_attempt(store(), a.id)
+    for a <- Store.read(store(), &Ledger.attempts_of(&1, oid)) do
+      cond do
+        a.url != nil ->
+          Payments.reconcile_attempt(store(), a.id)
+
+        a.state == :created and a.creation == :unknown ->
+          Payments.resolve_lost_creation(store(), a.id)
+
+        true ->
+          :ok
+      end
     end
 
     Payments.apply_events(store())

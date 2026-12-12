@@ -369,6 +369,33 @@ defmodule Orchestrator.Properties.AttemptsTest do
     stop(w)
   end
 
+  test "P22 through reconciliation: reconciling the collection resolves a lost creation" do
+    w = world(ledger: ledger([{"o1", [25]}, {"o2", [25]}]))
+    exp = DateTime.add(t0(), 3600)
+    :ok = Mock.script_create(w.mock, {:lost, "transport"})
+
+    {:ok, %{state: :created}} =
+      Payments.start_attempt(w.store, "o1", attempt_id: "a1", at: t0(), expires_at: exp)
+
+    :ok = Mock.script_create(w.mock, {:unknown, "unavailable"})
+
+    {:ok, %{state: :created}} =
+      Payments.start_attempt(w.store, "o2", attempt_id: "b1", at: t0(), expires_at: exp)
+
+    :ok = Payments.reconcile_collection(w.store, "c1")
+    l = Store.ledger(w.store)
+
+    assert %{state: :open, url: "https://d6.localhost:26006/incoming-payments/a1"} =
+             l.attempts["a1"]
+
+    assert l.attempts["b1"].state == :created
+
+    :ok = Mock.advance(w.mock, 7200)
+    :ok = Payments.reconcile_collection(w.store, "c1")
+    assert Store.ledger(w.store).attempts["b1"].state == :failed
+    stop(w)
+  end
+
   test "P22 through the mock: a provider that gives no time never fails a lost creation" do
     w = world(ledger: ledger([{"o1", [25]}]), provider_time: false)
     :ok = Mock.script_create(w.mock, {:unknown, "unavailable"})

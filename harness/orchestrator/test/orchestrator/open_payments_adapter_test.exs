@@ -224,6 +224,77 @@ defmodule Orchestrator.OpenPaymentsAdapterTest do
       assert Enum.all?(Fake.log(), &(not String.starts_with?(&1.path, "/gnap/continue")))
     end
 
+    test "a callback with a reference and no hash, or a hash and no reference, is refused", ctx do
+      {:ok, %{"authorisationId" => id, "interactionUrl" => iu}} = authorise(ctx, ctx.url)
+      cb = callback(iu)
+
+      # The contract's schema refuses such a request (both or neither); a browser's `/finish`
+      # query is not checked against it, so the adapter refuses it too.
+      for half <- [Map.delete(cb, "hash"), Map.delete(cb, "interactRef")] do
+        assert {:error, %{"code" => "invalid_input"} = e} =
+                 Provider.call(
+                   {Adapter, ctx.h},
+                   :continue_authorisation,
+                   Map.put(half, "authorisationId", id)
+                 )
+
+        assert_valid(ctx.root, Provider.error("r-half", :continue_authorisation, e))
+      end
+
+      assert Enum.all?(Fake.log(), &(not String.starts_with?(&1.path, "/gnap/continue")))
+    end
+
+    test "re-entry: a second submit of one authorisation makes no second payment", ctx do
+      {:ok, %{"authorisationId" => id, "interactionUrl" => iu}} = authorise(ctx, ctx.url)
+      {:ok, _} = call(ctx, :continue_authorisation, Map.put(callback(iu), "authorisationId", id))
+
+      {:ok, %{"outgoingPayment" => op}} = call(ctx, :submit_payment, %{"authorisationId" => id})
+      # the browser comes back a second time: the callback again, then submit again
+      {:ok, %{"status" => "approved"}} =
+        call(ctx, :continue_authorisation, Map.put(callback(iu), "authorisationId", id))
+
+      assert {:ok, %{"outgoingPayment" => ^op}} =
+               call(ctx, :submit_payment, %{"authorisationId" => id})
+
+      posts = for %{method: :post, path: "/outgoing-payments"} = e <- Fake.log(), do: e
+      assert length(posts) == 1
+    end
+
+    test "concurrent submits of one authorisation make one payment", ctx do
+      {:ok, %{"authorisationId" => id, "interactionUrl" => iu}} = authorise(ctx, ctx.url)
+      {:ok, _} = call(ctx, :continue_authorisation, Map.put(callback(iu), "authorisationId", id))
+
+      results =
+        1..4
+        |> Enum.map(fn _ ->
+          Task.async(fn ->
+            Provider.call({Adapter, ctx.h}, :submit_payment, %{"authorisationId" => id})
+          end)
+        end)
+        |> Enum.map(&Task.await/1)
+
+      assert Enum.count(results, &match?({:ok, _}, &1)) >= 1
+
+      assert Enum.all?(
+               results,
+               &(match?({:ok, _}, &1) or match?({:error, %{"code" => "invalid_input"}}, &1))
+             )
+
+      posts = for %{method: :post, path: "/outgoing-payments"} = e <- Fake.log(), do: e
+      assert length(posts) == 1
+    end
+
+    test "after a refusal that changed nothing, the payer may submit again", ctx do
+      {:ok, %{"authorisationId" => id, "interactionUrl" => iu}} = authorise(ctx, ctx.url)
+      {:ok, _} = call(ctx, :continue_authorisation, Map.put(callback(iu), "authorisationId", id))
+
+      assert {:error, %{"code" => "quote_exceeds_limit"}} =
+               call(ctx, :submit_payment, %{"authorisationId" => id, "maxDebitAmount" => usd(1)})
+
+      assert {:ok, %{"outgoingPayment" => _}} =
+               call(ctx, :submit_payment, %{"authorisationId" => id})
+    end
+
     test "the payer denies, or the consent lapses", ctx do
       for {mode, code} <- [{:denied, "consent_denied"}, {:lapsed, "consent_lapsed"}] do
         Fake.continue_mode(mode)

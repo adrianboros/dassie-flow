@@ -182,6 +182,13 @@ defmodule Orchestrator.Payments do
         a.url != nil,
         do: read_and_apply(server, a.url, a.id)
 
+    # A creation whose outcome was lost holds its obligation in `created` until a list resolves
+    # it (P22); without this no screen ever resolved one.
+    for a <- Map.values(l.attempts),
+        a.collection_id == cid,
+        a.state == :created and a.creation == :unknown,
+        do: resolve_lost_creation(server, a.id)
+
     for w <- Collection.wallets_of_record(c),
         Map.get(c.capabilities, w, %{"list" => "own"})["list"] != "none",
         do: list_and_apply(server, %{"walletAddress" => w})

@@ -746,20 +746,31 @@ defmodule Orchestrator.Provider.OpenPayments do
 
   defp do_continue(h, id, auth, input) do
     ref = input["interactRef"]
+    hash = input["hash"]
 
+    # The contract takes `interactRef` and `hash` together, or neither (a poll). One without the
+    # other is refused: a reference with no hash would otherwise continue the grant unverified.
     verified =
-      if ref do
-        Interaction.verify_hash(input["hash"],
-          client_nonce: auth.nonce,
-          server_nonce: auth.server_nonce,
-          interact_ref: ref,
-          grant_endpoint: auth.grant_endpoint
-        )
-      else
-        :ok
+      cond do
+        ref != nil and hash != nil ->
+          Interaction.verify_hash(hash,
+            client_nonce: auth.nonce,
+            server_nonce: auth.server_nonce,
+            interact_ref: ref,
+            grant_endpoint: auth.grant_endpoint
+          )
+
+        ref == nil and hash == nil ->
+          :ok
+
+        true ->
+          :unpaired
       end
 
     case verified do
+      :unpaired ->
+        err("invalid_input", "the callback carried an interaction reference or a hash alone")
+
       {:error, e} ->
         err(
           "invalid_input",
@@ -832,13 +843,57 @@ defmodule Orchestrator.Provider.OpenPayments do
       %{token: nil} ->
         err("consent_lapsed", "the authorisation has no token yet")
 
-      auth ->
-        with {:ok, _} <- fresh_read(h, auth.receiver),
-             {:ok, quote} <- submit_quote(h, auth),
-             :ok <- within(quote, input["maxDebitAmount"]) do
-          create_outgoing(h, id, auth, quote)
+      _auth ->
+        case claim_submit(h, id) do
+          {:submitted, out} ->
+            # Re-entry (a second callback, a reload): the payment this authorisation already
+            # made, never a second one.
+            {:ok, %{"outgoingPayment" => out}}
+
+          :busy ->
+            err("invalid_input", "a payment for this authorisation is already being submitted")
+
+          {:claimed, auth} ->
+            result =
+              with {:ok, _} <- fresh_read(h, auth.receiver),
+                   {:ok, quote} <- submit_quote(h, auth),
+                   :ok <- within(quote, input["maxDebitAmount"]) do
+                create_outgoing(h, id, auth, quote)
+              end
+
+            settle_submit(h, id, result)
+            result
         end
     end
+  end
+
+  # One submission per authorisation, claimed atomically in the adapter's state: a second caller
+  # gets the payment already made, or is refused while the first is under way.
+  defp claim_submit(h, id) do
+    Agent.get_and_update(h, fn s ->
+      auth = s.auths[id]
+
+      case Map.get(auth, :submit) do
+        {:done, out} -> {{:submitted, out}, s}
+        :running -> {:busy, s}
+        _ -> {{:claimed, auth}, put_in(s.auths[id][:submit], :running)}
+      end
+    end)
+  end
+
+  # Kept after a payment, and after an unknown outcome (contract §6.3: never submit again);
+  # released after a refusal that changed nothing, so the payer may try again.
+  defp settle_submit(h, id, result) do
+    upd(h, fn s ->
+      submit =
+        case result do
+          {:ok, %{"outgoingPayment" => out}} -> {:done, out}
+          {:error, %{"outcome" => "unknown"}} -> :running
+          {:error, _} -> nil
+        end
+
+      put_in(s.auths[id][:submit], submit)
+    end)
   end
 
   # Dassie hands out credentials for one payment only: read the request afresh before quoting.

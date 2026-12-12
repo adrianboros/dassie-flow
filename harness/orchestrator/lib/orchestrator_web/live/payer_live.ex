@@ -66,7 +66,8 @@ defmodule OrchestratorWeb.PayerLive do
           put_flash(socket, :error, "Could not start: #{inspect(other)}")
       end
 
-    {:noreply, load(socket)}
+    # A banner about an earlier return belongs to the attempt that is over.
+    {:noreply, socket |> assign(returned: nil) |> load()}
   end
 
   def handle_event("ask_again", _params, socket) do
@@ -87,6 +88,9 @@ defmodule OrchestratorWeb.PayerLive do
     active = Flow.active_attempt(l, oid)
     attempts = Flow.obligation_attempts(l, oid)
     session = active && Flow.session(active.id)
+    # The latest attempt's diagnostics, active or not: a callback that comes back after its
+    # attempt ended (expired, failed) still has a reason to show.
+    last_session = attempts != [] && Flow.session(hd(attempts).id)
 
     payer =
       (session && session[:payer]) ||
@@ -101,6 +105,7 @@ defmodule OrchestratorWeb.PayerLive do
       active: active,
       attempts: attempts,
       session: session,
+      last_session: last_session || %{},
       payer: payer,
       page: page,
       periphery?: page != nil and page.periphery?
@@ -139,7 +144,7 @@ defmodule OrchestratorWeb.PayerLive do
         collector's confirmation.
       </div>
       <div :if={@returned == "error"} class="flow-err" id="returned-error">
-        The approval could not be used: {error_text(@session)}
+        The approval could not be used: {error_text(@session || @last_session)}
       </div>
 
       <div :if={@view.state == :paid} class="flow-card" id="receipt">
@@ -218,7 +223,11 @@ defmodule OrchestratorWeb.PayerLive do
               </li>
             </ol>
           <% :submitted -> %>
-            <div class="flow-note">
+            <div :if={@session[:outgoing]["state"] == "failed"} class="flow-warn" id="payer-failed">
+              Your wallet reports that this payment failed. Only the collector's wallet decides
+              what arrived; the amount above follows it.
+            </div>
+            <div :if={@session[:outgoing]["state"] != "failed"} class="flow-note">
               Approved and sent from your wallet. Waiting for the collector's wallet to confirm.
             </div>
           <% :authorise_failed -> %>
