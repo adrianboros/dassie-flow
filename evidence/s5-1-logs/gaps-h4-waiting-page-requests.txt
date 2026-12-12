@@ -1,0 +1,7 @@
+# The front door's waiting page in the Claude desktop app's built-in browser pane (Chromium-based),
+# 12 Dec 2026, read with the pane's network and console readers. The page itself loads; every
+# status poll it makes is refused by the browser client before it reaches the network.
+GET https://uq3bwexk….kidgarten.localhost/gnap/interact/7f1deeb4-…/hgdM… -> 200 OK
+GET https://uq3bwexk….kidgarten.localhost/gnap/interact/7f1deeb4-…/hgdM…/state [FAILED: net::ERR_BLOCKED_BY_CLIENT]  (×9 over the approval, before and after the owner approved)
+console: [error] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT
+forwarder-443.log: no connection for the /state polls (they never left the browser)

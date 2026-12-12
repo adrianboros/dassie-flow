@@ -1,0 +1,63 @@
+{
+  "$typeName": "dassie.owner.v1.ListOutgoingPaymentsResponse",
+  "payments": [
+    {
+      "$typeName": "dassie.owner.v1.OutgoingPayment",
+      "id": "f70ab111-0f36-4dc3-980c-361ce74d3e91",
+      "url": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/outgoing-payments/f70ab111-0f36-4dc3-980c-361ce74d3e91",
+      "walletAddress": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp",
+      "ledger": "hub-xrpl-testnet-xrp+xrp",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "receiver": "https://d6.localhost:32006/incoming-payments/f208a265-7a60-45df-82e6-a0c5c58b8758",
+      "debitAmount": "37967218763",
+      "sentAmount": "37658839522",
+      "state": "completed",
+      "failure": "",
+      "client": "https://localhost:4453/client",
+      "quoteUrl": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/quotes/c192f086-70fc-430c-838f-9d409a31312d",
+      "metadataJson": "",
+      "createdAtUnixMs": "1797084443234",
+      "recipientUrl": "",
+      "recipientPointer": "",
+      "fixedDebit": false,
+      "deliveredAmount": "18767198892",
+      "receiveAmount": {
+        "$typeName": "dassie.owner.v1.OpenPaymentsAmount",
+        "value": "18767198892",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "finishedAtUnixMs": "1797084463166"
+    },
+    {
+      "$typeName": "dassie.owner.v1.OutgoingPayment",
+      "id": "97225f0e-0830-4589-bc07-ab79d1111f72",
+      "url": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/outgoing-payments/97225f0e-0830-4589-bc07-ab79d1111f72",
+      "walletAddress": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp",
+      "ledger": "hub-xrpl-testnet-xrp+xrp",
+      "assetCode": "XRP",
+      "assetScale": 9,
+      "receiver": "https://d6.localhost:32006/incoming-payments/f208a265-7a60-45df-82e6-a0c5c58b8758",
+      "debitAmount": "56844458169",
+      "sentAmount": "14100000000",
+      "state": "failed",
+      "failure": "the payment ran out of time: the payment's packets kept failing, some arriving short of its rate",
+      "client": "https://localhost:4453/client",
+      "quoteUrl": "https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/quotes/17197132-a87b-4bf4-818a-9221e4cd120d",
+      "metadataJson": "",
+      "createdAtUnixMs": "1797083789887",
+      "recipientUrl": "",
+      "recipientPointer": "",
+      "fixedDebit": false,
+      "deliveredAmount": "6232801108",
+      "receiveAmount": {
+        "$typeName": "dassie.owner.v1.OpenPaymentsAmount",
+        "value": "25000000000",
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "finishedAtUnixMs": "1797084389890"
+    }
+  ]
+}

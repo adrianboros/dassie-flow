@@ -1,0 +1,30 @@
+quote at 1797083535476 {"id":"47954593-4b37-47ba-b560-5731df4c93a5","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"debitAmount":"404040404041","receiver":"https://d6.localhost:32006/incoming-payments/03fd5d70-3167-4fc7-82b8-dbcbc918b008","expiresAtUnixMs":"1797083835498","receiveAmount":{"value":"400000000000","assetCode":"USD","assetScale":9},"recipient":{"walletAddress":"https://d6.localhost:32006/pay/dsusd","paymentPointer":"$d6.localhost:32006/pay/dsusd","publicName":"d6","assetCode":"USD","assetScale":9,"isOwn":false}}
+sent at 1797083535507 {"id":"fba7d262-0b0d-4b0e-bfbd-119aaee18461","url":"https://d5.localhost:32005/outgoing-payments/fba7d262-0b0d-4b0e-bfbd-119aaee18461","walletAddress":"https://d5.localhost:32005/pay/dsusd","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"receiver":"https://d6.localhost:32006/incoming-payments/03fd5d70-3167-4fc7-82b8-dbcbc918b008","debitAmount":"404040404041","sentAmount":"0","state":"sending","failure":"","client":"","quoteUrl":"https://d5.localhost:32005/quotes/47954593-4b37-47ba-b560-5731df4c93a5","metadataJson":"","createdAtUnixMs":"1797083535506","recipientUrl":"https://d6.localhost:32006/pay/dsusd","recipientPointer":"$d6.localhost:32006/pay/dsusd","fixedDebit":false,"deliveredAmount":"0","receiveAmount":{"value":"400000000000","assetCode":"USD","assetScale":9}}
+  10s: sending sent 13000000000
+  20s: sending sent 32400000000
+  30s: sending sent 51200000000
+  40s: sending sent 69800000000
+  50s: sending sent 88400000000
+  60s: sending sent 107700000000
+  70s: sending sent 126600000000
+  80s: sending sent 146000000000
+  90s: sending sent 164800000000
+  100s: sending sent 183700000000
+  110s: sending sent 203000000000
+  120s: sending sent 222400000000
+  130s: sending sent 241600000000
+  140s: sending sent 260400000000
+  150s: sending sent 279300000000
+  160s: sending sent 298800000000
+  170s: sending sent 318000000000
+  180s: sending sent 337200000000
+  190s: sending sent 356600000000
+  200s: sending sent 375800000000
+  210s: sending sent 394200000000
+ended at 1797083748815 (213339 ms) {"id":"fba7d262-0b0d-4b0e-bfbd-119aaee18461","url":"https://d5.localhost:32005/outgoing-payments/fba7d262-0b0d-4b0e-bfbd-119aaee18461","walletAddress":"https://d5.localhost:32005/pay/dsusd","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"receiver":"https://d6.localhost:32006/incoming-payments/03fd5d70-3167-4fc7-82b8-dbcbc918b008","debitAmount":"404040404041","sentAmount":"400000000000","state":"completed","failure":"","client":"","quoteUrl":"https://d5.localhost:32005/quotes/47954593-4b37-47ba-b560-5731df4c93a5","metadataJson":"","createdAtUnixMs":"1797083535506","recipientUrl":"https://d6.localhost:32006/pay/dsusd","recipientPointer":"$d6.localhost:32006/pay/dsusd","fixedDebit":false,"deliveredAmount":"400000000000","receiveAmount":{"value":"400000000000","assetCode":"USD","assetScale":9},"finishedAtUnixMs":"1797083748730"}
+  Balances     999.99993 XRP
+               99.99479 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 898.79996 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.59997 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 97.39479 USD, in sync

@@ -1,0 +1,10 @@
+## mint 400 DSUSD to d5 rPHJiB5mz3HdVGRM8h3avXCCNRDuK2CPFg 2026-12-12T14:06:53Z
+{"queued":true} http=200
+  Balances     1014.09913 XRP
+               493.761898892 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 912.2995 XRP, in sync
+               xrpl-testnet-dsusd+usd: 400 USD, in sync
+               hub-xrpl-testnet-xrp+xrp: 98.19963 XRP, in sync
+               hub-xrpl-testnet-dsusd+usd: 91.161898892 USD, in sync
+  Hub          hub-xrpl-testnet-xrp: account 5, 97.24963 XRP, in sync; 4 of 4 validators answering
+  Hub          hub-xrpl-testnet-dsusd: account 5, 89.345369 DSUSD, in sync; 4 of 4 validators answering
