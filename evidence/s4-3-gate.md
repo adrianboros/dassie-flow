@@ -20,7 +20,7 @@ Labels: *source* (code or documentation, by path; Dassie paths are relative to i
 | F4 reconcile twice | totals, receipts and states **unchanged** |
 | Review | 9 defects found and fixed (R1–R9; R1, R4 and R5 the ones that matter for money or honesty), 6 more recorded (N1–N6) |
 | Patches | read and checked; the periphery switch is dev-only by construction, and weakens client identity if it were ever used outside dev (below) |
-| Code review | `/code-review high` on the S4.2/S4.2b diff: 10 findings; 7 already fixed by this session, 2 more fixed, 1 escalated (below) |
+| Code review | `/code-review high` on the S4.2/S4.2b diff: 10 findings; 7 already fixed by this session, 3 more fixed, 1 rejected by the owner after escalation (below) |
 | Checks | `mix test` 134 passed on five seeds after the code-review fixes (131 before them); format and warnings-as-errors clean (dev, test); `make check` clean |
 
 ## The code review (`/code-review` at level `high`)
@@ -43,7 +43,7 @@ It does not replace the review below, and the runs did not depend on it.
 | CR7 | A read reports the wallet address the adapter guessed (`wallet_of_url/2`), not the node's; d6 serves two wallet addresses on one resource server | nit | **fixed, new:** the observation takes the node's `walletAddress` first. Test: a second adapter that discovered `/pay/xrp` reads a USD request and reports the USD address (fails without the fix). *Runtime observation:* the node's `walletAddress` strings in this run's record equal the collections' wallets, so the run's matching is unchanged |
 | CR8 | Simulated reminders shown as "sent" | nit | **fixed**: same as R5 |
 | CR9 | A failed late callback shows "no detail" | nit | **fixed**: same as R6 |
-| CR10 | `patches/front-door-consent-csp.patch` carries an AI co-author trailer; `CLAUDE.md`: "No AI co-author trailers" | nit | **escalated** to the owner: the text is the upstream pull request's commit message. Changing it here would make the stored patch differ from what was filed. Same as N5 |
+| CR10 | `patches/front-door-consent-csp.patch` carries an AI co-author trailer; `CLAUDE.md`: "No AI co-author trailers" | nit | **rejected after escalation** (owner decision, 12 Dec): the patch is kept as filed. Its text is the upstream pull request's commit message, and the rule governs this repository's own commits. Same as N5 |
 
 Not in its report but noticed while running it (*source:* `open_payments.ex`): `create_receiving_request`
 crashes on an `expiresAt` that is not RFC 3339 instead of answering `invalid_input`. The orchestrator
