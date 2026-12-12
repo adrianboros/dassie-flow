@@ -1040,7 +1040,7 @@ defmodule Orchestrator.Provider.OpenPayments do
 
         case OutgoingPayment.get(st(h).client, url, access_token: token) do
           {:ok, op} ->
-            out = outgoing(h, op)
+            out = h |> outgoing(op) |> settled_by_receiver(h)
             emit_payment(h, id, auth, out)
             {:ok, %{"outgoingPayment" => out}}
 
@@ -1052,6 +1052,25 @@ defmodule Orchestrator.Provider.OpenPayments do
         err("access_denied", "no token for this authorisation")
     end
   end
+
+  # A Dassie outgoing payment shows no completion over Open Payments: one that delivered its
+  # receive amount ends with `failed: false` and a `sentAmount` below its `debitAmount`, which is
+  # the quote and keeps STREAM's unspent 1 % margin (evidence/s5-1-d4-balanced.md, D4-P: 50.130 of
+  # 50.509 XRP). So a payment that is neither failed nor at its debit asks its receiver: an
+  # incoming payment that reached its amount means this one finished having sent it (contract
+  # §6.4). A receiver this adapter cannot read, or one short of its amount, leaves it `sending`.
+  defp settled_by_receiver(%{"state" => "sending", "sentAmount" => sent} = out, h)
+       when is_map(sent) do
+    with true <- int(sent) > 0,
+         {:ok, %{"observation" => %{"completion" => "reached_amount"}}} <-
+           read_receiving_request(h, %{"url" => out["receiver"]}) do
+      %{out | "state" => "sent"}
+    else
+      _ -> out
+    end
+  end
+
+  defp settled_by_receiver(out, _h), do: out
 
   # --- cancelAuthorisation --------------------------------------------------------------------
 

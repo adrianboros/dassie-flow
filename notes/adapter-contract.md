@@ -345,11 +345,16 @@ these; then there are no payer events, and the attempt is moved only by observat
 
 - **Input:** `url` of the outgoing payment, `authorisationId` (whose token reads it).
 - **Result:** the outgoing payment with `state`: `failed` when the provider reports it failed;
-  `sent` when not failed and `sentAmount` has reached `debitAmount`; otherwise `sending`. A Dassie
-  outgoing payment never debits more than its debit amount and ends only with no packet in flight,
-  so what it reports as sent at the end is final (*source:* `spec/areas/payments.md#outgoing-payments`).
-  How exactly a finished successful Dassie payment presents itself over Open Payments is *untested*;
-  the `sent` rule is an *inference*, and since the state is diagnostic it moves no money.
+  `sent` when not failed and either `sentAmount` has reached `debitAmount`, or something was sent
+  and its receiver (the incoming payment, read with the adapter's own grant for that wallet
+  address) reports it reached its amount; otherwise `sending`. A Dassie outgoing payment never
+  debits more than its debit amount and ends only with no packet in flight, so what it reports as
+  sent at the end is final (*source:* `spec/areas/payments.md#outgoing-payments`).
+  *Runtime observation* (`../evidence/s5-1-d4-balanced.md`, D4-P): a finished, successful Dassie
+  payment reports `failed: false` and a `sentAmount` **below** its `debitAmount` (50.130 of
+  50.509 XRP), since the debit is the quote with STREAM's 1 % margin, and Open Payments carries no
+  completed flag; with the first rule alone it stayed `sending` for ever. Hence the receiver's
+  report. The state is diagnostic and moves no money; `payerOutcome` follows it (§8).
 - **Events:** `payer.paymentChanged`, with `payerOutcome` (§8).
 - **Attempt transitions:** a `definite_failure` permits `open → failed` (§9). Nothing else.
 

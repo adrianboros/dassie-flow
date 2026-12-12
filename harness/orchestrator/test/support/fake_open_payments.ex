@@ -55,6 +55,13 @@ defmodule Orchestrator.Test.FakeOpenPayments do
     end)
   end
 
+  @doc "Mark `value` of an outgoing payment as sent, as the payer's node would report it."
+  def send_money(url, value) do
+    Agent.update(__MODULE__, fn s ->
+      put_in(s.outgoing[url]["sentAmount"]["value"], Integer.to_string(value))
+    end)
+  end
+
   def expire(id), do: Agent.update(__MODULE__, &put_in(&1.incoming[id]["_expired"], true))
 
   @doc "The interaction values the adapter stored for a grant, for building the callback."

@@ -63,6 +63,25 @@ defmodule Orchestrator.OpenPaymentsAdapterTest do
     end
   end
 
+  defp submitted(ctx) do
+    {:ok, %{"authorisationId" => id} = a} = authorise(ctx, ctx.url)
+
+    {:ok, %{"status" => "approved"}} =
+      call(
+        ctx,
+        :continue_authorisation,
+        Map.put(callback(a["interactionUrl"]), "authorisationId", id)
+      )
+
+    {:ok, %{"outgoingPayment" => op}} =
+      call(ctx, :submit_payment, %{
+        "authorisationId" => id,
+        "maxDebitAmount" => usd(49_995_000_000)
+      })
+
+    {id, op}
+  end
+
   defp usd(n), do: %{"value" => to_string(n), "assetCode" => "USD", "assetScale" => 9}
 
   defp create(ctx, value \\ 45_000_000_000) do
@@ -266,6 +285,52 @@ defmodule Orchestrator.OpenPaymentsAdapterTest do
 
       {:ok, %{"outgoingPayment" => ^op}} =
         call(ctx, :read_payment, %{"url" => op["url"], "authorisationId" => id})
+    end
+
+    # Dassie reports a finished payment as not failed, with `sentAmount` below the quoted debit
+    # (the unspent STREAM margin), and no completed flag: the receiver's report decides.
+    test "a payment short of its debit is sent once its receiver reached its amount", ctx do
+      {id, op} = submitted(ctx)
+      read = fn -> call(ctx, :read_payment, %{"url" => op["url"], "authorisationId" => id}) end
+
+      Fake.send_money(op["url"], 45_000_000_000)
+      Fake.receive_money(ctx.url, 44_000_000_000)
+      assert {:ok, %{"outgoingPayment" => %{"state" => "sending"}}} = read.()
+
+      Fake.receive_money(ctx.url, 1_000_000_000)
+
+      assert {:ok, %{"outgoingPayment" => %{"state" => "sent"} = sent}} =
+               Provider.call({Adapter, ctx.h}, :read_payment, %{
+                 "url" => op["url"],
+                 "authorisationId" => id
+               })
+
+      assert sent["sentAmount"]["value"] == "45000000000"
+      assert sent["debitAmount"]["value"] == "45450000000"
+
+      changed =
+        for %{"event" => "payer.paymentChanged", "data" => d} = e <-
+              Provider.drain_events({Adapter, ctx.h}) do
+          assert_valid(ctx.root, e)
+          d
+        end
+
+      assert [%{"payerOutcome" => "sent"}] = changed
+    end
+
+    test "nothing sent yet stays sending, without asking the receiver", ctx do
+      {id, op} = submitted(ctx)
+      Fake.receive_money(ctx.url, 45_000_000_000)
+      before = length(Fake.log())
+
+      assert {:ok, %{"outgoingPayment" => %{"state" => "sending"}}} =
+               call(ctx, :read_payment, %{"url" => op["url"], "authorisationId" => id})
+
+      gets =
+        for %{method: :get, path: "/incoming-payments/" <> _} = e <- Enum.drop(Fake.log(), before),
+            do: e
+
+      assert gets == []
     end
 
     test "a callback hash that does not verify is refused, and the grant is not continued", ctx do
