@@ -203,7 +203,12 @@ door at 34300, dashboard at 34100, harness at 4443.
      `info starting two-nodes`). Check the first `starting` line.
    - The CLI (`node --run cli`) runs `target/debug/dassie` of the checkout; build it there, or copy
      the binary there.
-3. **Port 443.** Check `lsof -nP -iTCP:443 -sTCP:LISTEN`. It must be free for the forwarder. On the
+3. **Port 443.** Check `lsof -nP -iTCP:443 -sTCP:LISTEN`. It must be free for the forwarder. The
+   forwarder is needed for owner-RPC payments from a parent too, not only for the harness: without
+   it d7 answered d10's payment with "the other wallet refused, with 401", and with it the same
+   payment passed (**runtime observation**, `../evidence/s5-4-gate.md`, network C). **Inference:**
+   the receiving node fetches the payer's keys under the front door's name
+   (`../evidence/s5-3-d7.md`). On the
    machine of these runs another project's Docker container has held it before; stopping it is that
    project's owner's call, not this runbook's.
 4. **Start**, in this order, each in its own terminal or in the background:

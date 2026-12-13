@@ -75,3 +75,44 @@ tests (`orchestrator/test/orchestrator/owner_decisions_test.exs` and the propert
 | R5 | Which calendar day is "today" for due dates? | The UTC date. | UTC for UTC times; the wall date of a time given with another offset | `Ledger.utc_date/1`, used by `Ledger.reserve_attempt/4` and `Payments.start_attempt/3`; test "today is the UTC date" |
 | R6 | Is the seven-day upper bound of the lost-creation rule (G1) needed? | It stays as written. | the rule with the bound | unchanged; P22 |
 | R7 | May a split's legs differ in asset? (from `notes/fixtures.md`, "Choices to challenge") | No: they share the collection's asset; a split whose legs differ is refused. | not checked (an observation in another asset was logged and not counted) | `Ledger.open_collection/3`, `Ledger.put_collection/2` (`{:leg_asset_differs, leg}`), a collector's `asset` from `directory.json`; test "a split whose legs' wallets differ in asset" |
+
+## Found in S5.2 (not decided there; the safe behaviour was taken and no rule changed; decisions below, S5.4)
+
+**Q13. A grant made for the whole request, approved after a partial payment (F3).** The wallet's
+consent shows the outstanding remainder, but `quote.create` after `grant.continue` is refused ("the
+receiver does not accept that much", *runtime observation*, `evidence/s5-2-f3.md`). Taken: the
+attempt reports the approval as unusable and offers *Ask my wallet for the rest*, which authorises
+the outstanding amount; nothing is sent. Question: should the adapter quote the outstanding amount
+at submit time (what the consent showed) instead of the amount the grant was made for? That would
+change what an approval authorises, so it is the owner's call.
+
+**Q14. Split screens were missing.** Money rules §5 define legs, and `Ledger` and `Payments` support
+them, but `Flow`, the payer and organiser screens and the seeded demo had no leg. S5.2 added them
+(`?leg=` on `/pay/:oid`, a `d3-split` demo collection, per-leg lines in the organiser); no rule
+changed. Question: should the payer's screen offer "pay both" in one step? Taken: no; legs are paid
+one at a time, as §5 has each leg an independent attempt.
+
+**Q15. A late approval of a leg's expired attempt (D3).** Refused before any quote ("the receiving
+request is expired") with the leg's other state unchanged; the replacement attempt asks the
+whole outstanding amount of the leg. The rules say so already; recorded as a check.
+
+**Q16. The school's wallet and the fixture's asset.** `fixtures` call the collection's wallets XRP;
+on `kidgarten-demo` d6's `/pay/xrp` is reached through the DSUSD hub (d5 converted: `evidence/s5-2-d3.md`,
+F-D3-5). R7 (legs share an asset) is checked against the fixture's declared assets, not against what
+the network does.
+
+**Q17. The payer screen in a leg view lists the whole line's amount.** Cosmetic; the totals
+and the pay button are per leg.
+
+## Decided at the S5.4 gate (13 Dec 2026)
+
+Evidence: `evidence/s5-4-gate.md` (D3 run twice from clean, the leg tests in
+`orchestrator/test/orchestrator_web/live/payer_legs_test.exs`). No money rule was changed.
+
+| # | Decision | Kind | Basis |
+|---|---|---|---|
+| Q13 | **Not decided: to the owner.** Kept as it is: an approval made for the whole request is not used for a remainder; the attempt offers *Ask my wallet for the rest*. The adapter quotes the receive amount the grant was made for (*source:* `orchestrator/lib/orchestrator/provider/open_payments.ex`, `submit_payment`, `"receiveAmount" => auth.receive_amount`), and Dassie refuses a quote above what the request still accepts (*runtime observation*, `evidence/s5-2-f3.md`). Quoting the outstanding amount at submit time would change what an approval authorises: the owner's call. The question as put to the owner is in `evidence/s5-4-gate.md`. | money rule: escalated | source and runtime observation |
+| Q14 | **No "pay both" step.** Legs are paid one at a time, each its own attempt and consent (money rules §5). Dassie's consent covers one payment request (*runtime observation:* the wallet's consent page reads "One payment request at d6.localhost:33006"), so a combined step would still need two approvals in the wallet (*inference*); it would only hide that the legs are separate payments. The leg picker, the leg-scoped flow and the return to the same leg and payer mode are now tested. | screen design, not a rule | runtime observation, tests |
+| Q15 | **Closed: the rules already say so, and it held again.** On both S5.4 networks a late approval of a leg's expired request was refused before any quote ("the receiving request is expired") with the other leg unchanged, and the replacement asked the whole 5.00 still due. | check | runtime observation, twice |
+| Q16 | **Fixture fixed.** `w-school-xrp` reports XRP, so R7 (legs share an asset) is right at the Open Payments level, but the school peers only over the DSUSD hub: an XRP payment to it is converted by d5 (XRP → USD) and again by d6 (USD → XRP from its own XRP book). Seen in both runs' books (d6 `xrpl-testnet-xrp+xrp:expenses/fx` 25 XRP, `hub-xrpl-testnet-dsusd+usd:revenue/fx` 12.5 USD) and in the quotes (school leg 1.0205–1.0255 XRP per XRP, gift leg 1.0101). The fixture's note and `notes/fixtures.md` now say so; no amount or asset changed. | fixture | runtime observation, twice |
+| Q17 | **Fixed.** In a leg view the line shows the leg's share ("Trip seat plus gift (the school part of 30.00 XRP)  25.00 XRP"); tested. | screen | runtime observation, test |

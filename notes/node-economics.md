@@ -154,6 +154,17 @@ node's total value before a 1 % margin is used up (*inference*). *Runtime observ
 (D4-B): d5 held about $1,000 in all, half in each asset; a 25 USD payment (2.5 % of its value)
 moved the rate 0.26 % by its middle and completed.
 
+*Runtime observation* (phase 5 gate, `../evidence/s5-4-gate.md`, the patched demo with d5 balanced
+from the start): 25 USD from d10's XRP to the school's DSUSD paid on two fresh networks (50.130
+XRP, 27 s each); a second 25 USD right after the first paid too, quoted 0.5 % dearer (50.764 XRP
+against 50.509). **A single 50 USD payment failed** both as the first conversion on a fresh
+network (49.40 USD delivered) and after a 25 USD one (48.31 USD delivered): the school's node
+refused the later packets with F99, as their rate fell short of the quote's, and the payer's node
+ended the payment at its 10-minute deadline ("the payment's packets kept failing, some arriving
+short of its rate"). So the inference above holds at its edge: 2.5 % of d5's value per payment
+passes, 5 % does not. **The demo uses at most 25 USD per cross-asset payment** (*inference* from
+these runs; two in a row passed, more were not tried).
+
 ## Exposure to peers
 
 - *Source:* a node's exposure to a peer is the credit it extends, its own hold toward the peer
@@ -196,6 +207,6 @@ moved the rate 0.26 % by its middle and completed.
 
 - A route with a second forwarder, to see fees weigh the draw (needs another scenario).
 - How many 25 USD cross-asset payments a balanced converter carries in a row before its curve
-  outruns the quote's margin again.
+  outruns the quote's margin again (two passed at the phase 5 gate).
 - Money in flight measured exactly, rather than from millisecond times.
 - The XRP Ledger account reserve and real fees on the public testnet (the fake ledger here).
