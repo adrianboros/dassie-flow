@@ -1,0 +1,152 @@
+## d5-1: d8 -> d6 (https://d6.localhost:33006/pay/dsusd) on hub-xrpl-testnet-dsusd+usd, receive 1000000000
+### books before
+== d8 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net    -998799980000  (d 999000000000 c 200020000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net     999000000000  (d 0 c 999000000000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net           -20000  (d 20000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net                0  (d 100000000000 c 100000000000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net                0  (d 100000000000 c 100000000000)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net     -97799980000  (d 98475000000 c 675020000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net      98000000000  (d 0 c 98000000000)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -200000000  (d 200000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net           -20000  (d 20000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net        475000000  (d 475000000 c 950000000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net       -475000000  (d 475000000 c 0)
+== d8 hub hub-xrpl-testnet-dsusd acct 8 conn 1 balance 97324980000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 0 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:475000000] taking [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:475000000]
+== d8 peer settings fee 0 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+== d6 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net    -998799980000  (d 999000000000 c 200020000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net    1024000000000  (d 0 c 1024000000000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fx                                 net     -25000000000  (d 25000000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net           -20000  (d 20000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net     -77687480000  (d 177687480000 c 100000000000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net      77687480000  (d 100000000000 c 177687480000)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net    -105963694000  (d 184329154000 c 78365460000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net      93621803769  (d 77687480000 c 171309283769)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -200000000  (d 200000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:revenue/fx                            net      12500000000  (d 0 c 12500000000)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net         -2980000  (d 2980000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net        519870231  (d 86284283769 c 86804154000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net       -475000000  (d 475000000 c 0)
+== d6 hub hub-xrpl-testnet-dsusd acct 6 conn 1 balance 105288236000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 77687480000 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:475000000] taking [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:675458000]
+== d6 peer settings fee 0 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+== d5 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net   -1068218186000  (d 1168418286000 c 100200100000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net    1068418286000  (d 100000000000 c 1168418286000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net          -100000  (d 100000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net    -322413390000  (d 500000000000 c 177586610000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net     322413390000  (d 177586610000 c 500000000000)
+  hub-xrpl-testnet-xrp+xrp:assets/settlement                       net    -101669309000  (d 308932100000 c 207262791000)
+  hub-xrpl-testnet-xrp+xrp:equity/owner                            net     -71418286000  (d 169418286000 c 98000000000)
+  hub-xrpl-testnet-xrp+xrp:equity/suspense                         net       -400000000  (d 400000000 c 0)
+  hub-xrpl-testnet-xrp+xrp:revenue/fx                              net     173146806251  (d 0 c 173146806251)
+  hub-xrpl-testnet-xrp+xrp:expenses/fees                           net        -12410000  (d 12410000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net     -89131066000  (d 177011610000 c 87880544000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net     175586610000  (d 0 c 175586610000)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -600000000  (d 600000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:expenses/fx                           net     -85809283769  (d 85809283769 c 0)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net         -1390000  (d 1390000 c 0)
+  hub-xrpl-testnet-xrp+xrp:assets/interledger/2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y net        475000000  (d 73457095000 c 73932095000)
+  hub-xrpl-testnet-xrp+xrp:contra/trust/2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y net       -457095000  (d 36957095000 c 36500000000)
+  hub-xrpl-testnet-xrp+xrp:assets/interledger/uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi net        810293749  (d 210121806251 c 210932100000)
+  hub-xrpl-testnet-xrp+xrp:contra/trust/uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi net       -475000000  (d 475000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by net        630587769  (d 171982850000 c 172613437769)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by net       -675458000  (d 86329154000 c 85653696000)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a net        475000000  (d 475000000 c 950000000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a net       -475000000  (d 475000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq net        475000000  (d 475000000 c 950000000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq net       -475000000  (d 475000000 c 0)
+== d5 hub hub-xrpl-testnet-xrp acct 5 conn 1 balance 100384015000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 169423386000 automatic true paying [2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y:457095000,uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi:475000000] taking [2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y:475000000,uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi:810294000]
+== d5 hub hub-xrpl-testnet-dsusd acct 5 conn 1 balance 87706066000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 177586610000 withdrawn 0 automatic true paying [eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by:675458000,zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a:475000000,w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq:475000000] taking [eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by:475000000,zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a:475000000,w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq:475000000]
+== d5 peer settings fee 10000 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+### payment
+quote at 1797193152552 {"id":"cebaa2f7-0b51-4b90-9678-50420ad9daff","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"debitAmount":"1020304051","receiver":"https://d6.localhost:33006/incoming-payments/4ef4c4ee-bb18-449c-95a1-e5bb59694c63","expiresAtUnixMs":"1797193452589","receiveAmount":{"value":"1000000000","assetCode":"USD","assetScale":9},"recipient":{"walletAddress":"https://d6.localhost:33006/pay/dsusd","paymentPointer":"$d6.localhost:33006/pay/dsusd","publicName":"d6","assetCode":"USD","assetScale":9,"isOwn":false}}
+sent at 1797193152599 {"id":"0e08fedc-7445-4869-8c4e-31d68c90aff0","url":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/outgoing-payments/0e08fedc-7445-4869-8c4e-31d68c90aff0","walletAddress":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/pay/dsusd","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"receiver":"https://d6.localhost:33006/incoming-payments/4ef4c4ee-bb18-449c-95a1-e5bb59694c63","debitAmount":"1020304051","sentAmount":"0","state":"sending","failure":"","client":"","quoteUrl":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/quotes/cebaa2f7-0b51-4b90-9678-50420ad9daff","metadataJson":"","createdAtUnixMs":"1797193152598","recipientUrl":"https://d6.localhost:33006/pay/dsusd","recipientPointer":"$d6.localhost:33006/pay/dsusd","fixedDebit":false,"deliveredAmount":"0","receiveAmount":{"value":"1000000000","assetCode":"USD","assetScale":9}}
+ended at 1797193153602 (1050 ms) {"id":"0e08fedc-7445-4869-8c4e-31d68c90aff0","url":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/outgoing-payments/0e08fedc-7445-4869-8c4e-31d68c90aff0","walletAddress":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/pay/dsusd","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"receiver":"https://d6.localhost:33006/incoming-payments/4ef4c4ee-bb18-449c-95a1-e5bb59694c63","debitAmount":"1020304051","sentAmount":"1010101011","state":"completed","failure":"","client":"","quoteUrl":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/quotes/cebaa2f7-0b51-4b90-9678-50420ad9daff","metadataJson":"","createdAtUnixMs":"1797193152598","recipientUrl":"https://d6.localhost:33006/pay/dsusd","recipientPointer":"$d6.localhost:33006/pay/dsusd","fixedDebit":false,"deliveredAmount":"1000000001","receiveAmount":{"value":"1000000000","assetCode":"USD","assetScale":9},"finishedAtUnixMs":"1797193152933"}
+### books after
+== d8 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net    -998799980000  (d 999000000000 c 200020000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net     999000000000  (d 0 c 999000000000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net           -20000  (d 20000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net                0  (d 100000000000 c 100000000000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net                0  (d 100000000000 c 100000000000)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net     -96562460000  (d 98475000000 c 1912540000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net      98000000000  (d 0 c 98000000000)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -200000000  (d 200000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net           -40000  (d 40000 c 0)
+  hub-xrpl-testnet-dsusd+usd:equity/owner/local/pay                net      -1010101011  (d 1010101011 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net        585101011  (d 2612500000 c 3197601011)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net       -812500000  (d 1712500000 c 900000000)
+== d8 hub hub-xrpl-testnet-dsusd acct 8 conn 1 balance 96087460000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 0 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:812500000] taking [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:475000000]
+== d8 peer settings fee 0 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+== d6 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net    -998799980000  (d 999000000000 c 200020000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net    1024000000000  (d 0 c 1024000000000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fx                                 net     -25000000000  (d 25000000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net           -20000  (d 20000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net     -77687480000  (d 177687480000 c 100000000000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net      77687480000  (d 100000000000 c 177687480000)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net    -106614238000  (d 184979718000 c 78365480000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net      94621803770  (d 77687480000 c 172309283770)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -200000000  (d 200000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:revenue/fx                            net      12500000000  (d 0 c 12500000000)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net         -3000000  (d 3000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net        170434230  (d 87284283770 c 87454718000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net       -475000000  (d 475000000 c 0)
+== d6 hub hub-xrpl-testnet-dsusd acct 6 conn 1 balance 106334803000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 77687480000 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:475000000] taking [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:279435000]
+== d6 peer settings fee 0 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+== d5 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net   -1068218186000  (d 1168418286000 c 100200100000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net    1068418286000  (d 100000000000 c 1168418286000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net          -100000  (d 100000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net    -322413390000  (d 500000000000 c 177586610000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net     322413390000  (d 177586610000 c 500000000000)
+  hub-xrpl-testnet-xrp+xrp:assets/settlement                       net    -101669309000  (d 308932100000 c 207262791000)
+  hub-xrpl-testnet-xrp+xrp:equity/owner                            net     -71418286000  (d 169418286000 c 98000000000)
+  hub-xrpl-testnet-xrp+xrp:equity/suspense                         net       -400000000  (d 400000000 c 0)
+  hub-xrpl-testnet-xrp+xrp:revenue/fx                              net     173146806251  (d 0 c 173146806251)
+  hub-xrpl-testnet-xrp+xrp:expenses/fees                           net        -12410000  (d 12410000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net     -89717962000  (d 178249110000 c 88531148000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net     175586610000  (d 0 c 175586610000)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -600000000  (d 600000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:revenue/fees                          net         10101010  (d 0 c 10101010)
+  hub-xrpl-testnet-dsusd+usd:expenses/fx                           net     -85809283769  (d 85809283769 c 0)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net         -1430000  (d 1430000 c 0)
+  hub-xrpl-testnet-xrp+xrp:assets/interledger/2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y net        475000000  (d 73457095000 c 73932095000)
+  hub-xrpl-testnet-xrp+xrp:contra/trust/2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y net       -457095000  (d 36957095000 c 36500000000)
+  hub-xrpl-testnet-xrp+xrp:assets/interledger/uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi net        810293749  (d 210121806251 c 210932100000)
+  hub-xrpl-testnet-xrp+xrp:contra/trust/uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi net       -475000000  (d 475000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by net        584000770  (d 173680001000 c 174264001770)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by net       -279435000  (d 86979718000 c 86700283000)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a net        475000000  (d 475000000 c 950000000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a net       -475000000  (d 475000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq net        702398989  (d 1485101011 c 2187500000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq net       -475000000  (d 475000000 c 0)
+== d5 hub hub-xrpl-testnet-xrp acct 5 conn 1 balance 100384015000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 169423386000 automatic true paying [2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y:457095000,uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi:475000000] taking [2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y:475000000,uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi:810294000]
+== d5 hub hub-xrpl-testnet-dsusd acct 5 conn 1 balance 87955462000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 177586610000 withdrawn 0 automatic true paying [eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by:279435000,zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a:475000000,w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq:475000000] taking [eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by:475000000,zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a:475000000,w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq:812500000]
+== d5 peer settings fee 10000 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+### route (1797193151000..1797193157000)
+3 packets  first-hop in 1001001  last-hop out 990991
+  d8[local:7 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  d5[d8 hub-xrpl-testnet-dsusd+usd -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> local:6 hub-xrpl-testnet-dsusd+usd]  => rejected F99 at d6
+  example amounts: d8 1->1, d5 1->1, d6 1->1
+12 packets  first-hop in 1010101011  last-hop out 1000000001
+  d8[local:7 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  d5[d8 hub-xrpl-testnet-dsusd+usd -> d6 hub-xrpl-testnet-dsusd+usd]  d6[d5 hub-xrpl-testnet-dsusd+usd -> local:6 hub-xrpl-testnet-dsusd+usd]  => fulfilled
+  example amounts: d8 0->0, d5 0->0, d6 0->0
+1 packets  first-hop in 100000000  last-hop out 99000000
+  d8[local:7 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  d5[d8 hub-xrpl-testnet-dsusd+usd -> d6 hub-xrpl-testnet-dsusd+usd]  => rejected T04 at d5
+  example amounts: d8 100000000->100000000, d5 100000000->99000000
+3 packets  first-hop in 1001510152026  last-hop out 0
+  d8[local:7 hub-xrpl-testnet-dsusd+usd -> - ]  => rejected F08 at d8
+  example amounts: d8 1000000000->0
+1 packets  first-hop in 100000000  last-hop out 100000000
+  d8[local:7 hub-xrpl-testnet-dsusd+usd -> d5 hub-xrpl-testnet-dsusd+usd]  => rejected T04 at d8
+  example amounts: d8 100000000->100000000
+3 packets  first-hop in 300000000  last-hop out 0
+  d8[local:7 hub-xrpl-testnet-dsusd+usd -> - ]  => rejected T05 at d8
+  example amounts: d8 100000000->0

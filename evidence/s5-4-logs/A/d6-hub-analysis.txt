@@ -1,0 +1,171 @@
+## hold-fund operations (a settlement is funding the payer's hold toward the payee), XRP hub, amounts in XRP
+time(UTC)      height signer  seq  hold  amount(XRP)  purpose(settle id) 
+20:08:31.135     18    d5    4    1    0.650252  settle:1ee731756b0d7c9e711afc941e2b1111
+20:08:31.238     19   d10    2    4    0.625000  settle:071c56d5a0904881a0c2664d2efff8d1
+20:08:37.793     25   d10    3    4    0.612500  settle:b294b97e18a45c2cac55429f7f599c45
+20:08:37.896     26    d5    8    1    0.625126  settle:c97d0f78b241bc87dbfa9aa5fe443dd1
+20:08:44.753     32   d10    4    4    0.606250  settle:111a6cab45a9a542ba1be155786b9976
+20:08:44.854     33    d5   12    1    0.687311  settle:6472cd7c468d11273a61a3cdaa0e81ef
+20:08:45.064     35   d10    5    4    0.553125  settle:0a33d68e5961eed78022d379cdb85d2b
+20:08:45.371     38    d5   15    1    0.593655  settle:a3e3db1be38a459d0fb78eaf27bcefe0
+20:08:45.609     40   d10    6    4    0.626562  settle:8eae8e43188074625ee0521763ad1f0c
+20:08:45.811     42    d5   18    1    0.596828  settle:2ce99af34aec3de713969d47e87ca303
+20:08:46.015     44   d10    7    4    0.613281  settle:4d5c91ab99069c9644aaf210f20d1507
+20:08:46.135     45    d5   21    1    0.648414  settle:9b2ab576b03c28ae383e536bddcc28ea
+20:08:46.338     47   d10    8    4    0.556641  settle:d422d7fffcc335df0ca0aae7de1f1434
+20:08:46.542     49    d5   24    1    0.624207  settle:9a59955b0ff4dd30e674c14bfb07a7c2
+20:08:46.745     51   d10    9    4    0.628320  settle:21399e9fccb47a042a52d21f8b4f9275
+20:08:46.948     53    d5   27    1    0.712103  settle:1cf02de969ee02dadb79638416d1f5f6
+20:08:47.205     55   d10   10    4    0.564160  settle:2f54803ed266325dde45d992bf4d8f7b
+20:08:47.513     58   d10   11    4    0.582080  settle:00fced166406bd7e418adbad6f8a6bb3
+20:08:47.513     58    d5   30    1    0.656052  settle:6ef67616487e57724ea4b344852684ad
+20:08:47.979     62   d10   12    4    0.591040  settle:01ccc3a0b92ca0f4c892fff1566cab9c
+20:08:47.979     62    d5   33    1    0.678026  settle:3199b39e68c59059ad98241732b5241a
+20:08:48.391     65   d10   13    4    0.545520  settle:ee4c6f13189aeecd929047d8ac3d5af0
+20:08:48.493     66    d5   36    1    0.589013  settle:497d54b44157c1fa9543ab702484570b
+20:08:48.796     68    d5   38    1    0.644506  settle:e79396929b78879730f95b4578b5923e
+20:08:48.897     69   d10   14    4    0.622760  settle:754182b1093caed21bd982213dcf0c48
+20:08:49.209     72   d10   15    4    0.561380  settle:6077392506a664f869f187c430f19106
+20:08:49.309     73    d5   42    1    0.672253  settle:c9c30520b6fa6d33946600cfd6b57093
+20:08:49.748     76   d10   16    4    0.630690  settle:635a2a6bfd1cd6d66c00462e98f05acb
+20:08:49.941     77    d5   45    1    0.686127  settle:da8ec4c884d7619a7b7b4bdc9dee16f2
+20:08:50.144     79   d10   17    4    0.565345  settle:924be6cbc61dd87a78a802de4068b883
+20:08:50.349     81    d5   48    1    0.693063  settle:1e6dfab38cc9cefa5982d0adfdc1ea3d
+20:08:50.609     83   d10   18    4    0.632673  settle:2c2a7519c21911e4bac4510dfc334519
+20:08:50.824     85    d5   51    1    0.596532  settle:d528dad9962cc48db9b70d5b067fc371
+20:08:51.026     87   d10   19    4    0.616336  settle:57b60bf8fba28d4fc097ea79718b27ca
+20:08:51.146     88    d5   54    1    0.698266  settle:ce4cb31fc8c2511e0c45f8e7f4220e47
+20:08:51.351     90   d10   20    4    0.608168  settle:5f34255a75657fd48886f10898527161
+20:08:51.556     92    d5   57    1    0.649133  settle:04526375a2145ce6fb806324817a3cfd
+20:08:51.658     93   d10   21    4    0.554084  settle:d5e19c7b4e64cbea606ed60f9e03d0a5
+20:08:51.971     96   d10   22    4    0.577042  settle:36dc08719f43c7bc7491ff210a3b361e
+20:08:51.971     96    d5   60    1    0.674566  settle:435070310d4ca01e73efc715956144d6
+20:08:52.376    100   d10   23    4    0.538521  settle:ab6c7f68ddbc9804320b305c9bf5f656
+20:08:52.477    101    d5   63    1    0.637283  settle:b9499ff9490fef0cb8b4a9c44c70800d
+20:08:52.890    104   d10   24    4    0.619261  settle:f7b7b0f2f66e393321edee716e02ea95
+20:08:52.990    105    d5   66    1    0.668642  settle:24eeafe1f4a37dc793a1ddb2da989067
+20:08:53.400    107   d10   25    4    0.609630  settle:a14833aa14787c321a77e4f92b8e45aa
+20:08:53.502    108    d5   68    1    0.584321  settle:d36edbbe6a3397a4bfa1ff3a28850fef
+20:08:53.811    110   d10   26    4    0.554815  settle:55ab74c126e941ee79485333e4ae6a67
+20:08:53.912    111    d5   70    1    0.642160  settle:68ae3c8c728e9a4d938a4eb6b00766e4
+20:08:54.216    114   d10   27    4    0.577408  settle:34b5e47f7b94715662607a1bcf7d0ef5
+20:08:54.418    116    d5   73    1    0.671080  settle:2f2eaabf79936c855bf830dd9f0f6f91
+20:08:54.543    117   d10   28    4    0.538704  settle:04e56d09842f5116628dfec66f5b7c01
+20:08:54.955    121    d5   76    1    0.635540  settle:6a776644ac6c11dea31e34230984a553
+20:08:55.171    123   d10   29    4    0.569352  settle:6217c5f67cd0941a626936883c994ed6
+20:08:55.374    125    d5   79    1    0.667770  settle:d08fcbc09d7f88ce4fe6b5bd3dccd893
+20:08:55.579    127   d10   30    4    0.584676  settle:22af58e677cc1deeb4e74d3538c357f9
+20:08:55.822    128   d10   31    4    0.542338  settle:22667f636de19058cd518229c79f8546
+20:08:55.925    129    d5   82    1    0.683885  settle:bc1f3d18e2d9e057973854fd8c65452b
+20:08:56.231    132   d10   32    4    0.571169  settle:1ba23b43b0d7e348e870ae7dfe2c1502
+20:08:56.231    132    d5   85    1    0.691943  settle:c3d59317afd6ae2047d695cd75db41bb
+20:08:56.536    135   d10   33    4    0.585584  settle:b70604953e01f58d37a8b8a7df5c6f11
+20:08:56.536    135    d5   88    1    0.545971  settle:0ede8d6738f25d8f9aaab6e58aaf258f
+20:08:56.841    138   d10   34    4    0.592792  settle:f8f126820b6426c7f080980166d86b17
+20:08:56.841    138    d5   91    1    0.672986  settle:42a649196b7b5ea9085a7d57350d05ff
+20:08:57.149    141   d10   35    4    0.546396  settle:0aa57aed9d969580a516d208ff601d23
+20:08:57.353    143    d5   95    1    0.686493  settle:78cfad9172074d889162d61a451611f8
+20:08:57.558    145   d10   36    4    0.623198  settle:722bd062c77f30b9eeed008a7007226e
+20:08:57.764    147    d5   98    1    0.593246  settle:efcca5c835cee784ebc6c0ffd4b72a7c
+20:08:57.866    148   d10   37    4    0.611599  settle:7e785ed1760d7261e365165c30f7de86
+20:08:58.071    150    d5  101    1    0.646623  settle:df3f8ffbd1fe1b445e0abcb53a83dabe
+20:08:58.172    151   d10   38    4    0.605800  settle:83d88d6c5a04ffaa4d5624c2c7bb1feb
+20:08:58.376    153    d5  104    1    0.673312  settle:e892a661697490ff6b3074b46f94d2c5
+20:08:58.476    154   d10   39    4    0.602900  settle:c1ec79b45a71c6c2a61550e11da4fa55
+20:08:58.782    157    d5  108    1    0.686656  settle:00ccc468822970171c0d8fcc00348610
+20:08:58.782    157   d10   40    4    0.551450  settle:caec77162d3f02c8e7040867e05b8435
+20:08:59.121    160    d5  110    1    0.693328  settle:a78397dab42c21004098c7f5177cc039
+20:08:59.121    160   d10   41    4    0.625725  settle:1626f52c5daa39f3a9c25d86f6d4872f
+20:08:59.531    163   d10   42    4    0.562862  settle:adf033a999219e2a0cc601d5df18b6ed
+20:08:59.735    165    d5  113    1    0.696664  settle:f284aabc06eab018085fb32bad00ace0
+20:09:00.053    168   d10   43    4    0.631431  settle:ade1fa2b73c02a41fb0e459587dd5214
+20:09:00.154    169    d5  116    1    0.648332  settle:8141e3d1264ad1704d4c45f449ab4d8b
+20:09:00.460    172   d10   44    4    0.565716  settle:e3d156f8e0a5dc43908cfd481b6b71ac
+20:09:00.570    173    d5  119    1    0.624166  settle:0e874fe1ea9e077c192cdaef5a7c603e
+20:09:00.957    175   d10   45    4    0.632858  settle:fa34173d959c88d518dec5fa091d832f
+20:09:01.091    176    d5  121    1    0.662083  settle:3f772fe9b55aa2e78efee967a6e73a95
+20:09:01.293    178   d10   46    4    0.566429  settle:c9d6cff1a92eb75827d81a1a5b4c6ceb
+20:09:01.412    179    d5  124    1    0.581041  settle:128181b5f433e52c616d3544b6ce51eb
+20:09:01.616    181   d10   47    4    0.583214  settle:95b096363ca7efeb548fb142fba048ea
+20:09:01.729    182    d5  127    1    0.640521  settle:532746fbe3c8cdfb107cbf041c90d47c
+20:09:01.935    184   d10   48    4    0.591607  settle:68ad15619d715682d92c17c90f4b80a3
+20:09:02.048    185    d5  130    1    0.670260  settle:69d33c8564ac0b14c404ab112c7d2c9e
+20:09:02.251    187   d10   49    4    0.595804  settle:bcf464638fe129427c6e401e5f6ede55
+20:09:02.377    188    d5  133    1    0.635130  settle:3ff7e6f9d7d69ebf15ac81b91d0d1176
+20:09:02.480    189   d10   50    4    0.547902  settle:f33dcbe72ade0cd6e4a3d2b7c81a3b0f
+20:09:02.887    193    d5  136    1    0.667565  settle:ebf69607cd8fedf4a718167c4d5476b1
+20:09:02.887    193   d10   51    4    0.573951  settle:e154e28c1a26c404737498f498fc69b3
+20:09:03.322    197    d5  139    1    0.633783  settle:276b4db8a1bdc7f6114453910654006d
+20:09:03.322    197   d10   52    4    0.636975  settle:2acf3e0fde4296396186a2791124c521
+20:09:03.807    201   d10   53    4    0.568488  settle:c6e7ef2f8d578031abc07075109d8f3a
+20:09:03.910    202    d5  142    1    0.666891  settle:6340c287f7ae925184b11fbac91737ff
+20:09:04.320    204   d10   54    4    0.584244  settle:f5a051da4fa719c60cb28e7eb6899509
+20:09:04.422    205    d5  144    1    0.683446  settle:e228f3d086c869d0ddfa8c2a2b7c9343
+20:09:04.697    207   d10   55    4    0.542122  settle:7d8abd41aeed2e97fbbedd4dea2b52e0
+
+## other operation kinds: count and total (XRP)
+hold-fund  signer d10  n=54   total=31.707878
+hold-fund  signer d5   n=48   total=31.266554
+redeem     signer d5   n=96   total=1464.800000
+redeem     signer d7   n=96   total=1496.000000
+withdraw   signer d7   n=2    total=23.198910
+
+## owner-book <-> hub moves (the node's own deposits and withdrawals), amounts in XRP
+20:08:45.332 d10  stage=started deposit 31.603091 payment=6FE4157076… byOwner=False
+20:08:47.337 d10  stage=done deposit 31.603091 payment=6FE4157076… byOwner=False
+20:08:51.321 d7   stage=started withdrawal 10.499640 payment=0000000000… byOwner=False
+20:08:53.326 d7   stage=done withdrawal 10.499640 payment=0000000000… byOwner=False
+20:09:00.340 d7   stage=started withdrawal 12.699270 payment=0000000000… byOwner=False
+20:09:02.342 d7   stage=done withdrawal 12.699270 payment=0000000000… byOwner=False
+
+## hub account state events (balance, deposited, withdrawn; floor 90, ceiling 110, target 100 XRP)
+20:08:30.753 d10  block  17 balance  97.324980 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:32.803 d10  block  20 balance  96.699970 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:38.957 d10  block  27 balance  96.087460 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:45.096 d10  block  35 balance  94.928065 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:47.145 d10  block  54 balance 124.106312 reserve 2.00 deposited 131.603091 withdrawn 0.000000 ABOVE CEILING
+20:08:49.184 d10  block  71 balance 121.200702 reserve 2.00 deposited 131.603091 withdrawn 0.000000 ABOVE CEILING
+20:08:51.227 d10  block  88 balance 118.194228 reserve 2.00 deposited 131.603091 withdrawn 0.000000 ABOVE CEILING
+20:08:53.269 d10  block 105 balance 115.297102 reserve 2.00 deposited 131.603091 withdrawn 0.000000 ABOVE CEILING
+20:08:55.319 d10  block 124 balance 112.447143 reserve 2.00 deposited 131.603091 withdrawn 0.000000 ABOVE CEILING
+20:08:57.364 d10  block 143 balance 109.024128 reserve 2.00 deposited 131.603091 withdrawn 0.000000 
+20:08:59.409 d10  block 161 balance 105.403396 reserve 2.00 deposited 131.603091 withdrawn 0.000000 
+20:09:01.453 d10  block 179 balance 102.444050 reserve 2.00 deposited 131.603091 withdrawn 0.000000 
+20:09:03.498 d10  block 198 balance  98.914537 reserve 2.00 deposited 131.603091 withdrawn 0.000000 
+20:09:05.542 d10  block 208 balance  97.219653 reserve 2.00 deposited 131.603091 withdrawn 0.000000 
+20:08:30.733 d5   block  17 balance  96.849960 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:32.784 d5   block  20 balance  96.399688 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:34.827 d5   block  22 balance  96.599678 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:36.879 d5   block  24 balance  96.799668 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:38.930 d5   block  27 balance  96.374522 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:40.977 d5   block  29 balance  96.574512 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:43.022 d5   block  31 balance  96.774502 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:45.065 d5   block  34 balance  96.387171 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:47.106 d5   block  54 balance  96.411814 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:49.143 d5   block  71 balance  96.644097 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:51.184 d5   block  88 balance  96.097716 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:53.221 d5   block 105 balance  96.267972 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:55.263 d5   block 123 balance  96.434761 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:57.300 d5   block 142 balance  96.872036 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:59.340 d5   block 161 balance  96.392208 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:09:01.385 d5   block 178 balance  96.860843 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:09:03.414 d5   block 197 balance  96.232383 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:09:05.454 d5   block 208 balance  96.881976 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:30.764 d7   block  17 balance  97.524970 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:32.810 d7   block  20 balance  97.724960 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:34.869 d7   block  22 balance  97.924950 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:36.917 d7   block  24 balance  98.124940 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:38.968 d7   block  27 balance  98.324930 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:41.016 d7   block  29 balance  98.524920 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:43.063 d7   block  31 balance  98.724910 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:45.120 d7   block  35 balance  99.524890 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:47.166 d7   block  54 balance 102.224810 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:49.209 d7   block  71 balance 105.024730 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:51.258 d7   block  88 balance 107.824640 reserve 2.00 deposited 100.000000 withdrawn 0.000000 
+20:08:53.303 d7   block 105 balance 100.124580 reserve 2.00 deposited 100.000000 withdrawn 10.499980 
+20:08:55.342 d7   block 124 balance 103.124500 reserve 2.00 deposited 100.000000 withdrawn 10.499980 
+20:08:57.390 d7   block 143 balance 106.524380 reserve 2.00 deposited 100.000000 withdrawn 10.499980 
+20:08:59.435 d7   block 161 balance 110.024270 reserve 2.00 deposited 100.000000 withdrawn 10.499980 ABOVE CEILING
+20:09:01.481 d7   block 179 balance 100.424570 reserve 2.00 deposited 100.000000 withdrawn 23.199590 
+20:09:03.529 d7   block 198 balance 103.624460 reserve 2.00 deposited 100.000000 withdrawn 23.199590 
+20:09:05.574 d7   block 208 balance 105.624410 reserve 2.00 deposited 100.000000 withdrawn 23.199590 

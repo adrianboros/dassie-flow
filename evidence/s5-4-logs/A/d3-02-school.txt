@@ -1,0 +1,33 @@
+--- school-complete 20:16:38 UTC
+%{
+  state: :open,
+  legs: %{
+    "gift" => %{owed: 5000000000, outstanding: 5000000000, applied: 0},
+    "school" => %{owed: 25000000000, outstanding: 0, applied: 25000000000}
+  },
+  attempts: [
+    %{
+      id: "att-EIAfp2BfV4c",
+      state: :open,
+      url: "8851fd37-831e-4120-a5d1-2c876260656f",
+      leg: "gift",
+      received: 0,
+      requested: 5000000000,
+      expires: "2026-12-13T20:17:59.346172Z"
+    },
+    %{
+      id: "att-hd4xpsywWk0",
+      state: :complete,
+      url: "2ce06c01-edf2-460f-ac19-6917d9f6aefb",
+      leg: "school",
+      received: 25000000000,
+      requested: 25000000000,
+      expires: "2026-12-14T20:15:40.856504Z"
+    }
+  ],
+  owed: 30000000000,
+  outstanding: 5000000000,
+  unmatched: 1,
+  oid: "o-d3-a",
+  applied: 25000000000
+}

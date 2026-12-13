@@ -1,0 +1,79 @@
+20:24:27.476 wallet_address.get           GET   d7/pay/xrp                                                             200 
+20:24:27.520 grant.request(incoming)      POST  d7/gnap                                                                200 
+20:24:27.525 incoming_payment.create      POST  d7/incoming-payments                                                   201 received=0 of 5000000000 completed=false methods=1
+20:24:27.541 wallet_address.get           GET   uq3bwexk…kg/pay/xrp                                                    200 
+20:24:27.554 grant.request(quote)         POST  uq3bwexk…kg/gnap                                                       200 
+20:24:27.576 quote.create(for the limit)  POST  uq3bwexk…kg/quotes                                                     201 debit=5050505051 receive=5000000000
+20:24:27.587 grant.request(outgoing)      POST  uq3bwexk…kg/gnap                                                       200 
+20:24:34.023 wallet_address.get           GET   d6/pay/xrp                                                             200 
+20:24:34.038 grant.request(incoming)      POST  d6/gnap                                                                200 
+20:24:34.041 incoming_payment.create      POST  d6/incoming-payments                                                   201 received=0 of 25000000000 completed=false methods=1
+20:24:34.051 grant.request(quote)         POST  uq3bwexk…kg/gnap                                                       200 
+20:24:34.070 quote.create(for the limit)  POST  uq3bwexk…kg/quotes                                                     201 debit=25512652255 receive=25000000000
+20:24:34.079 grant.request(outgoing)      POST  uq3bwexk…kg/gnap                                                       200 
+20:24:34.214 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:24:34.216 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=0 of 25000000000 completed=false methods=1
+20:24:37.215 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:24:37.217 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=0 of 25000000000 completed=false methods=1
+20:24:58.185 grant.continue               POST  uq3bwexk…kg/gnap/continue/2d42493f…                                    200 
+20:24:58.192 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=0 of 25000000000 completed=false methods=1
+20:24:58.211 quote.create                 POST  uq3bwexk…kg/quotes                                                     201 debit=25512652255 receive=25000000000
+20:24:58.216 outgoing_payment.create      POST  uq3bwexk…kg/outgoing-payments                                          201 debit=25512652255 receive=25000000000
+20:25:01.256 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:25:01.258 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=5640200904 of 25000000000 completed=false methods=1
+20:25:01.260 outgoing_payment.get         GET   uq3bwexk…kg/outgoing-payments/c0ca7346…                                200 debit=25512652255 receive=25000000000
+20:25:01.262 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=5640200904 of 25000000000 completed=false methods=1
+20:25:04.254 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:25:04.256 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=11375949742 of 25000000000 completed=false methods=1
+20:25:04.258 outgoing_payment.get         GET   uq3bwexk…kg/outgoing-payments/c0ca7346…                                200 debit=25512652255 receive=25000000000
+20:25:04.260 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=11375949742 of 25000000000 completed=false methods=1
+20:25:07.251 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:25:07.253 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=16910648638 of 25000000000 completed=false methods=1
+20:25:07.255 outgoing_payment.get         GET   uq3bwexk…kg/outgoing-payments/c0ca7346…                                200 debit=25512652255 receive=25000000000
+20:25:07.256 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=16910648638 of 25000000000 completed=false methods=1
+20:25:10.251 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:25:10.253 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=22639623668 of 25000000000 completed=false methods=1
+20:25:10.255 outgoing_payment.get         GET   uq3bwexk…kg/outgoing-payments/c0ca7346…                                200 debit=25512652255 receive=25000000000
+20:25:10.257 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=22639623668 of 25000000000 completed=false methods=1
+20:25:13.252 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=1
+20:25:13.254 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:25:13.256 outgoing_payment.get         GET   uq3bwexk…kg/outgoing-payments/c0ca7346…                                200 debit=25512652255 receive=25000000000
+20:25:13.258 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:06.037 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:06.042 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:18.104 grant.continue               POST  uq3bwexk…kg/gnap/continue/52869b21…                                    200 
+20:27:18.110 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:31.241 incoming_payment.create      POST  d7/incoming-payments                                                   201 received=0 of 5000000000 completed=false methods=1
+20:27:31.247 wallet_address.get           GET   d5/pay/xrp                                                             200 
+20:27:31.261 grant.request(quote)         POST  d5/gnap                                                                200 
+20:27:31.286 quote.create(for the limit)  POST  d5/quotes                                                              201 debit=5050505051 receive=5000000000
+20:27:31.293 grant.request(outgoing)      POST  d5/gnap                                                                200 
+20:27:31.500 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=0 of 5000000000 completed=false methods=1
+20:27:31.502 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:31.511 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:34.500 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=0 of 5000000000 completed=false methods=1
+20:27:34.502 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:34.504 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:37.499 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=0 of 5000000000 completed=false methods=1
+20:27:37.501 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:37.502 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:40.499 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=0 of 5000000000 completed=false methods=1
+20:27:40.501 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:40.504 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:41.949 grant.continue               POST  d5/gnap/continue/560e88f2…                                             200 
+20:27:41.951 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=0 of 5000000000 completed=false methods=1
+20:27:41.962 quote.create                 POST  d5/quotes                                                              201 debit=5050505051 receive=5000000000
+20:27:41.965 outgoing_payment.create      POST  d5/outgoing-payments                                                   201 debit=5050505051 receive=5000000000
+20:27:43.501 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=2800000000 of 5000000000 completed=false methods=1
+20:27:43.504 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:43.506 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:45.013 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=5000000000 of 5000000000 completed=true methods=0
+20:27:45.015 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:45.017 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:45.019 outgoing_payment.get         GET   d5/outgoing-payments/62e730f4…                                         200 debit=5050505051 receive=5000000000
+20:27:45.023 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=5000000000 of 5000000000 completed=true methods=0
+20:27:46.499 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=5000000000 of 5000000000 completed=true methods=0
+20:27:46.501 incoming_payment.get         GET   d7/incoming-payments/a3b846d2…                                         200 received=0 of 5000000000 completed=false methods=0
+20:27:46.502 incoming_payment.get         GET   d6/incoming-payments/7666d67b…                                         200 received=25000000000 of 25000000000 completed=true methods=0
+20:27:46.504 outgoing_payment.get         GET   d5/outgoing-payments/62e730f4…                                         200 debit=5050505051 receive=5000000000
+20:27:46.505 incoming_payment.get         GET   d7/incoming-payments/7d7b02fd…                                         200 received=5000000000 of 5000000000 completed=true methods=0

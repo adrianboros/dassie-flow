@@ -1,0 +1,33 @@
+--- gift-expired 20:27:06 UTC
+%{
+  state: :open,
+  legs: %{
+    "gift" => %{owed: 5000000000, outstanding: 5000000000, applied: 0},
+    "school" => %{owed: 25000000000, outstanding: 0, applied: 25000000000}
+  },
+  attempts: [
+    %{
+      id: "att-mAB8xle8l4s",
+      state: :expired,
+      url: "a3b846d2-448d-4346-b31c-30493a6bd533",
+      leg: "gift",
+      received: 0,
+      requested: 5000000000,
+      expires: "2026-12-13T20:26:57.407932Z"
+    },
+    %{
+      id: "att-n3Dyc-t2PjE",
+      state: :complete,
+      url: "7666d67b-7d64-4dc1-8384-ae3baa12ac94",
+      leg: "school",
+      received: 25000000000,
+      requested: 25000000000,
+      expires: "2026-12-14T20:24:34.016638Z"
+    }
+  ],
+  owed: 30000000000,
+  outstanding: 5000000000,
+  unmatched: 1,
+  applied: 25000000000,
+  oid: "o-d3-a"
+}
