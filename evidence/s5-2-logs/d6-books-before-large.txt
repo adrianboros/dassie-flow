@@ -1,0 +1,6 @@
+== d10
+== d10 hub hub-xrpl-testnet-xrp acct 7 conn 1 balance 96087460000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 0 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:312500000] taking [5pn3dttbi
+== d5
+== d5 hub hub-xrpl-testnet-xrp acct 5 conn 1 balance 96749754000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 0 automatic true paying [2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y:375126000,uq3bwexkvghmmwsvwi5
+== d7
+== d7 hub hub-xrpl-testnet-xrp acct 6 conn 1 balance 98724910000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 0 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:475000000] taking [5pn3dttbie

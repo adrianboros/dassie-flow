@@ -1,0 +1,25 @@
+### pay 1 start 14:25:36.3N
+ended at 1797085537677 (1052 ms) {"id":"f2ac5e42-ba8f-47f6-9c6c-c7a71ade6938","walletAddress":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp","ledger":"hub-xrpl-testnet-xrp+xrp","assetCode":"XRP","assetScale":9,"receiver":"https://d7.localhost:31007/incoming-payments/9f045115-87d8-453e-850c-2cc3203f
+### pay 2 start 14:25:37.3N
+ended at 1797085538790 (1026 ms) {"id":"49841900-837a-4438-ad84-17ec72d19e7d","walletAddress":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp","ledger":"hub-xrpl-testnet-xrp+xrp","assetCode":"XRP","assetScale":9,"receiver":"https://d7.localhost:31007/incoming-payments/47c06cbe-bad9-4789-bb88-4ac56428
+### pay 3 start 14:25:38.3N
+ended at 1797085539898 (1027 ms) {"id":"62496036-aec8-477a-b7e5-ebabdabbf884","walletAddress":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp","ledger":"hub-xrpl-testnet-xrp+xrp","assetCode":"XRP","assetScale":9,"receiver":"https://d7.localhost:31007/incoming-payments/ada6688c-1130-4bcf-8095-795f09a8
+### pay 4 start 14:25:39.3N
+ended at 1797085541011 (1030 ms) {"id":"d21d54b2-02d3-48c4-aa3b-23d637e46b58","walletAddress":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp","ledger":"hub-xrpl-testnet-xrp+xrp","assetCode":"XRP","assetScale":9,"receiver":"https://d7.localhost:31007/incoming-payments/e2f90ae2-5942-48af-aed8-dc93d004
+### pay 5 start 14:25:41.3N
+ended at 1797085542124 (1029 ms) {"id":"de3095cc-cbae-4bb8-a0be-d0da9322380a","walletAddress":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp","ledger":"hub-xrpl-testnet-xrp+xrp","assetCode":"XRP","assetScale":9,"receiver":"https://d7.localhost:31007/incoming-payments/686f4531-b1e1-40aa-8959-5cb8dd3b
+### pay 6 start 14:25:42.3N
+ended at 1797085543238 (1030 ms) {"id":"963d0835-c97d-49c5-88f0-c73fe723447b","walletAddress":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp","ledger":"hub-xrpl-testnet-xrp+xrp","assetCode":"XRP","assetScale":9,"receiver":"https://d7.localhost:31007/incoming-payments/073bdfb2-5ddd-4cb7-a894-f6184608
+pay 7 at 14:26:01 UTC, network log lines     3205..    3293: "sentAmount":"100000000","state":"completed"
+pay 8 at 14:26:02 UTC, network log lines     3293..    3392: "sentAmount":"100000000","state":"completed"
+pay 9 at 14:26:03 UTC, network log lines     3392..    3460: "sentAmount":"100000000","state":"completed"
+pay 10 at 14:26:04 UTC, network log lines     3460..    3545: "sentAmount":"100000000","state":"completed"
+pay 11 at 14:26:05 UTC, network log lines     3545..    3613: "sentAmount":"100000000","state":"completed"
+pay 12 at 14:26:06 UTC, network log lines     3613..    3684: "sentAmount":"100000000","state":"completed"
+pay 13 at 14:26:08 UTC, network log lines     3684..    3758: "sentAmount":"100000000","state":"completed"
+pay 14 at 14:26:09 UTC, network log lines     3758..    3828: "sentAmount":"100000000","state":"completed"
+large payment 30 XRP d10->d7 start 14:26:23 UTC, network log line     4226
+  10s: sending sent 16700000000
+ended at 1797085602410 (19062 ms)
+"sentAmount":"30000000000","state":"completed"
+log lines     4226..    7675 end 14:26:42

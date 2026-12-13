@@ -1,0 +1,14 @@
+--- start 14:17:29 UTC
+%{
+  state: :open,
+  legs: %{
+    "gift" => %{owed: 5000000000, outstanding: 5000000000, applied: 0},
+    "school" => %{owed: 25000000000, outstanding: 25000000000, applied: 0}
+  },
+  attempts: [],
+  owed: 30000000000,
+  outstanding: 30000000000,
+  unmatched: 0,
+  oid: "o-d3-a",
+  applied: 0
+}

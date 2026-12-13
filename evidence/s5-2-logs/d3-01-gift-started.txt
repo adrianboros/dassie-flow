@@ -1,0 +1,24 @@
+--- after-gift-start 14:17:32 UTC
+%{
+  state: :open,
+  legs: %{
+    "gift" => %{owed: 5000000000, outstanding: 5000000000, applied: 0},
+    "school" => %{owed: 25000000000, outstanding: 25000000000, applied: 0}
+  },
+  attempts: [
+    %{
+      id: "att-p3X7ZtrPJis",
+      state: :open,
+      url: "f941ec56-6b13-4bc2-a8b8-5dbe75a6de6a",
+      leg: "gift",
+      received: 0,
+      requested: 5000000000,
+      expires: "2026-12-12T14:20:02.468911Z"
+    }
+  ],
+  owed: 30000000000,
+  outstanding: 30000000000,
+  unmatched: 0,
+  oid: "o-d3-a",
+  applied: 0
+}

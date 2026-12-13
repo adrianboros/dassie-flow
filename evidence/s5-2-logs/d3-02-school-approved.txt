@@ -1,0 +1,33 @@
+--- after-school-approval 14:18:19 UTC
+%{
+  state: :open,
+  legs: %{
+    "gift" => %{owed: 5000000000, outstanding: 5000000000, applied: 0},
+    "school" => %{owed: 25000000000, outstanding: 0, applied: 25000000000}
+  },
+  attempts: [
+    %{
+      id: "att-p3X7ZtrPJis",
+      state: :open,
+      url: "f941ec56-6b13-4bc2-a8b8-5dbe75a6de6a",
+      leg: "gift",
+      received: 0,
+      requested: 5000000000,
+      expires: "2026-12-12T14:20:02.468911Z"
+    },
+    %{
+      id: "att-VDIZnfulWd0",
+      state: :complete,
+      url: "ccde78b3-4c76-4f1e-af7b-a4efff0dec29",
+      leg: "school",
+      received: 25000000000,
+      requested: 25000000000,
+      expires: "2026-12-13T14:17:39.616527Z"
+    }
+  ],
+  owed: 30000000000,
+  outstanding: 5000000000,
+  unmatched: 1,
+  oid: "o-d3-a",
+  applied: 25000000000
+}

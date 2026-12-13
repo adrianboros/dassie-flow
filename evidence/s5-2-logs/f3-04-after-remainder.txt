@@ -1,0 +1,23 @@
+--- f3-3-after-remainder 14:23:39 UTC
+%{
+  state: :open,
+  legs: %{
+    nil: %{owed: 10000000000, outstanding: 6000000000, applied: 4000000000}
+  },
+  attempts: [
+    %{
+      id: "att--UVjhgTtPGQ",
+      state: :receiving,
+      url: "bd3c0e5f-3f1f-4176-81fd-c3d871abd6e8",
+      leg: nil,
+      received: 4000000000,
+      requested: 10000000000,
+      expires: "2026-12-13T14:22:59.213751Z"
+    }
+  ],
+  owed: 10000000000,
+  outstanding: 6000000000,
+  unmatched: 3,
+  oid: "o-d1-direct",
+  applied: 4000000000
+}

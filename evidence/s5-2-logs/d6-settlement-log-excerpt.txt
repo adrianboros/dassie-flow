@@ -1,0 +1,32 @@
+[d10]  INFO dassie::payment: outgoing payment created id=d21d54b2-02d3-48c4-aa3b-23d637e46b58 debit=101010102
+[d10] DEBUG dassie::payment: outgoing payment sending id=d21d54b2-02d3-48c4-aa3b-23d637e46b58 left=101010102 at=1797085540009
+[d10] DEBUG dassie::peer: peer request kind=MethodPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d5] DEBUG dassie::peer: peer request kind=MethodPacket to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+[d10]  INFO dassie::settlement: settling node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa amount=625000000 id=dc2d28b380ea42b9148ef5c72e7fc3e4
+[d5] DEBUG dassie::peer: peer request kind=SettlementRequest to=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi status=Ok(200)
+[d5]  INFO dassie::settlement: settling node=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y amount=650252000 id=da032031ce71b19559bbfaa552476888
+[d7] DEBUG dassie::peer: peer request kind=SettlementRequest to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d5] DEBUG dassie::settlement: the peer answered our request to settle peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi settling=625000000
+[d7] DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=650252000
+[d7] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=815320821 bytes=88
+[d5] DEBUG dassie::peer: peer request kind=InterledgerPacket to=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi status=Ok(200)
+[d10] DEBUG dassie::payment: outgoing payment sending id=ae6aad99-813e-4657-902d-871e637329b9 left=101010102 at=1797085564856
+[d10] DEBUG dassie::peer: peer request kind=MethodPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d10]  INFO dassie::settlement: settling node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa amount=612500000 id=5e06f2f71fbbd04a381a7b56b7d18c7d
+[d5] DEBUG dassie::peer: peer request kind=SettlementRequest to=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi status=Ok(200)
+[d5] DEBUG dassie::peer: peer request kind=MethodPacket to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+[d5] DEBUG dassie::settlement: the peer answered our request to settle peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi settling=612500000
+[d7] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=815320857 bytes=88
+[d5] DEBUG dassie::peer: peer request kind=InterledgerPacket to=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi status=Ok(200)
+[d5] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi request_id=377552460 bytes=88
+[d10] DEBUG dassie::peer: peer request kind=MethodPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::payment: incoming payment completed id=6b617ce0-1615-4dfd-9302-e01ccefc8066
+[d5] DEBUG dassie::peer: peer request kind=MethodPacket to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+[d5]  INFO dassie::settlement: settling node=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y amount=649874000 id=1d86b44c965591d032b5255acf503777
+[d7] DEBUG dassie::peer: peer request kind=SettlementRequest to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=649874000
+[d10]  INFO dassie::payment: outgoing payment finished id=ae6aad99-813e-4657-902d-871e637329b9 state="completed" sent=100000000 failure=None
+[d7] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=815320858 bytes=88
