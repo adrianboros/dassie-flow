@@ -11,6 +11,9 @@ over Open Payments, and records what happened for the evidence and the network v
 - The `s2-1-…`, `s2-2-…`, `s3-1-…` and `s3-2-…` folders hold helpers of earlier network runs.
 - [`s5-1-books/`](s5-1-books/): read a dev node's books, hub accounts and packet links, set its fee
   and spread, and pay as its owner, over the owner RPC (used for D4, D5 and F5).
+- [`s5-2-tools/`](s5-2-tools/): record hub events and XRP Ledger transactions, reduce them to
+  settlement and hub-move tables, and snapshot an obligation's legs in the running harness (used for
+  D3, F3 and D6).
 - [`s5-3-front-door/`](s5-3-front-door/): resolve wallet addresses under a dev front door with the
   Open Payments SDK, check each answer's node signature with an independent verifier, and a
   stand-in dishonest front door (used for D7).
