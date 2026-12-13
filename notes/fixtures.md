@@ -52,7 +52,7 @@ address's host to appear in that note.
 | Id | Address | Label |
 |---|---|---|
 | `w-school-dsusd` | `https://d6.localhost:26006/pay/dsusd` (USD, scale 9) | runtime observation |
-| `w-school-xrp` | `https://d6.localhost:26006/pay/xrp` | runtime observation |
+| `w-school-xrp` | `https://d6.localhost:26006/pay/xrp` (reports XRP; reached over the DSUSD hub, so d5 and d6 each convert: `../evidence/s5-4-gate.md`, Q16) | runtime observation |
 | `w-assoc-xrp` | `https://d7.localhost:26007/pay/xrp` | runtime observation |
 | `w-p1-xrp` | Parent 1 (d8) `/pay/xrp` under `kidgarten.localhost` | runtime observation |
 | `w-p3-xrp` | Parent 3 (d10) `/pay/xrp` under `kidgarten.localhost` | runtime observation |

@@ -40,7 +40,7 @@
       "assetScale": 9,
       "label": "runtime observation",
       "evidence": "notes/demo-network.md#wallet-addresses",
-      "note": "The school node's XRP address (answered 200); its incoming payments book on its XRP owner book."
+      "note": "The school node's XRP address (answered 200); its incoming payments book on its XRP owner book. The school peers only over the DSUSD hub, so a payment in XRP to this address is converted twice: by d5 (XRP to USD) and by d6 (USD back to XRP, paid from its own XRP book); it costs about 2 % more than one to the association's XRP address (evidence/s5-4-gate.md, Q16). The address reports XRP, so a split's legs still share one asset."
     },
     {
       "id": "w-assoc-xrp",
