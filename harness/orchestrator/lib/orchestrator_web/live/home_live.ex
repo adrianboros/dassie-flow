@@ -9,7 +9,8 @@ defmodule OrchestratorWeb.HomeLive do
   @titles %{
     "d1-direct" => {"D1", "Direct payment, parent to association"},
     "trip" => {"D2", "School trip, family payments"},
-    "d10-fundraiser" => {"D10", "Fundraiser with a target"}
+    "d10-fundraiser" => {"D10", "Fundraiser with a target"},
+    "d3-split" => {"D3", "Split expense: school and association"}
   }
 
   def mount(_params, _session, socket) do
@@ -50,7 +51,7 @@ defmodule OrchestratorWeb.HomeLive do
           <.chip tone={:info}>{card.code}</.chip>
         </div>
         <p class="flow-sub">
-          {card.collection.purpose} · collector {host_of(card.collection.collector.wallet_address)}
+          {card.collection.purpose} · collector {collectors(card.collection)}
         </p>
         <div class="flow-stats">
           <.stat label="Received" value={money(card.totals.received, card.collection.asset.code)} />

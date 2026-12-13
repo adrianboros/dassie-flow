@@ -88,6 +88,12 @@ defmodule OrchestratorWeb.UI do
     """
   end
 
+  @doc "Where a collection's money goes: its collector's host, or each leg's host in a split."
+  def collectors(%{legs: legs}) when is_list(legs),
+    do: Enum.map_join(legs, " and ", &"#{&1.id} at #{host_of(&1.collector.wallet_address)}")
+
+  def collectors(%{collector: c}), do: host_of(c.wallet_address)
+
   def host_of(url),
     do:
       url |> URI.parse() |> then(&"#{&1.host}#{if &1.port not in [nil, 443], do: ":#{&1.port}"}")

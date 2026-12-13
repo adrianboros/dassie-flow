@@ -31,13 +31,14 @@ defmodule OrchestratorWeb.PayerLive do
        oid: oid,
        page_title: "Pay",
        returned: params["returned"],
+       leg: params["leg"],
        payer_mode: if(params["payer"] == "core", do: :core, else: :parent)
      )
      |> load()}
   end
 
   def handle_params(params, _uri, socket),
-    do: {:noreply, assign(socket, returned: params["returned"])}
+    do: {:noreply, socket |> assign(returned: params["returned"], leg: params["leg"]) |> load()}
 
   def handle_info(:tick, socket) do
     if socket.assigns.active do
@@ -52,7 +53,10 @@ defmodule OrchestratorWeb.PayerLive do
 
   def handle_event("pay", _params, socket) do
     socket =
-      case Flow.start_payment(socket.assigns.oid, payer: payer_for(socket.assigns)) do
+      case Flow.start_payment(socket.assigns.oid,
+             payer: payer_for(socket.assigns),
+             leg: socket.assigns.leg
+           ) do
         {:ok, _aid} ->
           put_flash(socket, :info, "Payment started. Approve it in your wallet.")
 
@@ -73,10 +77,18 @@ defmodule OrchestratorWeb.PayerLive do
   # Again after an error, or for what is still due after a failed payment, a refused or lapsed
   # consent or a callback that could not be used: on the same attempt and request, for what the
   # request still expects once the collector's wallet has been read.
+  # The attempt is read again after the refresh: one that has just completed, expired or failed
+  # is not asked about again, and neither is one whose request expects nothing more.
   def handle_event("ask_again", _params, socket) do
     if a = socket.assigns.active do
       Flow.refresh(socket.assigns.oid)
-      Flow.authorise(a.id, payer: payer_for(socket.assigns))
+      l = Flow.ledger()
+
+      with %{id: id} = now <- Flow.active_attempt(l, socket.assigns.oid, socket.assigns.leg),
+           true <- id == a.id,
+           true <- now.requested - received_on(l, now) > 0 do
+        Flow.authorise(a.id, payer: payer_for(socket.assigns))
+      end
     end
 
     {:noreply, socket |> assign(returned: nil) |> load()}
@@ -92,8 +104,9 @@ defmodule OrchestratorWeb.PayerLive do
     l = Flow.ledger()
     o = Map.fetch!(l.obligations, oid)
     c = Map.fetch!(l.collections, o.collection_id)
-    active = Flow.active_attempt(l, oid)
-    attempts = Flow.obligation_attempts(l, oid)
+    leg = known_leg(c, socket.assigns.leg)
+    active = Flow.active_attempt(l, oid, leg)
+    attempts = l |> Flow.obligation_attempts(oid) |> Enum.filter(&(&1.leg == leg))
     session = active && Flow.session(active.id)
     # The latest attempt's diagnostics, active or not: a callback that comes back after its
     # attempt ended (expired, failed) still has a reason to show.
@@ -106,9 +119,12 @@ defmodule OrchestratorWeb.PayerLive do
     page = payer && Demo.wallet_page(payer)
 
     assign(socket,
+      leg: leg,
       o: o,
       c: c,
-      view: Totals.view(l, oid, :guardian),
+      view: leg_view(Totals.view(l, oid, :guardian), leg),
+      all_legs: c.legs != nil && Totals.view(l, oid, :guardian).legs,
+      collector: Orchestrator.Domain.Collection.collector(c, leg),
       active: active,
       attempts: attempts,
       session: session,
@@ -137,14 +153,46 @@ defmodule OrchestratorWeb.PayerLive do
         </p>
         <div class="flow-list">
           <div :for={l <- @o.lines} class="flow-row flow-item">
-            <span>{l.label}</span><span>{money(l.amount, @c.asset.code)}</span>
+            <span>
+              {l.label}{if @leg, do: " (the #{@leg} part of #{money(l.amount, @c.asset.code)})"}
+            </span>
+            <span>
+              {money(
+                if(@leg,
+                  do: Orchestrator.Domain.ContributionObligation.line_amount(l, @leg),
+                  else: l.amount
+                ),
+                @c.asset.code
+              )}
+            </span>
           </div>
         </div>
         <p class="flow-sub">
-          To {@c.collector.id} at {host_of(@c.collector.wallet_address)}. You pay from {if @payer,
+          <span :if={@collector}>
+            To {@collector.id} at {host_of(@collector.wallet_address)}{if @leg,
+              do: " (the #{@leg} part)"}.
+          </span>
+          You pay from {if @payer,
             do: host_of(@payer),
             else: "—"}, in your own wallet.
         </p>
+      </div>
+
+      <div :if={@all_legs} class="flow-card" id="legs">
+        <h2>Two receivers, paid one at a time</h2>
+        <p class="flow-sub">
+          Each part is its own payment to its own wallet. One can be paid, or fail, without the
+          other.
+        </p>
+        <div :for={{id, lv} <- Enum.sort(@all_legs)} class="flow-row flow-item" id={"leg-#{id}"}>
+          <span>
+            {id}: {money(lv.applied, @c.asset.code)} of {money(lv.owed, @c.asset.code)}
+          </span>
+          <a :if={@leg != id} class="flow-btn flow-btn-quiet" href={pay_path(@oid, id, @payer_mode)}>
+            {if lv.outstanding == 0, do: "View", else: "Pay"} the {id} part
+          </a>
+          <strong :if={@leg == id}>selected</strong>
+        </div>
       </div>
 
       <div :if={@returned == "ok"} class="flow-note" id="returned-ok">
@@ -162,8 +210,14 @@ defmodule OrchestratorWeb.PayerLive do
         </p>
       </div>
 
-      <div :if={@view.state != :paid and @active == nil and @payer} class="flow-card">
-        <.mode_switch oid={@oid} mode={@payer_mode} />
+      <div
+        :if={
+          @view.state != :paid and @active == nil and @payer != nil and
+            (@leg != nil or @all_legs == false)
+        }
+        class="flow-card"
+      >
+        <.mode_switch oid={@oid} mode={@payer_mode} leg={@leg} />
         <button class="flow-btn" phx-click="pay" id="pay">
           Review and pay {money(@view.outstanding, @c.asset.code)}
         </button>
@@ -259,7 +313,7 @@ defmodule OrchestratorWeb.PayerLive do
             </div>
           <% :authorise_failed -> %>
             <div class="flow-err">Your wallet did not take the request: {error_text(@session)}</div>
-            <.mode_switch oid={@oid} mode={@payer_mode} />
+            <.mode_switch oid={@oid} mode={@payer_mode} leg={@leg} />
             <button class="flow-btn" phx-click="ask_again">Ask my wallet again</button>
           <% _ -> %>
             <div class="flow-warn">{error_text(@session)}</div>
@@ -306,19 +360,61 @@ defmodule OrchestratorWeb.PayerLive do
 
   attr :oid, :string, required: true
   attr :mode, :atom, required: true
+  attr :leg, :string, default: nil
 
   defp mode_switch(assigns) do
     ~H"""
     <div class="flow-row">
       <span class="flow-sub">Pay from</span>
       <span>
-        <a :if={@mode == :core} href={"/pay/#{@oid}"} id="mode-parent">parent's own node</a>
+        <a :if={@mode == :core} href={pay_path(@oid, @leg, :parent)} id="mode-parent">parent's own node</a>
         <strong :if={@mode == :parent}>parent's own node</strong>
-        · <a :if={@mode == :parent} href={"/pay/#{@oid}?payer=core"} id="mode-core">Kidgarten node</a>
+        ·
+        <a :if={@mode == :parent} href={pay_path(@oid, @leg, :core)} id="mode-core">Kidgarten node</a>
         <strong :if={@mode == :core}>Kidgarten node</strong>
       </span>
     </div>
     """
+  end
+
+  # In a split the screen shows one leg at a time: that leg's own amounts and state (a decision of
+  # this screen; the rules compute them per leg, `money-rules.md` §5).
+  defp leg_view(view, nil), do: view
+
+  defp leg_view(view, leg) do
+    lv = Map.fetch!(view.legs, leg)
+
+    %{
+      view
+      | owed: lv.owed,
+        applied: lv.applied,
+        received: lv.applied,
+        outstanding: lv.outstanding,
+        state: if(lv.outstanding == 0, do: :paid, else: :open)
+    }
+  end
+
+  # A leg the collection has, or nil: a split's screen without a leg shows the picker, and a leg
+  # that a link or a hand-typed URL names wrongly is dropped rather than failing the page.
+  defp known_leg(c, leg) when is_binary(leg) do
+    if leg in Orchestrator.Domain.Collection.leg_ids(c), do: leg
+  end
+
+  defp known_leg(_c, _leg), do: nil
+
+  defp received_on(l, a), do: (Map.get(l.receipts, a.url) || %{amount: 0}).amount
+
+  @doc """
+  The payer screen's path for an obligation, keeping the leg (in a split) and the payer mode, so
+  that switching one does not drop the other.
+  """
+  def pay_path(oid, leg, mode, extra \\ []) do
+    query =
+      extra ++
+        if(leg, do: [{"leg", leg}], else: []) ++
+        if(mode == :core, do: [{"payer", "core"}], else: [])
+
+    if query == [], do: "/pay/#{oid}", else: "/pay/#{oid}?" <> URI.encode_query(query)
   end
 
   defp payer_for(%{oid: oid, payer_mode: :core}), do: Demo.core_payer_wallet(oid)

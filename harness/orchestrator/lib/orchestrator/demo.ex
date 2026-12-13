@@ -10,7 +10,7 @@ defmodule Orchestrator.Demo do
   - The fixtures name the demo network at port offset 21000 (`notes/demo-network.md`); a run uses
     another offset, so the wallet addresses are rewritten **in memory** to the run's ports. The
     fixture files are read and never written (`Orchestrator.Fixtures`).
-  - Three collections are seeded: `d1-direct` (D1), `trip` (D2) and `d10-fundraiser` (D10).
+  - Four collections are seeded: `d1-direct` (D1), `trip` (D2), `d10-fundraiser` (D10) and `d3-split` (D3, two legs).
   - The payer of an obligation is the live wallet the fixture names for it; an obligation with no
     live payer cannot be paid from the screens.
   - "Today" for due dates is `:today` (default: the UTC date now). A reminder goes only to an
@@ -22,7 +22,7 @@ defmodule Orchestrator.Demo do
   alias Orchestrator.Fixtures
   alias Orchestrator.Provider.OpenPayments, as: Adapter
 
-  @collections ["d1-direct", "trip", "d10-fundraiser"]
+  @collections ["d1-direct", "trip", "d10-fundraiser", "d3-split"]
   @store Orchestrator.Store
   @adapter Orchestrator.Provider.OpenPayments.Server
 
@@ -48,16 +48,12 @@ defmodule Orchestrator.Demo do
     {:ok, key} =
       Elixir.OpenPayments.Key.from_file(Keyword.fetch!(cfg, :key_file), "dassie-flow-harness")
 
-    set = fixtures(cfg)
-    :persistent_term.put({__MODULE__, :payers}, payers(set))
-    :persistent_term.put({__MODULE__, :set}, set)
+    ledger = install(cfg)
 
     :persistent_term.put(
       {__MODULE__, :jwk},
       key |> Elixir.OpenPayments.Key.public_jwk() |> Elixir.OpenPayments.Types.JWK.to_map()
     )
-
-    ledger = Fixtures.seed(Ledger.new(), set, @collections)
 
     [
       %{
@@ -69,6 +65,18 @@ defmodule Orchestrator.Demo do
       Orchestrator.Flow.sessions_child(),
       {Orchestrator.Store, name: @store, ledger: ledger, provider: {Adapter, @adapter}}
     ]
+  end
+
+  @doc """
+  Loads the fixtures with this run's wallet addresses, records the live payers and the set for
+  the screens, and returns the seeded ledger. `children/0` uses it; screen tests call it with a
+  mock provider in place of the adapter.
+  """
+  def install(cfg \\ config()) do
+    set = fixtures(cfg)
+    :persistent_term.put({__MODULE__, :payers}, payers(set))
+    :persistent_term.put({__MODULE__, :set}, set)
+    Fixtures.seed(Ledger.new(), set, @collections)
   end
 
   def jwk, do: :persistent_term.get({__MODULE__, :jwk})

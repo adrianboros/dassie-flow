@@ -190,8 +190,9 @@ message channel.
 
 `ORCH_STATE` holds `client-ed25519.pem`, `cert.pem` and `key.pem`; `ORCH_PORT` (default 4443) is
 the harness's HTTPS port; `ORCH_TODAY` sets the day reminders are judged on (a *design choice* for
-runs, the trip being due 16 Dec). The seeded collections are `d1-direct`, `trip` and
-`d10-fundraiser`; the wallet addresses of the fixtures are rewritten in memory to the run's ports.
+runs, the trip being due 16 Dec). The seeded collections are `d1-direct`, `trip`,
+`d10-fundraiser` and `d3-split` (one expense split between school and association, paid one leg at a
+time from `/pay/:oid?leg=school` and `?leg=gift`); the wallet addresses of the fixtures are rewritten in memory to the run's ports.
 
 ## The fixtures
 

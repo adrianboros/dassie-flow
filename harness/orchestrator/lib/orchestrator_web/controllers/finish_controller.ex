@@ -15,17 +15,31 @@ defmodule OrchestratorWeb.FinishController do
         {:error, _reason, aid} -> {"error", aid}
       end
 
-    oid =
-      aid &&
-        Store.read(Orchestrator.Demo.store(), fn l ->
-          l.attempts[aid] && l.attempts[aid].obligation_id
-        end)
+    # The obligation and, in a split, the leg the attempt belongs to: the screen shows one leg.
+    {oid, leg} =
+      (aid &&
+         Store.read(Orchestrator.Demo.store(), fn l ->
+           a = l.attempts[aid]
+           a && {a.obligation_id, a.leg}
+         end)) || {nil, nil}
 
     if oid,
-      do: redirect(conn, to: "/pay/#{oid}?returned=#{result}"),
+      do:
+        redirect(conn,
+          to: OrchestratorWeb.PayerLive.pay_path(oid, leg, mode(aid, oid), [{"returned", result}])
+        ),
       else:
         conn
         |> put_status(404)
         |> text("This approval does not belong to a payment of this harness.")
+  end
+
+  # The payer mode the attempt was started in, so the screen comes back as it was left.
+  defp mode(aid, oid) do
+    payer = Flow.session(aid)[:payer]
+
+    if payer != nil and payer == Orchestrator.Demo.core_payer_wallet(oid),
+      do: :core,
+      else: :parent
   end
 end

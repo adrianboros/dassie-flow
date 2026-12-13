@@ -1071,6 +1071,9 @@ defmodule Orchestrator.Provider.OpenPayments do
   # 50.509 XRP). So a payment that is neither failed nor at its debit asks its receiver: an
   # incoming payment that reached its amount means this one finished having sent it (contract
   # §6.4). A receiver this adapter cannot read, or one short of its amount, leaves it `sending`.
+  # The receiver does not say which payment filled it: when two payments of one attempt went into
+  # the same request, an earlier one still `sending` is read as `sent` too. The payer's state is a
+  # diagnostic only; money is learned from the receiver (S5.4 gate, finding 6).
   defp settled_by_receiver(%{"state" => "sending", "sentAmount" => sent} = out, h)
        when is_map(sent) do
     with true <- int(sent) > 0,

@@ -43,7 +43,7 @@ defmodule Orchestrator.Flow do
   # --- acts ----------------------------------------------------------------------------------
 
   @doc """
-  Starts an attempt for the obligation and asks the payer's wallet for consent. Returns
+  Starts an attempt for the obligation (for one leg of it, with `leg:`, in a split) and asks the payer's wallet for consent. Returns
   `{:ok, attempt_id}`, `{:error, {:active_attempt, attempt_id}}` or `{:error, reason}`.
   """
   def start_payment(oid, opts \\ []) do
@@ -54,6 +54,7 @@ defmodule Orchestrator.Flow do
              at: at,
              expires_at: DateTime.add(at, Keyword.get(opts, :seconds, @attempt_seconds)),
              by: Keyword.get(opts, :by, "guardian"),
+             leg: Keyword.get(opts, :leg),
              today: Demo.today()
            ) do
       case a.state do
@@ -221,7 +222,7 @@ defmodule Orchestrator.Flow do
   def obligation_attempts(l, oid),
     do: l |> Ledger.attempts_of(oid) |> Enum.sort_by(& &1.created_at, {:desc, DateTime})
 
-  def active_attempt(l, oid), do: Ledger.active_attempt(l, oid, nil)
+  def active_attempt(l, oid, leg \\ nil), do: Ledger.active_attempt(l, oid, leg)
 
   def collection_totals(l, cid), do: Totals.collection(l, cid)
 end

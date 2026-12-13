@@ -42,10 +42,12 @@ defmodule OrchestratorWeb.OrganiserLive do
         %{
           o: o,
           state: Totals.state(l, o),
-          owed: Totals.owed(l, o, nil),
-          received: Totals.received(l, o, nil),
-          outstanding: Totals.outstanding(l, o, nil),
-          attempt: Ledger.active_attempt(l, o.id, nil),
+          owed: Totals.owed(l, o),
+          received: Totals.received(l, o),
+          outstanding: Totals.outstanding(l, o),
+          # In a split each leg has its own attempts: the row shows any leg's active one.
+          attempt: Enum.find_value(Totals.legs(l, o), &Ledger.active_attempt(l, o.id, &1)),
+          legs: if(c.legs, do: Totals.view(l, o.id, :organiser).legs),
           live: Demo.payer_wallet(o.id) != nil,
           reminded: Enum.count(l.reminders, &(&1.obligation_id == o.id))
         }
@@ -76,7 +78,7 @@ defmodule OrchestratorWeb.OrganiserLive do
       <div class="flow-card">
         <h2>{@collection.purpose}</h2>
         <p class="flow-sub">
-          Collector {host_of(@collection.collector.wallet_address)} · due {@collection.due_date}
+          Collector {collectors(@collection)} · due {@collection.due_date}
         </p>
         <div class="flow-stats">
           <.stat label="Received" value={money(@totals.received, @collection.asset.code)} />
@@ -129,6 +131,19 @@ defmodule OrchestratorWeb.OrganiserLive do
                 @collection.asset.code
               )}</span>
               <span :if={r.reminded > 0} class="flow-sub">reminded {r.reminded}×</span>
+            </div>
+            <div
+              :for={{leg, lv} <- Enum.sort(r.legs || %{})}
+              class="flow-row flow-sub"
+              id={"row-#{r.o.id}-#{leg}"}
+            >
+              <span>{leg}: {money(lv.applied, @collection.asset.code)} of {money(
+                lv.owed,
+                @collection.asset.code
+              )}</span>
+              <span>{if lv.outstanding == 0,
+                do: "paid",
+                else: "#{money(lv.outstanding, @collection.asset.code)} still due"}</span>
             </div>
             <a :if={r.live} class="flow-sub" href={"/pay/#{r.o.id}"}>Open the payer's screen</a>
           </div>
