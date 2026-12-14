@@ -29,8 +29,8 @@ made in this format, open to challenge.
 | `hops` | a packet went from one node to another: the feed that follows each node's own `SubscribePackets` stream over its owner RPC, as the dev server does (*source:* Dassie `apps/dev/src/collect.ts`) | the sending node's `received_at_unix_ms`, its own clock | *runtime observation* when recorded |
 | `adapter` | what the harness's Open Payments adapter reported (quote, incoming payment status, outgoing payment status, consent) | the adapter's event `occurredAt` (or the harness's clock for a quote) | *source:* `adapter-contract.md` §6, §8 |
 | `harness` | what the harness holds after applying adapter events: collection totals | the harness's clock | |
-| `hub` | hub operations and deposit/withdrawal moves of a node | the hub event's `timestampUnixMs` (operations) or the feed's receive time (moves, which carry none) | *source:* `hubs.md`; S5.2 recorder |
-| `xrpl` | a transaction of the dev XRP Ledger | the ledger's close time (fake ledger) | *runtime observation* |
+| `hub` | hub operations and deposit/withdrawal moves of a node | the hub event's `timestampUnixMs` (operations) or the event's `observed_at_unix_ms`, when the node saw it by its own clock (moves) (*source:* Dassie `proto/dassie/owner/v1/hub_member.proto`, `HubEvent`) | *source:* `hubs.md`; S5.2 recorder |
+| `xrpl` | a transaction of the dev XRP Ledger | the ledger's close time when the transaction carries one; `null` in every `xrpl` line recorded so far, since the fake ledger's stream gave none (*runtime observation*, `../evidence/s5-6-runs.md`) | *runtime observation* |
 | `caption` | an explanation written by the demo's author | none | not an observation |
 
 **Clocks.** The hop feed's times are node clocks; the adapter's and the harness's are the harness
@@ -52,8 +52,9 @@ tracked apart.
 
 **Hub operations.** The feed keeps `hub.op` lines of kind `hold-fund` and `withdraw` only (the
 operations that move a node's money); a hub operation's `signer` is a hub account number, which the
-feed maps to a node through `getHubStatus`. The DSUSD hub's amounts carry 6 decimals (*runtime
-observation:* a deposit of `100000000` was 100 USD); the log keeps the hub's own number and scale.
+feed maps to a node through `getHubStatus`. Both hubs' amounts carry 6 decimals, drops of XRP or millionths of a token (*source:* Dassie
+`proto/dassie/owner/v1/hub_member.proto`, `SubscribeHubEventsRequest`; *runtime observation:* a
+DSUSD deposit of `100000000` was 100 USD); the log keeps the hub's own number and scale.
 
 **Reads.** The adapter returns read results (an incoming payment looked up, a list) rather than
 emitting an observed event; the harness's recorder turns each one it applies into an

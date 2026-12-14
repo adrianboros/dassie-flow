@@ -31,7 +31,8 @@ the harness's screens describe.
 (53.357692 XRP, from d10) reaches the XRP hub; d5 withdraws XRP four times (11.299440, 11.799350,
 11.199330, 11.799190); d5 deposits 16.745057 DSUSD into the DSUSD hub; d6 withdraws DSUSD twice
 (11.848079, 11.578282). All eight ledger transactions are `tesSUCCESS`. The view shows each as a line
-in "Settlement and the XRP Ledger" and lights the lines `d5`–hub and hub–ledger that exist.
+in "Settlement and the XRP Ledger" as it arrives (the panel keeps the last 40 lines, so at the end of
+D4 three of the eight are still in it; all eight stay in the event log) and lights the lines `d5`–hub and hub–ledger that exist.
 
 ## What the view showed (page text and element checks, the live D2 and D4 pages)
 

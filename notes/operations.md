@@ -68,7 +68,8 @@ of the core node, and payments stuck in `sending`.
 3. Its node ID, its ledger account and its hub account with their balances come back.
 4. **It could not pay again through its former uplink**: the uplink re-sent a settlement from the
    old peering (sequence 4), the restored node refused it each time, and the peering ended for want
-   of room, twice. Source: settlement sequences "never reset" (`spec/areas/settlement.md`). No step
+   of room, twice. *Inference*, from the source that settlement sequences "never reset"
+   (`spec/areas/settlement.md`): the refusals are the old channel's sequence meeting an empty database. No step
    was found that fixes this (runtime observation and inference, `s6-1-f6.md`). Restoring from a
    data copy (R2) instead was not tried.
 
@@ -79,7 +80,7 @@ of the core node, and payments stuck in `sending`.
 | Core node killed and started again on its data | nothing |
 | App killed and started again | its attempts and sessions; the link from each receipt to its family until matched by hand; pending consents |
 | Front door domain changed | every old URL anyone holds; nothing on the nodes |
-| Node data lost, restored from phrase | grants, incoming and outgoing payments, hub holds, the certificate, settings, and in practice the use of its former peers |
+| Node data lost, restored from phrase | grants, incoming and outgoing payments, hub holds, the certificate, its ledger and hub configuration until given again, and the use of its former uplink d5 (the one former peer tried; *inference:* any former peer it settled with) |
 
 ## The single point of failure in the demo (inference from the runs)
 
