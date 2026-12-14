@@ -202,8 +202,6 @@ In the dev shell (`nix develop`, aarch64-linux):
 
 And `node --run build:wasm && node --run check` (on macOS, outside the dev shell, which has no darwin shell).
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ## Not an issue: two integration tests that fail on macOS
 
 `crates/dassie-node/tests/front_door.rs`,

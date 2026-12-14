@@ -1,12 +1,16 @@
 # Keys and custody
 
-Dassie revision: `610efe75602a6b7e6ecbf0b3de6605c39c51a8c5` · Reading only; nothing was built or run.
+Dassie revision: `610efe75602a6b7e6ecbf0b3de6605c39c51a8c5` · Reading only; nothing was built or run
+for this note. One later run bears on section 3 and is marked there as a *runtime observation*;
+three lines of the by-role table were corrected at the final gate (14 Dec 2026,
+`../evidence/s6-2-final-gate.md`).
 
 The custody judgment on top of [`keys-inventory.md`](keys-inventory.md). Row numbers (1–28,
 B1–B6, R1–R5) are the inventory's. Paths are relative to the Dassie checkout.
 
 **Labels.** *Source* is Dassie's spec or code at the revision above, with the path. *Inference*
-is a conclusion drawn from source and says so. There are no runtime observations: nothing was run.
+is a conclusion drawn from source and says so. The one *runtime observation* is in section 3, with
+its evidence file.
 *Not found* means the files read do not show it.
 
 ## Spot-check of the inventory
@@ -156,6 +160,23 @@ reach across hosts. So for a hosted node, "the owner keeps the phrase" means the
 sees its hub balances again (the hub answers for an account by its key, `spec/decisions/promotion-to-core.md`
 "What a core node does is forward") but its peerings and open payments are gone (R1, step 7).
 
+*Runtime observation* (one restore, of the periphery node d10 on a local dev network, once;
+`../evidence/s6-1-f6.md`, part 2). What was shown: after `dassie setup --passphrase-file` on an
+empty data directory, and after the ledger and hub configuration was given again, the node had
+the same node ID, and its XRP Ledger account and its hub account read the same balances as before
+(851.137642 and 95.936658 XRP). Its grants, its incoming and outgoing payments and its holds were
+gone. In the 13 minutes watched it made no payment: its former uplink sent it the same settlement
+(sequence 4) 90 times and it refused each with status 400, and the peering ended for want of room,
+twice. What was **not** shown: that the restored node can spend or withdraw the balances it reads
+(nothing was moved; *inference* from its holding the same keys); that it can pay through a peer it
+never settled with (not tried); a restore of a core node, of a hosted node, or from a data copy
+(R2). *Inference:* the refusals are the old settlement channel's sequence meeting an empty
+database, since a channel's sequences never reset and the receiver refuses anything but the next
+one (`spec/areas/settlement.md`, settlement channels); the refusals themselves give no reason. So
+"the owner can continue elsewhere from the phrase" is, at this revision, *source* for identity and
+keys, a *runtime observation* for the balances being read again, and **not shown** for paying
+again.
+
 ## 4. One node, several independently controlled wallets?
 
 **No, at this revision, from source.** A node is one owner's one wallet.
@@ -205,10 +226,10 @@ Each line is *inference* from sections 1–4; the source is theirs.
 |---|---|---|
 | Open Payments integrator (app talking to users' wallets) | its own client key and the grant tokens owners approved; no key of any node | none of the users' funds; can spend within owners' grant limits while they stand |
 | Operator of its own node | its own node key, the full spending key for its own funds | its own funds only |
-| Front door operator | its front-door key; no node key; sees STREAM secrets of payments passing to nodes behind it | none; cannot move anyone's funds |
-| Host that runs someone else's node | that node's database, so the node's full spending key and owner access over the IPC socket | full custody in practice, whoever holds the phrase; the phrase lets the owner continue elsewhere, not revoke the host; the host can also obtain the phrase through the wallet page it serves |
+| Front door operator | its front-door key; no node key; reads every Open Payments request and answer it passes on, the STREAM secret of each incoming payment included (*source:* `spec/areas/http.md` "Front doors", "What it sees") | holds none of anyone's funds and cannot sign for a node or spend what a node holds. **Not harmless:** *source,* `spec/designs/periphery.md` §7 ("What clients that do not check trust"): for a paying client that does not check the node's signature, "a front door whose operator also sits on the payment's path could fulfill the payment's packets itself and keep them". An operator that runs both a front door and a core node on the path, as the demo's Kidgarten does, is in that position toward payments coming in to the nodes behind its door. Not run here |
+| Host that runs someone else's node | that node's database, so the node's full spending key and owner access over the IPC socket | full custody in practice, whoever holds the phrase (*inference* from source; no hosted node was run); the phrase lets the owner set the same identity up elsewhere, not revoke the host (what one restore showed and did not show is in section 3); the host can also obtain the phrase through the wallet page it serves |
 | Host that runs a market maker for someone else | the passphrase file itself | strictly more than a node host: the phrase, both realms |
-| Hub sponsor | the escrow master key and its own funds in its node | its own funds; escrowed money moves only by validator quorum |
+| Hub sponsor | the escrow master key and its own funds in its node | its own funds; escrowed money moves only by validator quorum. *Source:* the sponsor's setup disables the escrow's master key last, and validators take an escrow only with the master key disabled, no regular key and the signer list exactly the rules' (`spec/areas/hubs.md`, "Setup and check"), so after founding that key signs nothing on the escrow. What else a sponsor can do to a running hub was not read |
 | Hub validator | one escrow signer key and payout keys in its node | a signing share of others' escrowed money, never alone |
 
 Nothing in the code at this revision lets a host run a node for someone else without holding

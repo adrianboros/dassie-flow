@@ -18,6 +18,9 @@ with its label.
   wallet is served by the node; an independent frontend is future work (§1).
 - **Q3.** What does an owner of a hosted node actually keep by keeping the phrase: the right to
   continue elsewhere, the same identity's second node, or nothing the host lacks? *Inference,* §3.
+  *Runtime observation* (one restore of one periphery node on a dev network,
+  `../evidence/s6-1-f6.md`): the identity and the balances came back; no payment was made in 13
+  minutes through the uplink it had before, and spending the balances was not tried.
 - **Q4.** Is there any operating arrangement at this revision in which a host runs a node and
   does not hold its spending key? *Not found* in the spec and code read (§5). What would it take
   (a remote signer, a split key, an encrypted key with an owner-held secret) and would Dassie's
@@ -32,8 +35,10 @@ with its label.
   Is a signing share custody, control, or neither? *Source:* rows 12–14; 3 of 4 signatures move
   escrowed money (`hubs.md` notes).
 - **Q8.** A hub sponsor holds the escrow master key. What can that key do after founding, and is
-  that custody of the members' money? *Source:* row 15; what the key can still do after founding
-  is not assessed here.
+  that custody of the members' money? *Source:* row 15; the sponsor's setup disables the escrow's
+  master key last and validators take an escrow only with it disabled (`spec/areas/hubs.md`,
+  "Setup and check"), so on the escrow account it signs nothing after founding. What else a
+  sponsor can do to a running hub is not assessed here.
 
 ## Delegation, not custody
 
@@ -52,7 +57,11 @@ with its label.
   `settlement.md` notes).
 - **Q12.** Does running a front door, which holds no node key but passes every Open Payments
   request on and sees the STREAM secrets of payments in flight, carry any obligation over the
-  payments it relays or the names it gives out? *Source:* `front-doors.md`; row 27.
+  payments it relays or the names it gives out? *Source:* `front-doors.md`; row 27. And when the
+  same operator also runs a core node on the payments' path: Dassie's design says such an operator
+  "could fulfill the payment's packets itself and keep them" when the paying client does not check
+  the node's signature (`spec/designs/periphery.md` §7). Is an operator in that position holding
+  the payees' incoming money in any sense that matters, although it holds no key of theirs?
 - **Q13.** Does a wallet address under the front door's domain, which moves with the front door
   operator, give that operator a role in the identity of the organisations behind it?
   *Source:* `payments.md` "The node's names"; `front-doors.md`.
