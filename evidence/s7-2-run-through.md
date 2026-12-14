@@ -106,7 +106,29 @@ Done later on 14 December, at the owner's request: items 1, 3 (the run-through l
 catch-up fixes stay listed as not checked), 4 and 5 were edited into `demo-script.md`, `report.md`
 and `notes/demo-network.md`; item 2 is checked by the owner in a desktop browser.
 
-## The capture
+## Three live payers (later on 14 December)
+
+At the owner's request, D2 with the three live payers the scenario names: one more network from
+clean (offset 24000), the same committed code, in the script's order with family f01 first
+(*runtime observation*; log `s7-2-capture/three-payers-view.jsonl`, stills 21–22).
+
+| Family | Payer | Asked | Quote | Packets (first `sending` to `sent`) | Sent |
+|---|---|---|---|---|---|
+| f01 (two children) | d8, Parent 1, DSUSD | 45.00 USD | 45.454545455 USD | 29 s, d8 → d5 → d6 | 45.00 USD |
+| f02 | d9, Parent 2, DSUSD | 25.00 USD | 25.252525253 USD | 17 s, d9 → d5 → d6 | 25.00 USD |
+| f03 | d10, Parent 3, XRP | 25.00 USD | 50.509192259 XRP | 27 s, d10 → d5 → d6 | 50.127354620 XRP (+0.25 %) |
+
+- The organiser ended at **95.00 USD received, 3 of 20 families paid**; the view counted 697, 397 and
+  688 packets on the three parents' peerings and 1,444 on d5 → d6, and its log replays with no
+  unplaced hop (3,788 events, digest `d8df2664`).
+- The XRP quote after two dollar payments was the same as on a fresh network (50.509192259 XRP), as
+  the script says: a dollar payment forwarded by d5 does not move its conversion price.
+- **Found:** a wallet's login belongs to its browser tab: opening d8's wallet in a new tab asked for
+  the phrase again. And for f03 the approval page was not opened: the wallet approved, but no payment
+  started until the wallet's *Back to localhost:4443* link was tapped, 2 min later; then it paid
+  in 27 s. *Inference:* the app continues the grant when the approval comes back to it (the waiting
+  page or the Back link), not by itself. Both points are now in the checklist.
+
 
 In [`s7-2-capture/`](s7-2-capture/) (2.9 MB in all):
 

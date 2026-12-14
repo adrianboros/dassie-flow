@@ -86,6 +86,12 @@ On screen: the app's home, four collections; the network view with its nodes idl
 
 Evidence: [`evidence/s4-3-d2.md`](evidence/s4-3-d2.md), [`evidence/s5-6-runs.md`](evidence/s5-6-runs.md).
 
+> **Optional, a third payer (+1 min):** before f02, family **f01** pays **45.00 USD** (two children,
+> one discounted) from **Parent 1's node, d8** (tab of its own, logged in beforehand): quote
+> 45.454545455 USD, paid in about 29 s, packets **d8 → d5 → d6**. Then f02 as above; the organiser ends
+> step 1 at **70.00 USD, 2 of 20**, and step 2 at **95.00 USD, 3 of 20**. Ran once from clean on 14
+> December with all three payers (`evidence/s7-2-run-through.md`, "Three live payers").
+
 > **Five-minute version:** after 4:15 go straight to [the close](#915--1000--close-the-five-criteria),
 > shortened to 45 seconds (one sentence per criterion).
 

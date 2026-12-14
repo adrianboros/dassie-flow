@@ -100,6 +100,9 @@ The parents' wallet phrases are synthetic, from Dassie's public dev table; print
       *Reconnect*; if the field dropped words, select all, delete, and type again.
 - [ ] **Tab: d10's wallet**, `https://localhost:29010/`, the same way. Log in **now**, not during
       step 2 of the script: typing into a page still loading lost a run 1 min 50 s.
+- [ ] For the optional third payer, **Tab: d8's wallet**, `https://localhost:29008/`, the same way.
+- [ ] **A wallet's login belongs to its tab:** a new tab on the same wallet asks for the phrase
+      again. Switch to the logged-in tab; never open the wallet from a link into a new tab.
 - [ ] **Tab: the app**, `https://localhost:4443/` last, left on its home: four collections, the
       trip at 0.00 of 600.00 USD.
 
@@ -113,6 +116,9 @@ The parents' wallet phrases are synthetic, from Dassie's public dev table; print
 - Scroll before tapping *Open the approval page*: right after *Review and pay* it sits under
   Safari's toolbar.
 - Let a page settle before the next tap; a tap during a page change is dropped.
+- **Always open the approval page** (or, after approving, tap the wallet's *Back to localhost:4443*):
+  that is what brings the approval back to the app. Approving in the wallet alone left a payment
+  waiting until the Back link was tapped.
 - The waiting page moves on by itself in Safari; if not, use the wallet's *Back to localhost:4443*.
 - Expected on the day (both rehearsal runs): f02 quote 25.252525253 USD, paid in about 18 s;
   f03 quote 50.509192259 XRP, paid in about 27 s, about a quarter of a percent over the test rate.
