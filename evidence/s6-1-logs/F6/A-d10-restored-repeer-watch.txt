@@ -1,0 +1,40 @@
+22:10:51  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:11:06  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:11:21  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:11:36  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:11:51  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:12:06  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:12:21  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:12:36  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:12:52  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:13:07  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:13:22  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:13:37  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:13:52  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:14:07  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:14:22  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:14:37  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:14:52  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:15:07  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:15:22  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:15:38  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed 
+22:15:53  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed 
+22:16:08  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed 
+22:16:23  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed 
+22:16:38  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed 
+22:16:53  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed, withdrawn fo
+22:17:08  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed, withdrawn fo
+22:17:23  Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected  Peers 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed, withdrawn fo
+22:17:38  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:17:53  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:18:08  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:18:23  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:18:39  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:18:54  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:19:09  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:19:24  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:19:39  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:19:54  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:20:09  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:20:24  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 
+22:20:39  Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers 

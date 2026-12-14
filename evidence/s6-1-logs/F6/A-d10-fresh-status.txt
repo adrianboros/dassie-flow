@@ -1,0 +1,5 @@
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-13 22:06 UTC).
+  Address      none yet: a periphery node is named once it is set up
+  Certificate  a temporary one the node made, which browsers warn about; a periphery node needs no other
+  Setup        not done yet: `sudo dassie setup-url` prints the link to open in a browser
+  Updates      this binary was not installed by the installer, so it is not updated

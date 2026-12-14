@@ -1,0 +1,8 @@
+kill -KILL d5 pid 96210 at 22:16:25
+  Uplinks      none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers
+  Relay        dxzk53odiolvyt7bjqm6zt5fm3gdjpfurxqamuq at https://localhost:42300, connected
+  Uplinks      eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by at https://d6.localhost:37006, connected
+  Relay        dxzk53odiolvyt7bjqm6zt5fm3gdjpfurxqamuq at https://localhost:42300, connected
+  Peers        eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.733109 USD, owes the node 0.258109 USD
+  Balances     999.99998 XRP
+2026-12-13T22:20:55.273Z pid 98732: target/debug/dassie daemon --http-port 36005 --https-port 37005 --listen 127.0.0.1 --feed-listen 127.0.0.1:38005

@@ -1,0 +1,17 @@
+%{
+  at: ~U[2026-12-13 21:48:58.839099Z],
+  obligations: [
+    %{state: :open, outstanding: 45000000000, applied: 0, o: "o-trip-f01"},
+    %{state: :open, outstanding: 25000000000, applied: 0, o: "o-trip-f02"},
+    %{state: :open, outstanding: 25000000000, applied: 0, o: "o-trip-f03"}
+  ],
+  attempts: [],
+  receipts: [],
+  trip: %{
+    progress: 0,
+    outstanding: 600000000000,
+    applied: 0,
+    owed: 600000000000,
+    received: 0
+  }
+}

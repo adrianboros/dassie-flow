@@ -1,0 +1,4 @@
+[info] Running OrchestratorWeb.Endpoint with Bandit 1.15.0 at 127.0.0.1:4743 (https)
+[error] GenServer Orchestrator.Store terminating
+** (FunctionClauseError) no function clause matching in Orchestrator.Domain.Ledger.match_receipt/5
+[error] GenServer Orchestrator.Store terminating

@@ -1,0 +1,84 @@
+
+23:50:58.968 [info] Running S61.ClientServer with Bandit 1.16.0 at 127.0.0.1:46391 (https)
+{"at":"2026-12-13T21:50:59.038121Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp\", auth_server: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/gnap\", resource_server: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost\", asset_code: \"XRP\", asset_scale: 9, public_name: \"d10\"}"},"step":"before: wallet_address.get(old)"}
+{"at":"2026-12-13T21:50:59.075086Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: nil, ...>, interact: nil, subject: nil}"},"step":"before: grant.request(incoming)"}
+{"at":"2026-12-13T21:50:59.083006Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/incoming-payments/0790271d-2399-4fe6-8d06-6c228cfcc0f2\", metadata: nil, wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp\", expires_at: \"2026-12-14T21:50:59.079Z\", completed: false, incoming_amount: %OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, received_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: \"2026-12-13T21:50:59.079Z\"}"},"step":"before: incoming_payment.create(P1, 1 XRP)"}
+{"at":"2026-12-13T21:50:59.088452Z","result":{"ok":true,"value":"%{id: \"https://d7.localhost:41007/pay/xrp\", auth_server: \"https://d7.localhost:41007/gnap\", resource_server: \"https://d7.localhost:41007\", asset_code: \"XRP\", asset_scale: 9, public_name: \"d7\"}"},"step":"before: wallet_address.get(receiver)"}
+{"at":"2026-12-13T21:50:59.097835Z","result":{"ok":true,"value":"%{id: \"https://d7.localhost:41007/incoming-payments/2c894dd8-5fed-493f-8116-508d401ca79e\", metadata: nil, wallet_address: \"https://d7.localhost:41007/pay/xrp\", expires_at: \"2026-12-14T21:50:59.097Z\", completed: false, incoming_amount: nil, received_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: \"2026-12-13T21:50:59.097Z\"}"},"step":"before: incoming_payment.create(R1 on the receiver, no amount)"}
+{"at":"2026-12-13T21:50:59.106150Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: 5, ...>, interact: #OpenPayments.Types.InteractionResponse<...>, subject: nil}"},"step":"before: grant.request(outgoing a)"}
+{"at":"2026-12-13T21:50:59.109091Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: 5, ...>, interact: #OpenPayments.Types.InteractionResponse<...>, subject: nil}"},"step":"before: grant.request(outgoing b)"}
+{"at":"2026-12-13T21:50:59.112886Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: 5, ...>, interact: #OpenPayments.Types.InteractionResponse<...>, subject: nil}"},"step":"before: grant.request(outgoing c)"}
+{"step":"waiting for ~/dassie-dev/s6-1-logs/D8/move/b.url (approve B)"}
+{"at":"2026-12-13T21:51:07.136273Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: nil, ...>, subject: nil}"},"step":"before: grant.continue(B, approved)"}
+{"at":"2026-12-13T21:51:07.138144Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/incoming-payments/0790271d-2399-4fe6-8d06-6c228cfcc0f2\", metadata: nil, wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/pay/xrp\", expires_at: \"2026-12-14T21:50:59.079Z\", completed: false, incoming_amount: %OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, received_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: \"2026-12-13T21:50:59.079Z\"}"},"step":"before: incoming_payment.get(P1, old)"}
+{"step":"waiting for ~/dassie-dev/s6-1-logs/D8/move/moved"}
+
+23:51:37.193 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}
+{"at":"2026-12-13T21:51:37.200576Z","result":{"error":"%{code: nil, status: nil, description: \"Open Payments HTTP request failed\", __struct__: OpenPayments.Error, __exception__: true, kind: :transport, operation: :get_wallet_address, details: nil, validation_errors: []}","ok":false},"step":"after: wallet_address.get(old)"}
+{"at":"2026-12-13T21:51:37.217591Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", auth_server: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/gnap\", resource_server: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost\", asset_code: \"XRP\", asset_scale: 9, public_name: \"d10\"}"},"step":"after: wallet_address.get(new)"}
+{"at":"2026-12-13T21:51:37.235463Z","result":{"error":"%{code: nil, status: nil, description: \"Open Payments HTTP request failed\", __struct__: OpenPayments.Error, __exception__: true, kind: :transport, operation: :get_incoming_payment, details: nil, validation_errors: []}","ok":false},"step":"after: incoming_payment.get(P1, old URL)"}
+
+23:51:37.235 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}
+{"at":"2026-12-13T21:51:37.237796Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/incoming-payments/0790271d-2399-4fe6-8d06-6c228cfcc0f2\", metadata: nil, wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", expires_at: \"2026-12-14T21:50:59.079Z\", completed: false, incoming_amount: %OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, received_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: \"2026-12-13T21:50:59.079Z\"}"},"step":"after: incoming_payment.get(P1, new URL)"}
+{"at":"2026-12-13T21:51:37.240184Z","result":{"ok":true,"value":"%{id: nil, auth_server: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/gnap\", expires_at: nil, completed: nil, incoming_amount: nil, received_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: nil}"},"step":"after: incoming_payment.get_public(P1, new URL)"}
+{"at":"2026-12-13T21:51:37.246543Z","result":{"ok":true,"value":"%{result: [#OpenPayments.Types.IncomingPayment<id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/incoming-payments/0790271d-2399-4fe6-8d06-6c228cfcc0f2\", completed: false, created_at: \"2026-12-13T21:50:59.079Z\", wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", expires_at: \"2026-12-14T21:50:59.079Z\", ...>], pagination: #OpenPayments.Types.PageInfo<has_next_page: false, has_previous_page: false, ...>}"},"step":"after: incoming_payment.list(new server, new wallet address)"}
+{"at":"2026-12-13T21:51:37.248128Z","result":{"error":"%{code: \"invalid_request\", status: 400, description: \"the wallet address is not one of this node\", __struct__: OpenPayments.Error, __exception__: true, kind: :http, operation: :list_incoming_payments, details: nil, validation_errors: []}","ok":false},"step":"after: incoming_payment.list(new server, old wallet address)"}
+{"at":"2026-12-13T21:51:37.250613Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/incoming-payments/e4ff593b-a6f1-476e-b0f3-d13841fe79d5\", metadata: nil, wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", expires_at: \"2026-12-14T21:51:37.249Z\", completed: false, incoming_amount: %OpenPayments.Types.Amount{value: \"1000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, received_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: \"2026-12-13T21:51:37.249Z\"}"},"step":"after: incoming_payment.create(new server, old token)"}
+{"at":"2026-12-13T21:51:37.263551Z","result":{"error":"%{code: nil, status: nil, description: \"Open Payments HTTP request failed\", __struct__: OpenPayments.Error, __exception__: true, kind: :transport, operation: :continue_grant, details: nil, validation_errors: []}","ok":false},"step":"after: grant.continue(A, pending, old URI)"}
+
+23:51:37.263 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}
+{"at":"2026-12-13T21:51:37.265312Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: 5, ...>, subject: nil}"},"step":"after: grant.continue(A, pending, new URI)"}
+{"step":"waiting for ~/dassie-dev/s6-1-logs/D8/move/c.url (approve C after the move)"}
+{"at":"2026-12-13T21:51:43.280869Z","result":{"error":"%{code: nil, status: nil, description: \"Open Payments HTTP request failed\", __struct__: OpenPayments.Error, __exception__: true, kind: :transport, operation: :continue_grant, details: nil, validation_errors: []}","ok":false},"step":"after: grant.continue(C, approved after the move, old URI)"}
+
+23:51:43.280 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}
+{"at":"2026-12-13T21:51:43.293930Z","result":{"ok":true,"value":"%{continue: #OpenPayments.Types.Continuation<wait: nil, ...>, subject: nil}"},"step":"after: grant.continue(C, approved after the move, new URI)"}
+
+23:51:43.311 [notice] TLS :client: In state :wait_cert_cr at ssl_handshake.erl:2316 generated CLIENT ALERT: Fatal - Bad Certificate
+ - {:bad_cert,
+ {:hostname_check_failed,
+  {:requested, ~c"uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost"},
+  {:received,
+   [
+     dNSName: ~c"*.kidgarten-moved.localhost",
+     dNSName: ~c"kidgarten-moved.localhost"
+   ]}}}
+{"at":"2026-12-13T21:51:43.311546Z","result":{"error":"%{code: nil, status: nil, description: \"Open Payments HTTP request failed\", __struct__: OpenPayments.Error, __exception__: true, kind: :transport, operation: :create_quote, details: nil, validation_errors: []}","ok":false},"step":"after: quote.create(B's token, old server, old wallet)"}
+{"at":"2026-12-13T21:51:43.353038Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/quotes/a6ee2b62-8d5f-412b-96eb-dd921ce1ae80\", wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", receiver: \"https://d7.localhost:41007/incoming-payments/2c894dd8-5fed-493f-8116-508d401ca79e\", expires_at: \"2026-12-13T21:56:43.350Z\", method: \"ilp\", created_at: \"2026-12-13T21:51:43.350Z\", debit_amount: %OpenPayments.Types.Amount{value: \"200000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, receive_amount: %OpenPayments.Types.Amount{value: \"198000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}}"},"step":"after: quote.create(B's token, new server, new wallet)"}
+{"at":"2026-12-13T21:51:43.359920Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/outgoing-payments/6e4c02a3-5409-42b1-af3b-86705c984584\", failed: false, metadata: nil, wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", receiver: \"https://d7.localhost:41007/incoming-payments/2c894dd8-5fed-493f-8116-508d401ca79e\", created_at: \"2026-12-13T21:51:43.356Z\", debit_amount: %OpenPayments.Types.Amount{value: \"200000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, receive_amount: %OpenPayments.Types.Amount{value: \"198000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, sent_amount: %OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, quote_id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/quotes/a6ee2b62-8d5f-412b-96eb-dd921ce1ae80\", grant_spent_debit_amount: %OpenPayments.Types.Amount{value: \"200000000\", asset_code: \"XRP\", ...}, ...}"},"step":"after: outgoing_payment.create(B's token, new server, new wallet)"}
+{"at":"2026-12-13T21:51:58.379126Z","result":{"ok":true,"value":"%{id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/outgoing-payments/6e4c02a3-5409-42b1-af3b-86705c984584\", failed: false, metadata: nil, wallet_address: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/pay/xrp\", receiver: \"https://d7.localhost:41007/incoming-payments/2c894dd8-5fed-493f-8116-508d401ca79e\", created_at: \"2026-12-13T21:51:43.356Z\", debit_amount: %OpenPayments.Types.Amount{value: \"200000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, receive_amount: %OpenPayments.Types.Amount{value: \"198000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, sent_amount: %OpenPayments.Types.Amount{value: \"200000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, quote_id: \"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/quotes/a6ee2b62-8d5f-412b-96eb-dd921ce1ae80\"}"},"step":"after: outgoing_payment.get(15 s later)"}
+{"at":"2026-12-13T21:51:58.385284Z","result":{"ok":true,"value":"%{id: \"https://d7.localhost:41007/incoming-payments/2c894dd8-5fed-493f-8116-508d401ca79e\", metadata: nil, wallet_address: \"https://d7.localhost:41007/pay/xrp\", expires_at: \"2026-12-14T21:50:59.097Z\", completed: false, incoming_amount: nil, received_amount: %OpenPayments.Types.Amount{value: \"200000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}, created_at: \"2026-12-13T21:50:59.097Z\"}"},"step":"after: incoming_payment.get(R1)"}
+{"at":"2026-12-13T21:51:58.387191Z","result":{"error":"%{code: \"invalid_request\", status: 400, description: \"the wallet address is not one of this node\", __struct__: OpenPayments.Error, __exception__: true, kind: :http, operation: :create_quote, details: nil, validation_errors: []}","ok":false},"step":"after: quote.create(B's token, new server, old wallet)"}
+{"step":"done"}

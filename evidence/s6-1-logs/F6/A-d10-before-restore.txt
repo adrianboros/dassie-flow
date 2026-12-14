@@ -1,0 +1,45 @@
+Dassie 0.4.5 is running, for 15 minutes (since 2026-12-13 21:51 UTC).
+  Address      https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost/ (Open Payments only)
+               https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-13 21:43 UTC; the node does not renew it
+  Setup        done; the node ID is uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:41005, connected
+  Relay        3zof27i6qqi5katsrhjd732ozysr2hwgkl6owsq at https://localhost:46300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0.394342 XRP, the node owes 0.33266325 XRP
+  Balances     950.66864175 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 851.137642 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 96.33099975 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 95.936658 XRP, in sync; 4 of 4 validators answering
+  Packets      took 803 Prepares: 540 forwarded, 263 answered at once
+               144 fulfilled, 396 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 3196 requests, 825 failed, 0 dropped; refused 1 inbound
+               link states 9 accepted, 0 dropped
+               1 peering begun, 1 ended; 0 answers dropped
+               settlements 0 delivered, 2 applied, 0 again, 3 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+Settlement hub hub-xrpl-testnet-xrp
+  ID           fd41cf55a09d8f87153e1cba77f743d14b7f1c3eacd7adab193c78af4d40ab31
+  Account      account 7, 95.936658 XRP, in sync; 4 of 4 validators answering
+  Balance      95.936658 XRP spendable, 2 XRP reserve
+  Moved        147.862338 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         96.331 XRP covers its 1 peerings at a largest packet each, and more; takes new peers
+  Paying       0.394342 XRP to 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa (account 5), its share 1.1 XRP
+  Taking       0.727005 XRP from 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa (account 5)
+== d10 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net    -851137642000  (d 999000000000 c 147862358000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net     851137662000  (d 147862338000 c 999000000000)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net           -20000  (d 20000 c 0)
+  hub-xrpl-testnet-xrp+xrp:assets/settlement                       net     -96663663000  (d 147589343000 c 50925680000)
+  hub-xrpl-testnet-xrp+xrp:equity/owner                            net     146862338000  (d 0 c 146862338000)
+  hub-xrpl-testnet-xrp+xrp:equity/suspense                         net       -200000000  (d 200000000 c 0)
+  hub-xrpl-testnet-xrp+xrp:expenses/fees                           net          -900000  (d 900000 c 0)
+  hub-xrpl-testnet-xrp+xrp:equity/owner/local/pay                  net     -50330438250  (d 50330438250 c 0)
+  hub-xrpl-testnet-xrp+xrp:assets/interledger/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net        727005250  (d 102055218000 c 102782223250)
+  hub-xrpl-testnet-xrp+xrp:contra/trust/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net       -394342000  (d 50724780000 c 50330438000)
+== d10 hub hub-xrpl-testnet-xrp acct 7 conn 1 balance 95936658000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 147862338000 withdrawn 0 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:394342000] taking [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:727005000]
+== d10 peer settings fee 0 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true
+subscribePendingGrants {"grants":[]}
+subscribeGrants {"grants":[{"id":"c7965c5f-977a-4042-bbe6-23e4bbfaa170","client":"https://localhost:46391/client","clientName":"","access":[{"type":"quote","actions":["create","read"],"walletAddress":"","ledger":""},{"type":"outgoing-payment","actions":["create","read"],"walletAddress":"https://uq3b

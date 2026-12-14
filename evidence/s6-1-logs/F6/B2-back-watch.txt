@@ -1,0 +1,14 @@
+t0 2026-12-13T22:20:55Z 1797200455000
++0s d5[not running] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10[ERROR quoteSend: there is no route to the recipient] inflight[]
++6s d5[peers: 3] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10[ERROR quoteSend: there is no route to the recipient] inflight[]
++11s d5[peers: 3] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10[ERROR quoteSend: there is no route to the recipient] inflight[]
++16s d5[peers: 5] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
+FIRST QUOTE d10->d7 at +16s
++22s d5[peers: 5] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
++27s d5[peers: 5] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
++33s d5[peers: 5] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
++38s d5[peers: 5] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
++43s d5[peers: 4] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
++49s d5[peers: 5] d8uplink[ Uplinks none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers  Rel] q8[ERROR quoteSend: there is no route to the recipient] q10["debitAmount": "2020772"] inflight[]
++54s d5[peers: 5] d8uplink[ Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:37005, connected  Relay dxzk53odiolvy] q8["debitAmount": "1010102"] q10["debitAmount": "2020772"] inflight[]
+FIRST QUOTE d8->d6 at +54s

@@ -1,0 +1,4 @@
+t0 2026-12-13T22:16:13Z 1797200173000
++0s d5[peers: 5] d8uplink[ Uplinks 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:37005, connected  Relay dxzk53odiolvy] q8["debitAmount": "1010102"] q10["debitAmount": "2020772"] inflight[]
+FIRST QUOTE d8->d6 at +0s
+FIRST QUOTE d10->d7 at +0s

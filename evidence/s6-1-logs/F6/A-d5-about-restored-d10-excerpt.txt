@@ -1,0 +1,10 @@
+   1  INFO dassie::peer: ending a peering peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi reason=NotPeered by_us=false
+   1  INFO dassie::peer: peering ended peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+   1  INFO dassie::settlement: settling node=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi amount=308668000 id=f0bbc58bb4bfced813616df1de133907
+  17 ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi sequence=4 status=400
+   1  INFO dassie::peer: ending a peering peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi reason=ShortOfRoom by_us=false
+   1  INFO dassie::peer: peering ended peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+  44 ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi sequence=4 status=400
+   1  INFO dassie::peer: ending a peering peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi reason=ShortOfRoom by_us=false
+   1  INFO dassie::peer: peering ended peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+  29 ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi sequence=4 status=400

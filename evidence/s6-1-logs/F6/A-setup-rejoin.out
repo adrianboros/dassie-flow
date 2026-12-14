@@ -1,0 +1,8 @@
+The passphrase in ~/dassie-dev/s6-1-logs/F6/d10.phrase is node uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi, of the test realm.
+The node is set up already as uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.
+The node's engine is running.
+Set the config of xrpl-testnet-account/0.
+Added the settlement scheme xrpl-testnet-xrp.
+Added the settlement scheme hub-xrpl-testnet-xrp.
+The settlement scheme hub-xrpl-testnet-xrp is active already.
+exit 0

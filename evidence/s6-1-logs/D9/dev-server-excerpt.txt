@@ -1,0 +1,15 @@
+# network A (offset 36000)
+5:info kidgarten-demo founds its hub on a new fake ledger, since its escrow stays on the old one: its nodes start from scratch
+6:info starting kidgarten-demo from scratch
+933:info kidgarten-demo is running
+26009:error d8 exited with 0
+26029:error d9 exited with 0
+26058:error d10 exited with 0
+30843:error d5 exited with 137
+63898:warn d5 exited 137:
+# network B (offset 32000)
+5:info kidgarten-demo founds its hub on a new fake ledger, since its escrow stays on the old one: its nodes start from scratch
+6:info starting kidgarten-demo from scratch
+983:info kidgarten-demo is running
+3689:error d5 exited with 137
+15218:warn d5 exited 137:

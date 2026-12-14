@@ -1,0 +1,5 @@
+node-stub 1: pass in; explain      178 lines sha256 0c69330374b81b15 / 0c69330374b81b15; crashes in trace: 2
+node-stub 7: pass in; explain      194 lines sha256 b2ab588c6ea63849 / b2ab588c6ea63849; crashes in trace: 2
+node 3: pass in; explain     1225 lines sha256 47446276da27fdb8 / 47446276da27fdb8; crashes in trace: 10
+node 16: pass in; explain     1965 lines sha256 b7bc6da4be5c6fd1 / b7bc6da4be5c6fd1; crashes in trace: 14
+node-hub-routes 1: pass in; explain      912 lines sha256 4ce923ba9c4aa38a / 4ce923ba9c4aa38a; crashes in trace: 0

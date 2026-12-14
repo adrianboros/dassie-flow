@@ -1,0 +1,3 @@
+ INFO dassie::front_door: nodes name this front door as their relay with DASSIE_RELAY='{"id":"3zof27i6qqi5katsrhjd732ozysr2hwgkl6owsq","publicKey":"oUTEsV5cVF8Pa0YVt_sCAAWXB2S9YdEGXcFxVthYESA","slhDsaPublicKey":"wKrZoDLHPyN4LVoOzBYkZUeuwIayhSHWcGkHLR7BPr4","url":"https://localhost:46300"}'
+ INFO dassie::front_door: front door serving domain=kidgarten-moved.localhost
+ WARN dassie::front_door: no bootstrap nodes: no names are served (set DASSIE_BOOTSTRAP_NODES)

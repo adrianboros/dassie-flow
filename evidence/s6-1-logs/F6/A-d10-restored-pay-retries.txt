@@ -1,0 +1,12 @@
+try 1 22:08:48 Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed
+  ERROR at 1797199730474: the rate to the receiver could not be measured
+try 2 22:09:10 Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed
+  ERROR at 1797199752285: the rate to the receiver could not be measured
+try 3 22:09:32 Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed, withdrawn for room
+  ERROR at 1797199772560: there is no route to the recipient
+try 4 22:09:52 Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed, withdrawn for room
+  ERROR at 1797199792824: there is no route to the recipient
+try 5 22:10:12 
+  ERROR at 1797199813099: there is no route to the recipient
+try 6 22:10:33 
+  ERROR at 1797199833385: there is no route to the recipient

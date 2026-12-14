@@ -1,0 +1,602 @@
+node-stub 1: 4 nodes, 2 bootstrap
+  pass in 44.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 3
+node-stub 2: 4 nodes, 2 bootstrap
+  pass in 65.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 1
+node-stub 3: 3 nodes, 1 bootstrap
+  pass in 41.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 4: 2 nodes, 2 bootstrap
+  pass in 26.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 1
+node-stub 5: 2 nodes, 2 bootstrap
+  pass in 28.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 6: 4 nodes, 1 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 7: 5 nodes, 1 bootstrap
+  pass in 79.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 8: 3 nodes, 1 bootstrap
+  pass in 38.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 4
+node-stub 9: 3 nodes, 2 bootstrap
+  pass in 36.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 10: 4 nodes, 1 bootstrap
+  pass in 58.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 4
+node-stub 11: 4 nodes, 1 bootstrap
+  pass in 54.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 12: 2 nodes, 1 bootstrap
+  pass in 34.00ms
+  reached URLs checked over HTTPS 1, crashes 2
+node-stub 13: 5 nodes, 2 bootstrap
+  pass in 64.00ms
+  reached URLs checked over HTTPS 16, crashes 2, fulfills lost to crashes 1
+node-stub 14: 5 nodes, 2 bootstrap
+  pass in 98.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 2
+node-stub 15: 4 nodes, 1 bootstrap
+  pass in 51.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 16: 5 nodes, 2 bootstrap
+  pass in 89.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 2
+node-stub 17: 4 nodes, 2 bootstrap
+  pass in 59.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 18: 5 nodes, 1 bootstrap
+  pass in 73.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 1
+node-stub 19: 2 nodes, 1 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 1, crashes 2, fulfills lost to crashes 2
+node-stub 20: 5 nodes, 2 bootstrap
+  pass in 73.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 21: 3 nodes, 2 bootstrap
+  pass in 31.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 22: 5 nodes, 2 bootstrap
+  pass in 92.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 23: 5 nodes, 2 bootstrap
+  pass in 77.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 24: 2 nodes, 1 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 2, crashes 2, fulfills lost to crashes 1
+node-stub 25: 5 nodes, 2 bootstrap
+  pass in 73.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 26: 4 nodes, 2 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 9, crashes 2
+node-stub 27: 2 nodes, 2 bootstrap
+  pass in 26.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 28: 4 nodes, 1 bootstrap
+  pass in 57.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 29: 3 nodes, 1 bootstrap
+  pass in 40.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 30: 2 nodes, 2 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 31: 3 nodes, 2 bootstrap
+  pass in 43.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 2
+node-stub 32: 4 nodes, 1 bootstrap
+  pass in 64.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 33: 4 nodes, 1 bootstrap
+  pass in 54.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 34: 3 nodes, 2 bootstrap
+  pass in 30.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 35: 3 nodes, 1 bootstrap
+  pass in 36.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 36: 5 nodes, 2 bootstrap
+  pass in 60.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 2
+node-stub 37: 5 nodes, 2 bootstrap
+  pass in 98.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 38: 5 nodes, 1 bootstrap
+  pass in 65.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 39: 5 nodes, 1 bootstrap
+  pass in 75.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 40: 5 nodes, 2 bootstrap
+  pass in 94.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 41: 2 nodes, 2 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 42: 2 nodes, 2 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 1
+node-stub 43: 4 nodes, 2 bootstrap
+  pass in 54.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 44: 3 nodes, 1 bootstrap
+  pass in 33.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 45: 4 nodes, 2 bootstrap
+  pass in 70.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 3
+node-stub 46: 4 nodes, 1 bootstrap
+  pass in 54.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 47: 4 nodes, 1 bootstrap
+  pass in 59.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 1
+node-stub 48: 2 nodes, 2 bootstrap
+  pass in 29.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 49: 5 nodes, 1 bootstrap
+  pass in 65.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 50: 5 nodes, 1 bootstrap
+  pass in 67.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 51: 5 nodes, 2 bootstrap
+  pass in 90.00ms
+  reached URLs checked over HTTPS 16, crashes 2
+node-stub 52: 5 nodes, 1 bootstrap
+  pass in 63.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 53: 2 nodes, 1 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 1
+node-stub 54: 3 nodes, 1 bootstrap
+  pass in 42.00ms
+  reached URLs checked over HTTPS 2, crashes 2, fulfills lost to crashes 2
+node-stub 55: 5 nodes, 1 bootstrap
+  pass in 76.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 56: 3 nodes, 1 bootstrap
+  pass in 32.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 57: 4 nodes, 1 bootstrap
+  pass in 65.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 58: 2 nodes, 2 bootstrap
+  pass in 20.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 59: 5 nodes, 1 bootstrap
+  pass in 75.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 60: 4 nodes, 2 bootstrap
+  pass in 54.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 4
+node-stub 61: 4 nodes, 1 bootstrap
+  pass in 53.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 62: 3 nodes, 2 bootstrap
+  pass in 39.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 63: 5 nodes, 2 bootstrap
+  pass in 96.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 1
+node-stub 64: 2 nodes, 1 bootstrap
+  pass in 25.00ms
+  reached URLs checked over HTTPS 1, crashes 2, fulfills lost to crashes 2
+node-stub 65: 5 nodes, 1 bootstrap
+  pass in 60.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 2
+node-stub 66: 2 nodes, 2 bootstrap
+  pass in 33.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 67: 4 nodes, 2 bootstrap
+  pass in 60.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 68: 5 nodes, 1 bootstrap
+  pass in 75.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 69: 5 nodes, 2 bootstrap
+  pass in 79.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 70: 2 nodes, 1 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 1, crashes 2
+node-stub 71: 4 nodes, 1 bootstrap
+  pass in 54.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 72: 4 nodes, 2 bootstrap
+  pass in 56.00ms
+  reached URLs checked over HTTPS 9, crashes 2
+node-stub 73: 5 nodes, 1 bootstrap
+  pass in 81.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 74: 2 nodes, 2 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 75: 5 nodes, 1 bootstrap
+  pass in 60.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 76: 5 nodes, 1 bootstrap
+  pass in 75.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 77: 5 nodes, 1 bootstrap
+  pass in 86.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 78: 3 nodes, 2 bootstrap
+  pass in 31.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 4
+node-stub 79: 5 nodes, 1 bootstrap
+  pass in 75.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 80: 4 nodes, 1 bootstrap
+  pass in 53.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 2
+node-stub 81: 5 nodes, 2 bootstrap
+  pass in 81.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 2
+node-stub 82: 2 nodes, 2 bootstrap
+  pass in 26.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 83: 5 nodes, 1 bootstrap
+  pass in 74.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 3
+node-stub 84: 5 nodes, 2 bootstrap
+  pass in 77.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 85: 2 nodes, 2 bootstrap
+  pass in 20.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 86: 3 nodes, 2 bootstrap
+  pass in 44.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 87: 2 nodes, 1 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 88: 3 nodes, 1 bootstrap
+  pass in 31.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 89: 5 nodes, 1 bootstrap
+  pass in 68.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 90: 2 nodes, 2 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 91: 3 nodes, 2 bootstrap
+  pass in 38.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 92: 3 nodes, 2 bootstrap
+  pass in 30.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 93: 5 nodes, 1 bootstrap
+  pass in 91.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 94: 4 nodes, 1 bootstrap
+  pass in 45.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 95: 2 nodes, 1 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 1, crashes 2
+node-stub 96: 4 nodes, 2 bootstrap
+  pass in 83.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 3
+node-stub 97: 3 nodes, 1 bootstrap
+  pass in 39.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 98: 5 nodes, 1 bootstrap
+  pass in 74.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 99: 4 nodes, 1 bootstrap
+  pass in 62.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 2
+node-stub 100: 4 nodes, 2 bootstrap
+  pass in 58.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 2
+node-stub 101: 4 nodes, 1 bootstrap
+  pass in 57.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 2
+node-stub 102: 3 nodes, 1 bootstrap
+  pass in 36.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 103: 2 nodes, 2 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 104: 3 nodes, 1 bootstrap
+  pass in 38.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 105: 2 nodes, 2 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 106: 5 nodes, 1 bootstrap
+  pass in 71.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 1
+node-stub 107: 5 nodes, 1 bootstrap
+  pass in 71.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 108: 2 nodes, 2 bootstrap
+  pass in 25.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 109: 2 nodes, 2 bootstrap
+  pass in 22.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 110: 4 nodes, 2 bootstrap
+  pass in 55.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 1
+node-stub 111: 3 nodes, 2 bootstrap
+  pass in 45.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 112: 4 nodes, 2 bootstrap
+  pass in 65.00ms
+  reached URLs checked over HTTPS 9, crashes 2
+node-stub 113: 2 nodes, 2 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 114: 5 nodes, 1 bootstrap
+  pass in 68.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 115: 2 nodes, 2 bootstrap
+  pass in 31.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 116: 2 nodes, 1 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 1, crashes 2
+node-stub 117: 3 nodes, 2 bootstrap
+  pass in 44.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 118: 5 nodes, 2 bootstrap
+  pass in 80.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 3
+node-stub 119: 4 nodes, 2 bootstrap
+  pass in 66.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 2
+node-stub 120: 5 nodes, 2 bootstrap
+  pass in 77.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 121: 2 nodes, 2 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 122: 5 nodes, 2 bootstrap
+  pass in 71.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 123: 5 nodes, 1 bootstrap
+  pass in 65.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 124: 5 nodes, 2 bootstrap
+  pass in 69.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 125: 4 nodes, 2 bootstrap
+  pass in 66.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 2
+node-stub 126: 5 nodes, 1 bootstrap
+  pass in 76.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 1
+node-stub 127: 2 nodes, 2 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 128: 2 nodes, 2 bootstrap
+  pass in 21.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 129: 3 nodes, 2 bootstrap
+  pass in 44.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 1
+node-stub 130: 2 nodes, 2 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 131: 4 nodes, 1 bootstrap
+  pass in 58.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 132: 5 nodes, 1 bootstrap
+  pass in 74.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 1
+node-stub 133: 5 nodes, 1 bootstrap
+  pass in 64.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 134: 5 nodes, 2 bootstrap
+  pass in 94.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 135: 4 nodes, 2 bootstrap
+  pass in 52.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 1
+node-stub 136: 5 nodes, 2 bootstrap
+  pass in 76.00ms
+  reached URLs checked over HTTPS 16, crashes 2
+node-stub 137: 4 nodes, 2 bootstrap
+  pass in 47.00ms
+  reached URLs checked over HTTPS 9, crashes 2
+node-stub 138: 2 nodes, 1 bootstrap
+  pass in 18.00ms
+  reached URLs checked over HTTPS 2, crashes 2, fulfills lost to crashes 3
+node-stub 139: 4 nodes, 2 bootstrap
+  pass in 67.00ms
+  reached URLs checked over HTTPS 9, crashes 2
+node-stub 140: 3 nodes, 1 bootstrap
+  pass in 42.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 141: 2 nodes, 2 bootstrap
+  pass in 25.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 142: 5 nodes, 1 bootstrap
+  pass in 66.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 143: 2 nodes, 1 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 144: 2 nodes, 2 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 145: 5 nodes, 1 bootstrap
+  pass in 68.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 146: 5 nodes, 2 bootstrap
+  pass in 72.00ms
+  reached URLs checked over HTTPS 12, crashes 2, fulfills lost to crashes 1
+node-stub 147: 3 nodes, 2 bootstrap
+  pass in 34.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 148: 2 nodes, 2 bootstrap
+  pass in 28.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 149: 3 nodes, 1 bootstrap
+  pass in 39.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 150: 2 nodes, 2 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 151: 2 nodes, 1 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 2, crashes 2, fulfills lost to crashes 2
+node-stub 152: 2 nodes, 2 bootstrap
+  pass in 21.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 153: 4 nodes, 2 bootstrap
+  pass in 59.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 154: 5 nodes, 2 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 155: 3 nodes, 2 bootstrap
+  pass in 38.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 156: 5 nodes, 1 bootstrap
+  pass in 69.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 157: 5 nodes, 1 bootstrap
+  pass in 74.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 158: 3 nodes, 2 bootstrap
+  pass in 43.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 159: 2 nodes, 2 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 160: 4 nodes, 1 bootstrap
+  pass in 59.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 1
+node-stub 161: 3 nodes, 1 bootstrap
+  pass in 39.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 162: 2 nodes, 2 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 163: 2 nodes, 1 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 1
+node-stub 164: 3 nodes, 1 bootstrap
+  pass in 36.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 165: 5 nodes, 2 bootstrap
+  pass in 69.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 166: 2 nodes, 1 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 167: 5 nodes, 1 bootstrap
+  pass in 62.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 1
+node-stub 168: 2 nodes, 1 bootstrap
+  pass in 23.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 169: 3 nodes, 2 bootstrap
+  pass in 41.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 170: 5 nodes, 1 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 171: 3 nodes, 2 bootstrap
+  pass in 40.00ms
+  reached URLs checked over HTTPS 4, crashes 2, fulfills lost to crashes 2
+node-stub 172: 2 nodes, 2 bootstrap
+  pass in 29.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 173: 5 nodes, 1 bootstrap
+  pass in 62.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 174: 5 nodes, 1 bootstrap
+  pass in 70.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 175: 4 nodes, 1 bootstrap
+  pass in 52.00ms
+  reached URLs checked over HTTPS 3, crashes 2, fulfills lost to crashes 1
+node-stub 176: 4 nodes, 2 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 2
+node-stub 177: 3 nodes, 2 bootstrap
+  pass in 36.00ms
+  reached URLs checked over HTTPS 8, crashes 2, fulfills lost to crashes 2
+node-stub 178: 4 nodes, 1 bootstrap
+  pass in 55.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 179: 4 nodes, 2 bootstrap
+  pass in 56.00ms
+  reached URLs checked over HTTPS 9, crashes 2, fulfills lost to crashes 2
+node-stub 180: 5 nodes, 1 bootstrap
+  pass in 70.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 181: 2 nodes, 2 bootstrap
+  pass in 25.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 182: 2 nodes, 1 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 183: 2 nodes, 1 bootstrap
+  pass in 24.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 184: 3 nodes, 1 bootstrap
+  pass in 35.00ms
+  reached URLs checked over HTTPS 2, crashes 2
+node-stub 185: 4 nodes, 2 bootstrap
+  pass in 58.00ms
+  reached URLs checked over HTTPS 9, crashes 2
+node-stub 186: 2 nodes, 2 bootstrap
+  pass in 27.00ms
+  reached URLs checked over HTTPS 3, crashes 2
+node-stub 187: 3 nodes, 1 bootstrap
+  pass in 34.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 1
+node-stub 188: 5 nodes, 1 bootstrap
+  pass in 63.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 189: 5 nodes, 2 bootstrap
+  pass in 73.00ms
+  reached URLs checked over HTTPS 16, crashes 2
+node-stub 190: 3 nodes, 2 bootstrap
+  pass in 40.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 191: 4 nodes, 2 bootstrap
+  pass in 59.00ms
+  reached URLs checked over HTTPS 6, crashes 2, fulfills lost to crashes 2
+node-stub 192: 3 nodes, 1 bootstrap
+  pass in 38.00ms
+  reached URLs checked over HTTPS 6, crashes 2
+node-stub 193: 5 nodes, 1 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 194: 4 nodes, 2 bootstrap
+  pass in 53.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+node-stub 195: 5 nodes, 1 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 196: 2 nodes, 1 bootstrap
+  pass in 19.00ms
+  reached URLs checked over HTTPS 2, crashes 2, fulfills lost to crashes 2
+node-stub 197: 5 nodes, 1 bootstrap
+  pass in 59.00ms
+  reached URLs checked over HTTPS 4, crashes 2
+node-stub 198: 2 nodes, 1 bootstrap
+  pass in 21.00ms
+  reached URLs checked over HTTPS 1, crashes 2, fulfills lost to crashes 1
+node-stub 199: 3 nodes, 2 bootstrap
+  pass in 41.00ms
+  reached URLs checked over HTTPS 8, crashes 2
+node-stub 200: 5 nodes, 2 bootstrap
+  pass in 61.00ms
+  reached URLs checked over HTTPS 12, crashes 2
+200 runs: 200 passed, 0 unsupported, 0 broke safety, 0 broke liveness
+together they reached URLs checked over HTTPS 1207, crashes 400, fulfills lost to crashes 142

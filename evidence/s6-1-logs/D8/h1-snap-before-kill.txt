@@ -1,0 +1,54 @@
+%{
+  at: ~U[2026-12-13 21:47:36.023532Z],
+  obligations: [
+    %{state: :paid, o: "o-trip-f01", applied: 45000000000, outstanding: 0},
+    %{
+      state: :open,
+      o: "o-trip-f02",
+      applied: 10000000000,
+      outstanding: 15000000000
+    },
+    %{state: :open, o: "o-trip-f03", applied: 0, outstanding: 25000000000}
+  ],
+  attempts: [
+    %{
+      id: "att-WMj6mpwNMVw",
+      state: :receiving,
+      o: "o-trip-f02",
+      url: "9a41346b-e126-419d-99a9-88720301ca1e"
+    },
+    %{
+      id: "att-dEJT9Rhna4w",
+      state: :complete,
+      o: "o-trip-f01",
+      url: "2da6b656-8a5e-4561-a258-b125f41bfe52"
+    },
+    %{
+      id: "att-y7XdYevJHxo",
+      state: :open,
+      o: "o-trip-f03",
+      url: "4502ec81-34ae-4a57-93d0-b1539eccbcb4"
+    }
+  ],
+  receipts: [
+    %{
+      matched: nil,
+      url: "2da6b656-8a5e-4561-a258-b125f41bfe52",
+      amount: 45000000000,
+      attempt: "att-dEJT9Rhna4w"
+    },
+    %{
+      matched: nil,
+      url: "9a41346b-e126-419d-99a9-88720301ca1e",
+      amount: 10000000000,
+      attempt: "att-WMj6mpwNMVw"
+    }
+  ],
+  trip: %{
+    progress: 55000000000,
+    applied: 55000000000,
+    outstanding: 545000000000,
+    received: 55000000000,
+    owed: 600000000000
+  }
+}

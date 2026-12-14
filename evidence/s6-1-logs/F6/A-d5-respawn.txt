@@ -1,0 +1,1 @@
+2026-12-13T21:59:04.613Z pid 71879: target/debug/dassie daemon --http-port 40005 --https-port 41005 --listen 127.0.0.1 --feed-listen 127.0.0.1:42005

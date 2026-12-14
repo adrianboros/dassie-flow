@@ -1,0 +1,38 @@
+== B1-two-uplinks: d5 pid 92195
+kill -KILL d5 at 2026-12-13T22:15:30 (1797200130000)
+d5 gone at 2026-12-13T22:15:31
+-- in-flight payment d8 -> d6 20 USD
+quote at 1797200126882
+sent at 1797200126907
+"sentAmount":"0"
+"state":"sending"
+"failure":""
+10s: sending sent 19700000000
+ended at 1797200137927
+"sentAmount":"20000000000"
+"state":"completed"
+"failure":""
+-- new payment d8 -> d6 1 USD, d5 down
+quote at 1797200138011
+sent at 1797200138036
+"sentAmount":"0"
+"state":"sending"
+"failure":""
+ended at 1797200139038
+"sentAmount":"1000000000"
+"state":"completed"
+"failure":""
+-- new payment d9 (one uplink) -> d6 1 USD, d5 down
+ERROR at 1797200149140: the rate to the receiver could not be measured
+-- new payment d10 -> d7 1 XRP, d5 down
+quote at 1797200149243
+sent at 1797200149268
+"sentAmount":"0"
+"state":"sending"
+"failure":""
+ended at 1797200150270
+"sentAmount":"1000000000"
+"state":"completed"
+"failure":""
+-- new payment d10 -> d6 1 USD (cross-asset), d5 down
+ERROR at 1797200160375: the rate to the receiver could not be measured

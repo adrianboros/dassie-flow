@@ -1,0 +1,10 @@
+{"att-eX0bPknrLyw", :open,
+ {:error,
+  {:authorise, "att-eX0bPknrLyw",
+   %{
+     "code" => "transport",
+     "message" => "Open Payments HTTP request failed",
+     "outcome" => "none",
+     "retriable" => true
+   }}},
+ "%{error: %{\"code\" => \"transport\", \"message\" => \"Open Payments HTTP request failed\", \"outcome\" => \"none\", \"retriable\" => true}, stage: :authorise_failed}"}

@@ -77,7 +77,7 @@ Seen on 0.4.5 (`610efe75`).
 
 ## 2. A node behind a front door other than `dassiepay.net` cannot pay as an Open Payments client
 
-**Status: ready, to file after the demo.** Final text below, checked on Dassie `610efe75` (upstream `main` was still that commit): no duplicate among Dassie's issues, and every spec anchor and code location exists. File it as it stands, after checking `main` again. Kind: design question; no pull request, since it wants a decision from the maintainers. Not needed for the demo, which runs with [`../patches/periphery-main-name.patch`](../patches/periphery-main-name.patch) (debug builds only).
+**Status: ready for the owner's review; to file after the demo.** Checked on Dassie `610efe75`, which was still upstream `main`: no duplicate, every citation exists. **Issue only, no pull request:** under Dassie's rules (`AGENTS.md`, `spec/README.md`) a choice between real alternatives is a decision in `spec/decisions/` before the code, and the choice is the maintainers'. The issue proposes that decision in their decisions' shape, and points at the line of `spec/decisions/default-relay.md` that our runs contradict. It also carries the S4.3 gate's finding that a chosen main name must keep the signed-answer check. Not needed for the demo, which runs with [`../patches/periphery-main-name.patch`](../patches/periphery-main-name.patch) (debug builds only).
 
 Title: *A node behind a front door other than dassiepay.net cannot pay as an Open Payments client*
 
@@ -89,6 +89,8 @@ A node without a hostname that keeps a front door other than `dassiepay.net` as 
 400 {"error":{"code":"invalid_request","description":"the receiver cannot be read: the other wallet refused, with 401"}}
 ```
 
+Paying STREAM credentials still works, since no grant is involved.
+
 ### How it showed
 
 A dev network with a front door of its own (domain `kidgarten.localhost`), a periphery node pinned to a core node, and the receiving node with a hostname. Timestamps from the nodes' debug logs:
@@ -96,27 +98,33 @@ A dev network with a front door of its own (domain `kidgarten.localhost`), a per
 - the payer's request to the receiving node's `/gnap` arrives;
 - 30 ms later the receiving node connects to the public `dassiepay.net` front door, to fetch `https://<payer's node ID>.dassiepay.net/.well-known/pay/jwks.json`;
 - that front door answers `503 {"error":{"code":"unavailable","description":"the node is not connected to this front door"}}`;
-- the payer's quote fails 1 ms after that connection ends, with the 401 above. Without the key set the receiving node refuses the grant with `401 invalid_client` (`open_payments/auth.rs`, which answers "the client's keys: …" when it cannot get them).
+- the payer's quote fails 1 ms after that connection ends, with the 401 above. Without the key set the receiving node refuses the grant with `401 invalid_client` (`open_payments/auth.rs`, "the client's keys: …").
 
-No other connection left the machine in a five-minute run with peering and hub joining. With the node's front-door name as its main name (a local patch), the receiving node fetched the key set through the run's front door, the grant was approved, and the payment completed.
+No other connection left the machine in a five-minute run with peering and hub joining. With the node's front-door name as its main name (a local, debug-only patch), the receiving node fetched the key set through the run's front door, the grant was approved, and the payment completed.
 
 ### Cause
 
 - `spec/areas/payments.md#the-nodes-names`: "The first name is the main one: the node's name to its owner, and as a client of other wallets". For a node without a hostname the first name is always `<node ID>.dassiepay.net` (`Names::new` in `crates/dassie-node/src/open_payments/mod.rs`), whatever its relay; names its owner adds come after it.
 - `open_payments/client.rs` (`incoming_token`) sends that main name as the grant's `client`, so the other wallet looks for the node's keys there.
-- `spec/areas/node.md#a-chosen-relay` and `spec/areas/http.md#front-doors` support a front door other than the default, and a node keeps one relay, so the node's `dassiepay.net` name then reaches no one. `payments.md#the-nodes-names` says so ("The wallet says when its name may reach no one"), and `tests/e2e/front_door_test.ts` notes it too ("a node reads another node's as an Open Payments client known by its main name, `<node ID>.dassiepay.net`, whose key the other node would fetch from the public front door, which no test reaches").
+- `spec/areas/node.md#a-chosen-relay` and `spec/areas/http.md#front-doors` support a front door other than the default, and a node keeps one relay, so its `dassiepay.net` name then reaches no one. `payments.md#the-nodes-names` says so ("The wallet says when its name may reach no one"), and `tests/e2e/front_door_test.ts` keeps its incoming payment on the periphery node for this reason ("a node reads another node's as an Open Payments client known by its main name, `<node ID>.dassiepay.net`, whose key the other node would fetch from the public front door, which no test reaches").
 
-What the spec does not say is the consequence: such a node can be paid but cannot pay another wallet over Open Payments, and no test covers a node behind another front door acting as a client.
+### Where the spec and this differ
 
-### Options
+`spec/decisions/default-relay.md`, under *Accepted*, says that while the default front door is down "Nothing else depends on it: peering, sending, the wallet and names the owner added through another front door work without it." For a node without a hostname, sending to another wallet over Open Payments does depend on it: its key set is fetched there. And for a node that chose another front door, it never works. No area doc says that such a node can be paid but cannot pay other wallets over Open Payments, and no test covers a node behind another front door acting as a client.
 
-This is a choice between real alternatives, so it may want a decision in `spec/decisions/` rather than a fix:
+### A proposed decision
 
-1. **The chosen front door's name is the main one** when the node's relay is a front door at which it is named (an added name `<node ID>.<that domain>`). Other wallets would then know the node by that name, which `payments.md#the-nodes-names` weighs against ("Changing it changes how other wallets know the node").
-2. **The owner chooses the main name** among the names they added, and the wallet warns that other wallets will know the node by the new name.
-3. **Keep the rule and say it:** `payments.md#the-node-as-a-client`, the wallet's warning and the docs state that a node on another front door cannot pay other wallets over Open Payments.
+This is a choice between real alternatives, so it wants a decision in `spec/decisions/` before code. In the shape of the decisions there:
 
-For dev networks, option 1 could apply to a scenario's own front door alone (`ScenarioOptions.frontDoor`), behind a switch only a debug build takes, as `DASSIE_DEV_CORE_NODES` is. That is what we did locally to run a periphery payer end to end; happy to share it, but it is not a proposal for the design.
+**Facts.** A node without a hostname signs as a client by its main name; its main name is always its `dassiepay.net` one; a node keeps one relay; other wallets find a client's keys at its wallet address; and the node's client takes an answer under `dassiepay.net` only when signed by the node of the host's ID or the name's holder, but "elsewhere, at other wallets and owners' domains, answers are taken as they come" (`payments.md#signed-responses`).
+
+**Options.**
+
+1. *The chosen front door's name is the main one,* when the node's relay is a front door at which it is named (an added name `<node ID>.<that domain>`). Other wallets then know the node by that name, which `payments.md#the-nodes-names` weighs against ("Changing it changes how other wallets know the node"). **It must keep the signed-answer check:** under any domain but `dassiepay.net` a client takes answers as they come, so a node fetching such a client's key set would trust whatever that front door serves, and the front door's operator could substitute the keys and act as the client. The check that `dassiepay.net` hosts get (signed by the node of the host's ID) would have to apply to the chosen front door's domain too, which needs the node to know that domain is a front door (its relay entry says so).
+2. *The owner chooses the main name* among the names they added, with the wallet warning that other wallets will know the node by it. The same signed-answer condition applies.
+3. *Keep the rule and say it:* `payments.md#the-node-as-a-client`, `default-relay.md`'s *Accepted*, the wallet's relay warning and the docs state that a node on another front door cannot pay other wallets over Open Payments, only STREAM credentials.
+
+For dev networks, option 1 could apply to a scenario's own front door alone (`ScenarioOptions.frontDoor`), behind a switch only a debug build takes, as `DASSIE_DEV_CORE_NODES` is. We did that locally to run a periphery payer end to end. It skips the signed-answer check, which is fine on one machine and not for a release, so it is not proposed as the design.
 
 ### To reproduce
 
@@ -126,7 +134,7 @@ Seen on 0.4.5 (`610efe75`).
 
 ## 3. "The other wallet refused, with 401" hides why
 
-**Status: ready, to file after the demo, after issue 2,** whose number replaces "issue 2" in the text. Kind: small improvement to an error message; no pull request. It changes no behaviour, so nothing waits on it.
+**Status: ready for the owner's review; to file after the demo, after issue 2,** whose number replaces "issue 2". **With a pull request,** as issue 1: [`../patches/client-refusal-reason.patch`](../patches/client-refusal-reason.patch), applies alone on `610efe75`. Code, its test and the spec change go together, as Dassie's rules ask. Dassie's checks pass in its dev shell: fmt, workspace clippy with `-D warnings`, all `dassie-node` tests, and the spec, docs and map tests. `node --run check` passes on macOS.
 
 Title: *'The other wallet refused, with 401' drops the other wallet's reason*
 
@@ -154,7 +162,47 @@ the other wallet refused, with 401 invalid_client: the client's keys: …
 
 Bounded in length, and with control and direction-changing characters removed, as the owner's Send treats other wallets' text (`spec/areas/payments.md#the-owners-send`). A body that is not in that form keeps today's message.
 
+A pull request with this follows.
+
 Seen on 0.4.5 (`610efe75`).
+
+### The pull request for issue 3
+
+Title: *fix(payments): say why another wallet refused the node as a client*
+
+Fixes issue 3.
+
+#### Why
+
+When another wallet refuses a request the node makes as an Open Payments client, the node reports only the status ("the other wallet refused, with 401"), though the answer says why in the specs' error form. A node that cannot get its own keys fetched (`invalid_client`, "the client's keys: …") then looks, to its owner and to the app that asked, like an app without a grant. Issue 2 is one case.
+
+#### What changes
+
+- **Client** (`open_payments/client.rs`): `ClientError::Refused` carries the other wallet's reason beside the status, and `parse` reads it from the answer: `error.code` and `error.description`, or a GNAP code alone (`"error": "<code>"`). It shows as "the other wallet refused, with 401 invalid_client: the client's keys: …". An answer without a reason in that form keeps today's message.
+- **Other wallets' text, one cleaner:** the reason goes through `plain`, the filter the owner's Send already applies to other wallets' public names and descriptions (no control or direction-changing characters), moved from `rpc/send.rs` beside the client so both use it. It is cut at `MAX_REFUSAL_CHARS` (256 characters).
+- `spending.rs` and `rpc/send.rs` match the two-field variant; the status codes they map to are unchanged.
+- **Spec:** `payments.md#the-node-as-a-client` gains "A refusal says why"; `#the-owners-send` lists a refusal's reason among the other wallets' text that is cleaned.
+
+#### Choices and trade-offs
+
+- **Another wallet's words reach the node's own answers.** A quote whose receiver refused now carries that wallet's reason in the node's error to the client app, not only to the owner. It is cleaned, bounded and JSON-encoded like any description the node writes, and it is what the app needs to tell "my grant is wrong" from "the payer's node cannot be reached as a client". Logging it alone would leave the app and the owner where they are now.
+- **No decision file:** no real alternative was weighed beyond passing the reason on or not.
+- **No docs page changes:** the docs quote no client error text, and the errors page lists ILP reject codes only.
+
+#### Tests
+
+The test that would have caught it: `a_refusal_says_why_when_the_other_wallet_does` (`open_payments/client.rs`) parses refusals in the error form and as a GNAP code, strips control and direction-changing characters, bounds a long reason, and keeps the status alone for bodies without a reason.
+
+In the dev shell (`nix develop`, aarch64-linux):
+
+- `cargo fmt --check`
+- `cargo clippy --all-targets -- -D warnings` (workspace)
+- `cargo test -p dassie-node` (the whole crate)
+- `node --test scripts/spec_test.ts`, `node --test apps/website/docs_test.ts`, `node --test apps/website/src/architecture/map_test.ts`
+
+And `node --run build:wasm && node --run check` (on macOS, outside the dev shell, which has no darwin shell).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ## Not an issue: two integration tests that fail on macOS
 

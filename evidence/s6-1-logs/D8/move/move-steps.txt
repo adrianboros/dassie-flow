@@ -1,0 +1,54 @@
+move start 2026-12-13T21:51:16.3NZ
+front door pid 44936
+front door stopped 2026-12-13T21:51:16.3NZ
+2026-12-13T21:51:16.518Z pid 63751: target/debug/dassie front-door
+  DASSIE_LOG=debug
+  DASSIE_FRONT_DOOR_DOMAIN=kidgarten-moved.localhost
+  DASSIE_FRONT_DOOR_HTTPS_LISTEN=127.0.0.1:46300
+  DASSIE_FRONT_DOOR_QUIC_LISTEN=127.0.0.1:46300
+  DASSIE_FRONT_DOOR_CERTIFICATE=~/dassie-dev/s6-1-moved-door/front-door.pem
+  DASSIE_FRONT_DOOR_CERTIFICATE_KEY=~/dassie-dev/s6-1-moved-door/front-door-key.pem
+  DASSIE_FRONT_DOOR_KEY_FILE=~/dassie-dev/s6-1-state-A/front-door/front-door.key
+  DASSIE_FRONT_DOOR_RELAY_URL=https://localhost:46300
+  DASSIE_BOOTSTRAP_NODES=[]
+  DASSIE_PEER_ALLOW_PRIVATE=1
+  DASSIE_DEV_TIMINGS=1
+d8 pid 44970 stop 2026-12-13T21:51:24Z
+d8 stopped 2026-12-13T21:51:24Z
+2026-12-13T21:51:24.308Z pid 64264: target/debug/dassie daemon --http-port 40008 --https-port 41008 --listen 127.0.0.1 --feed-listen 127.0.0.1:42008
+  DASSIE_LOG=debug
+  DASSIE_DEV_WALLET_DIR=~/dassie-dev/wt-s6-1/apps/wallet/dist-dev
+  DASSIE_UPLINKS=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  DASSIE_PUBLIC_NAMES=w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten-moved.localhost
+  DASSIE_DEV_MAIN_PUBLIC_NAME=1
+  DASSIE_STATE_DIRECTORY=~/dassie-dev/s6-1-state-A/data/d8/state
+  DASSIE_IPC_SOCKET_PATH=/tmp/dassie-dev-64071da0aafc/d8.sock
+  DASSIE_EXTRA_CA_FILE=~/Library/Application Support/mkcert/rootCA.pem
+  DASSIE_PEER_ALLOW_PRIVATE=1
+  DASSIE_DEV_TIMINGS=1
+d9 pid 44971 stop 2026-12-13T21:51:24Z
+d9 stopped 2026-12-13T21:51:24Z
+2026-12-13T21:51:24.691Z pid 64278: target/debug/dassie daemon --http-port 40009 --https-port 41009 --listen 127.0.0.1 --feed-listen 127.0.0.1:42009
+  DASSIE_LOG=debug
+  DASSIE_DEV_WALLET_DIR=~/dassie-dev/wt-s6-1/apps/wallet/dist-dev
+  DASSIE_UPLINKS=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  DASSIE_PUBLIC_NAMES=zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten-moved.localhost
+  DASSIE_DEV_MAIN_PUBLIC_NAME=1
+  DASSIE_STATE_DIRECTORY=~/dassie-dev/s6-1-state-A/data/d9/state
+  DASSIE_IPC_SOCKET_PATH=/tmp/dassie-dev-64071da0aafc/d9.sock
+  DASSIE_EXTRA_CA_FILE=~/Library/Application Support/mkcert/rootCA.pem
+  DASSIE_PEER_ALLOW_PRIVATE=1
+  DASSIE_DEV_TIMINGS=1
+d10 pid 44972 stop 2026-12-13T21:51:24Z
+d10 stopped 2026-12-13T21:51:25Z
+2026-12-13T21:51:25.080Z pid 64292: target/debug/dassie daemon --http-port 40010 --https-port 41010 --listen 127.0.0.1 --feed-listen 127.0.0.1:42010
+  DASSIE_LOG=debug
+  DASSIE_DEV_WALLET_DIR=~/dassie-dev/wt-s6-1/apps/wallet/dist-dev
+  DASSIE_UPLINKS=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  DASSIE_PUBLIC_NAMES=uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten-moved.localhost
+  DASSIE_DEV_MAIN_PUBLIC_NAME=1
+  DASSIE_STATE_DIRECTORY=~/dassie-dev/s6-1-state-A/data/d10/state
+  DASSIE_IPC_SOCKET_PATH=/tmp/dassie-dev-64071da0aafc/d10.sock
+  DASSIE_EXTRA_CA_FILE=~/Library/Application Support/mkcert/rootCA.pem
+  DASSIE_PEER_ALLOW_PRIVATE=1
+  DASSIE_DEV_TIMINGS=1

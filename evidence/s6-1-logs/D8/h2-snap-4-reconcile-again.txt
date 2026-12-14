@@ -1,0 +1,36 @@
+%{
+  at: ~U[2026-12-13 21:48:59.665846Z],
+  obligations: [
+    %{state: :open, outstanding: 45000000000, applied: 0, o: "o-trip-f01"},
+    %{state: :open, outstanding: 25000000000, applied: 0, o: "o-trip-f02"},
+    %{state: :open, outstanding: 25000000000, applied: 0, o: "o-trip-f03"}
+  ],
+  attempts: [],
+  receipts: [
+    %{
+      matched: nil,
+      url: "2da6b656-8a5e-4561-a258-b125f41bfe52",
+      amount: 45000000000,
+      attempt: nil
+    },
+    %{
+      matched: nil,
+      url: "4502ec81-34ae-4a57-93d0-b1539eccbcb4",
+      amount: 25000000000,
+      attempt: nil
+    },
+    %{
+      matched: nil,
+      url: "9a41346b-e126-419d-99a9-88720301ca1e",
+      amount: 25000000000,
+      attempt: nil
+    }
+  ],
+  trip: %{
+    progress: 95000000000,
+    outstanding: 600000000000,
+    applied: 0,
+    owed: 600000000000,
+    received: 95000000000
+  }
+}

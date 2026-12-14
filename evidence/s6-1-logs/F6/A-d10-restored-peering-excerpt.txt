@@ -1,0 +1,64 @@
+ INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=false
+ INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+ INFO dassie::peer: withdrawn: its room stayed short of a packet peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+ INFO dassie::peer: ending a peering: collecting first, before the peer is told peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+ INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom by_us=true
+ INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+ INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=false
+ INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+ INFO dassie::peer: withdrawn: its room stayed short of a packet peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+ INFO dassie::peer: ending a peering: collecting first, before the peer is told peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+DEBUG dassie::settlement: the peer answered our request to settle peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa settling=308668000
+ INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom by_us=true
+ INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa

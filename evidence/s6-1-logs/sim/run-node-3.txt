@@ -1,0 +1,3 @@
+node 3: 10 nodes, 3 bootstrap, StubHub(4); latency 41–211 ms, loss 0‰, forgeries 6‰, clocks off by up to 4463 ms; chaos 195 s, every ~4352 ms: pay 1 crash 7 restart 0 cut 0 heal 0 ledger drop 0 lie 0 rotate 0 fail commit 2 end 0 ban 0 idle 2; 4 payments and 0 outgoing, up to 1837850847; nodes [0, 1, 2, 5, 9] cut off at 131 s for 1685 s
+  pass in 396.80ms
+  reached URLs checked over HTTPS 108, capped payments 1, clocks off 10, crashes 9, crashes mid-payment 1, failed commits 1, forgeries 27, forgeries anyone may send 24, forgeries refused 3, heal seconds 47, partitions 1, payments 4, prepares over a hub 54, settlements taken 47

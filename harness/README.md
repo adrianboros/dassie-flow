@@ -17,6 +17,9 @@ over Open Payments, and records what happened for the evidence and the network v
 - [`s5-3-front-door/`](s5-3-front-door/): resolve wallet addresses under a dev front door with the
   Open Payments SDK, check each answer's node signature with an independent verifier, and a
   stand-in dishonest front door (used for D7).
+- [`s6-1-recovery/`](s6-1-recovery/): start a stopped dev node again on its data, list a node's
+  grants, check grants and payments across a front-door domain change, and time a node's return
+  (used for D8, D9, F2 and F6).
 - [`network-view-feed/`](network-view-feed/): follow a running dev network's packets, hub events
   and XRP Ledger over the owner RPC into the network view's event format, and replay a recorded run
   log in Node (used for the network view, D2 and D4).

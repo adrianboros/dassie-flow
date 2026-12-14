@@ -1,0 +1,26 @@
+quote at 1797198874909 {"id":"bc3070ea-2610-40a3-a4cb-fd01565bcab1","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"debitAmount":"20202020203","receiver":"https://d6.localhost:41006/incoming-payments/f2d63f2d-ca0e-4d79-9423-4006e49b2a24","expiresAtUnixMs":"1797199174923","receiveAmount":{"value":"20000000000","assetCode":"USD","assetScale":9},"recipient":{"walletAddress":"https://d6.localhost:41006/pay/dsusd","paymentPointer":"$d6.localhost:41006/pay/dsusd","publicName":"d6","assetCode":"USD","assetScale":9,"isOwn":false}}
+sent at 1797198874933 {"id":"800a9ebb-7b32-4e9e-af39-3d3d4ee20c46","url":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten-moved.localhost/outgoing-payments/800a9ebb-7b32-4e9e-af39-3d3d4ee20c46","walletAddress":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten-moved.localhost/pay/dsusd","ledger":"hub-xrpl-testnet-dsusd+usd","assetCode":"USD","assetScale":9,"receiver":"https://d6.localhost:41006/incoming-payments/f2d63f2d-ca0e-4d79-9423-4006e49b2a24","debitAmount":"20202020203","sentAmount":"0","state":"sending","failure":"","client":"","quoteUrl":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten-moved.localhost/quotes/bc3070ea-2610-40a3-a4cb-fd01565bcab1","metadataJson":"","createdAtUnixMs":"1797198874931","recipientUrl":"https://d6.localhost:41006/pay/dsusd","recipientPointer":"$d6.localhost:41006/pay/dsusd","fixedDebit":false,"deliveredAmount":"0","receiveAmount":{"value":"20000000000","assetCode":"USD","assetScale":9}}
+  10s: sending sent 5900000000
+  20s: sending sent 5900000000
+  30s: sending sent 5900000000
+  40s: sending sent 5900000000
+  50s: sending sent 5900000000
+  60s: sending sent 5900000000
+  70s: sending sent 5900000000
+  80s: sending sent 5900000000
+  90s: sending sent 5900000000
+  100s: sending sent 5900000000
+  110s: sending sent 5900000000
+  120s: sending sent 5900000000
+  130s: sending sent 5900000000
+  140s: sending sent 5900000000
+  150s: sending sent 5900000000
+  160s: sending sent 5900000000
+  170s: sending sent 5900000000
+  180s: sending sent 5900000000
+  190s: sending sent 5900000000
+  200s: sending sent 5900000000
+  210s: sending sent 5900000000
+  220s: sending sent 5900000000
+  230s: sending sent 5900000000
+  240s: sending sent 5900000000

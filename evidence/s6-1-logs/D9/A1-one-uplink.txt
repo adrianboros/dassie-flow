@@ -1,0 +1,39 @@
+== A1-one-uplink: d5 pid 44968
+kill -KILL d5 at 2026-12-13T21:54:38 (1797198878000)
+d5 gone at 2026-12-13T21:54:39
+-- in-flight payment d8 -> d6 20 USD
+quote at 1797198874909
+sent at 1797198874933
+"sentAmount":"0"
+"state":"sending"
+"failure":""
+10s: sending sent 5900000000
+20s: sending sent 5900000000
+30s: sending sent 5900000000
+40s: sending sent 5900000000
+50s: sending sent 5900000000
+60s: sending sent 5900000000
+70s: sending sent 5900000000
+80s: sending sent 5900000000
+90s: sending sent 5900000000
+100s: sending sent 5900000000
+110s: sending sent 5900000000
+120s: sending sent 5900000000
+130s: sending sent 5900000000
+140s: sending sent 5900000000
+150s: sending sent 5900000000
+160s: sending sent 5900000000
+170s: sending sent 5900000000
+180s: sending sent 5900000000
+190s: sending sent 5900000000
+200s: sending sent 5900000000
+210s: sending sent 5900000000
+220s: sending sent 5900000000
+230s: sending sent 5900000000
+240s: sending sent 5900000000
+-- new payment d8 -> d6 1 USD, d5 down
+ERROR at 1797199115546: there is no route to the recipient
+-- new payment d10 -> d7 1 XRP, d5 down
+ERROR at 1797199115744: there is no route to the recipient
+-- new payment d10 -> d6 1 USD (cross-asset), d5 down
+ERROR at 1797199115871: there is no route to the recipient

@@ -1,0 +1,25 @@
+2026-12-13T21:58:43Z
+Dassie 0.4.5 is running, for 7 minutes (since 2026-12-13 21:51 UTC).
+  Address      https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten-moved.localhost/ (Open Payments only)
+               https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.dassiepay.net/ (Open Payments only)
+  Certificate  installed by hand, valid until 2029-03-13 21:43 UTC; the node does not renew it
+  Setup        done; the node ID is w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers
+  Relay        3zof27i6qqi5katsrhjd732ozysr2hwgkl6owsq at https://localhost:46300, connected
+  Balances     999.99998 XRP
+               48.0991 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 0 USD, in sync
+Dassie 0.4.5 is running, for 14 minutes (since 2026-12-13 21:43 UTC).
+  Address      https://d6.localhost:41006/
+  Certificate  installed by hand, valid until 2029-03-13 21:43 UTC; the node does not renew it
+  Setup        done; the node ID is eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+  Network      a member of the network, in its core, listed by 1 of 1 bootstrap nodes; peers: 0
+  Balances     999.99998 XRP
+               201.89675 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 998.79998 XRP, in sync
+               xrpl-testnet-dsusd+usd: 92.79277 USD, in sync
+               hub-xrpl-testnet-dsusd+usd: 106.90398 USD, in sync
+  Hub          hub-xrpl-testnet-dsusd: account 6, 106.32898 DSUSD, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:42006

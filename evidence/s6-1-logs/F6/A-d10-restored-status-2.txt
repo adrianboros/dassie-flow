@@ -1,0 +1,24 @@
+  Setup        done; the node ID is uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      none yet, so no payment reaches the node: it peers with core nodes that share one of its ledgers
+  Relay        3zof27i6qqi5katsrhjd732ozysr2hwgkl6owsq at https://localhost:46300, connected
+  Balances     950.0743 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 851.137642 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 95.936658 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 95.936658 XRP, in sync; 4 of 4 validators answering
+Settlement hub hub-xrpl-testnet-xrp
+  ID           fd41cf55a09d8f87153e1cba77f743d14b7f1c3eacd7adab193c78af4d40ab31
+  Account      account 7, 95.936658 XRP, in sync; 4 of 4 validators answering
+  Balance      95.936658 XRP spendable, 2 XRP reserve
+  Moved        147.862338 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         95.936658 XRP covers its 0 peerings at a largest packet each, and more; takes new peers
+  Paying       no holds
+  Taking       no holds
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.275 XRP, owes the node 0.10625 XRP
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-dsusd, credit 0.453775 USD, the node owes 0.121225 USD
+               w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq: hub-xrpl-testnet-dsusd, credit 0.475 USD, the node owes 0.060408 USD
+               zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a: hub-xrpl-testnet-dsusd, credit 0.475 USD, the node owes 0.197091 USD
+  Balances     1050.12730825 XRP
+               474.99543 DSUSD
+  Ledgers      xrpl-testnet-xrp+xrp: 946.29739 XRP, in sync

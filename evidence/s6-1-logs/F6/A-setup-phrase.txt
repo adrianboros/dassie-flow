@@ -1,0 +1,4 @@
+2026-12-13T22:06:51Z
+The passphrase in ~/dassie-dev/s6-1-logs/F6/d10.phrase is node uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi, of the test realm.
+Set the node up as uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi, in the test realm.
+The node's engine is running.

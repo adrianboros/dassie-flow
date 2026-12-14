@@ -1,0 +1,9 @@
+== d8
+subscribePendingGrants {"grants":[{"id":"31ca4a99-ac6f-4b5d-93d8-147b49dff125","key":"<redacted>","client":"https://localhost:4743/client","clientName":"Dassie Flow harness","createdAtUnixMs":"1797198395479","expiresAtUnixMs":"1797198995479"}]}
+subscribeGrants {"grants":[]}
+== d9
+subscribePendingGrants {"grants":[{"id":"9bdf7a01-50e5-4c83-a2ca-eff7fe96e5e0","key":"<redacted>","client":"https://localhost:4743/client","clientName":"Dassie Flow harness","createdAtUnixMs":"1797198395971","expiresAtUnixMs":"1797198995971"}]}
+subscribeGrants {"grants":[]}
+== d10
+subscribePendingGrants {"grants":[{"id":"70bf5b9c-081b-474a-9e6b-207aefeedc44","key":"<redacted>","client":"https://localhost:4743/client","clientName":"Dassie Flow harness","createdAtUnixMs":"1797198396447","expiresAtUnixMs":"1797198996447"}]}
+subscribeGrants {"grants":[]}
