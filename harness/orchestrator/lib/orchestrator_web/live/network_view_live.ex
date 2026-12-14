@@ -24,13 +24,22 @@ defmodule OrchestratorWeb.NetworkViewLive do
       import { NetworkView, parseLog } from "/network-view/network-view.js";
       const view = new NetworkView(document.getElementById("nv-root"), { live: true });
       window.view = view;
-      let last = 0, ready = false, buffer = [];
+      // The log is fetched before the socket subscribes, and a reconnect loses what was written
+      // meanwhile: a pushed event that leaves a gap in `seq` fetches the log again first.
+      let last = 0, busy = true, buffer = [];
       const apply = (ev) => { if (ev.seq > last) { last = ev.seq; view.push(ev); } };
-      window.addEventListener("phx:nv", (e) => ready ? apply(e.detail) : buffer.push(e.detail));
-      const text = await (await fetch("/view/log.jsonl")).text();
-      for (const ev of parseLog(text)) apply(ev);
-      ready = true;
-      buffer.sort((a, b) => a.seq - b.seq).forEach(apply);
+      const flush = () => { const b = buffer; buffer = []; b.sort((a, c) => a.seq - c.seq).forEach(apply); };
+      const catchUp = async () => {
+        busy = true;
+        try { for (const ev of parseLog(await (await fetch("/view/log.jsonl")).text())) apply(ev); }
+        finally { busy = false; flush(); }
+      };
+      window.addEventListener("phx:nv", (e) => {
+        buffer.push(e.detail);
+        if (busy) return;
+        if (Math.min(...buffer.map((ev) => ev.seq)) > last + 1) catchUp(); else flush();
+      });
+      await catchUp();
     </script>
     """
   end

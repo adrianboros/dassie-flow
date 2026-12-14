@@ -19,6 +19,10 @@ Run it with Node 26 from a scratch directory set up as
 
     node feed.ts <state-dir> <feed.jsonl> <ws://… of the dev XRP Ledger | -> [d5 d6 d7 d8 d9 d10]
 
+Give each run a new `<feed.jsonl>`: the recorder reads the file from its start, so an old file's
+lines would enter the new run's log. Start the feed once every node answers its owner RPC: the
+XRP Ledger accounts are read from the nodes once, at start.
+
 Then start the harness with `ORCH_NV_FEED=<feed.jsonl> ORCH_NV_LOG=<run.jsonl>`
 (see [`../orchestrator/README.md`](../orchestrator/README.md)) and open `https://localhost:<port>/view`.
 

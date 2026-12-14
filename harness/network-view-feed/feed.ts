@@ -31,9 +31,9 @@ const log = (m: string) => console.error(`${new Date().toISOString()} ${m}`);
 const hubOf = (scheme: string) => (scheme.endsWith("dsusd") ? "dsusd" : "xrp");
 const HUBNODE = { xrp: "hubX", dsusd: "hubD" } as const;
 const amount = (v: string | bigint, hub: string) =>
-  // Hub events carry 6 decimals for the XRP hub (drops, S5.2); the DSUSD hub's scale is read from its status below.
-  ({ value: String(v), assetCode: hub === "xrp" ? "XRP" : "USD", assetScale: hub === "xrp" ? 6 : (dsusdScale ?? 6) });
-let dsusdScale: number | undefined;
+  // Hub events carry the hub's own amounts at six decimals, drops of XRP or millionths of a token
+  // (source: Dassie proto/dassie/owner/v1/hub_member.proto, SubscribeHubEventsRequest).
+  ({ value: String(v), assetCode: hub === "xrp" ? "XRP" : "USD", assetScale: 6 });
 
 
 // --- naming the far end of a hop ---------------------------------------------------------------

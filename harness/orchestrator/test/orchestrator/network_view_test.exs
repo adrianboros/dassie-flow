@@ -69,6 +69,14 @@ defmodule Orchestrator.NetworkViewTest do
     wait(fn -> Enum.any?(NetworkView.events(), &(&1["kind"] == "hop")) end)
   end
 
+  test "a feed file that shrank is read again from its start", %{feed: feed} do
+    line = fn from -> ~s({"src":"hops","t":null,"kind":"hop","from":"#{from}","to":"d5"}\n) end
+    File.write!(feed, line.("d8") <> line.("d9"))
+    wait(fn -> Enum.count(NetworkView.events(), &(&1["kind"] == "hop")) == 2 end)
+    File.write!(feed, line.("d10"))
+    wait(fn -> Enum.any?(NetworkView.events(), &(&1["from"] == "d10")) end)
+  end
+
   test "adapter events become view events; a repeated observation is written once" do
     obs = %{
       "url" => "https://d6.localhost:26006/incoming-payments/1",

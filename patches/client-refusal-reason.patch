@@ -16,7 +16,6 @@ cleans other wallets' text (`plain`, moved beside the client so both
 use it) and cut at `MAX_REFUSAL_CHARS`. An answer without a reason in
 that form keeps the status alone.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  .../dassie-node/src/open_payments/client.rs   | 137 +++++++++++++++++-
  .../dassie-node/src/open_payments/spending.rs |   2 +-

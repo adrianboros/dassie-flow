@@ -206,8 +206,8 @@ defmodule Orchestrator.Payments do
     case Provider.call(Store.provider(server), :list_receiving_requests, input) do
       {:ok, %{"items" => items, "nextCursor" => next}} ->
         Enum.each(items, fn obs ->
-          Store.transact(server, &Ledger.apply_observation(&1, obs))
-          Orchestrator.NetworkView.note_observation(obs)
+          if Store.transact(server, &Ledger.apply_observation(&1, obs)) == :ok,
+            do: Orchestrator.NetworkView.note_observation(obs)
         end)
 
         Orchestrator.NetworkView.note_totals()

@@ -307,7 +307,18 @@ defmodule Orchestrator.NetworkView do
 
   # Reads the complete lines appended since the last poll. A line is the feed's own:
   # `{"src": …, "t": …, "kind": …, …}`; the recorder adds the envelope.
+  # A feed file that shrank was truncated or replaced: it is read again from its start. A feed file
+  # is read from its start, so each run is given a new one (harness/network-view-feed/README.md).
   defp read_feed(s, path) do
+    s =
+      case File.stat(path) do
+        {:ok, %{size: size}} when size < :erlang.map_get(path, s.feeds) ->
+          %{s | feeds: Map.put(s.feeds, path, 0)}
+
+        _ ->
+          s
+      end
+
     with {:ok, %{size: size}} <- File.stat(path),
          pos when size > pos <- s.feeds[path],
          {:ok, data} <- read_range(path, pos, size - pos) do
