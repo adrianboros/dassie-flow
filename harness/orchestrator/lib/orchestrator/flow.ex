@@ -97,6 +97,7 @@ defmodule Orchestrator.Flow do
     case Provider.call(Store.provider(store()), :authorise_payment, input) do
       {:ok, %{"authorisationId" => auth} = out} ->
         :ok = Store.transact(store(), &Ledger.note_authorisation(&1, aid, auth))
+        Orchestrator.NetworkView.note_quote(aid, input, out)
 
         # A new authorisation: what the payer's side said about an earlier one (its outgoing
         # payment) no longer describes this attempt's next payment.

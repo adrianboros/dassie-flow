@@ -194,6 +194,22 @@ runs, the trip being due 16 Dec). The seeded collections are `d1-direct`, `trip`
 `d10-fundraiser` and `d3-split` (one expense split between school and association, paid one leg at a
 time from `/pay/:oid?leg=school` and `?leg=gift`); the wallet addresses of the fixtures are rewritten in memory to the run's ports.
 
+### The network view
+
+With `ORCH_DEMO=1` the harness also records a run for the network view and serves it at
+`https://localhost:<ORCH_PORT>/view` (a page embedding [`../../network-view/`](../../network-view/)
+that catches up from `GET /view/log.jsonl` and then follows live). Settings, all optional:
+
+- `ORCH_NV_RUN`: the run's label (default a generic one).
+- `ORCH_NV_LOG`: the JSON-lines run log to write; recorded runs replay from it.
+- `ORCH_NV_FEED`: comma-separated JSON-lines files the harness tails for what it does not see itself
+  (packets, hub events, ledger transactions), written by
+  [`../network-view-feed/feed.ts`](../network-view-feed/README.md).
+
+The recorder (`Orchestrator.NetworkView`) adds the adapter's quotes, consent and payment statuses,
+the incoming payments the harness read, and the collection totals, each with its own time, and gives
+every line a `seq` in arrival order. It does nothing without a run being started.
+
 ## The fixtures
 
 `Orchestrator.Fixtures` reads `fixtures/*.json` as they are. `test/orchestrator/fixtures_test.exs`

@@ -109,7 +109,14 @@ if System.get_env("ORCH_DEMO") do
     offset: String.to_integer(System.fetch_env!("ORCH_OFFSET")),
     public_url: "https://localhost:#{port}",
     key_file: Path.join(state, "client-ed25519.pem"),
-    today: System.get_env("ORCH_TODAY") && Date.from_iso8601!(System.get_env("ORCH_TODAY"))
+    today: System.get_env("ORCH_TODAY") && Date.from_iso8601!(System.get_env("ORCH_TODAY")),
+    # The network view's recorder (notes/network-view-events.md): ORCH_NV_LOG is the run log it
+    # writes, ORCH_NV_FEED the comma-separated feed files it tails (harness/network-view-feed/).
+    network_view: [
+      run: System.get_env("ORCH_NV_RUN", "demo run"),
+      log: System.get_env("ORCH_NV_LOG"),
+      feed: (System.get_env("ORCH_NV_FEED") || "") |> String.split(",", trim: true)
+    ]
 
   config :orchestrator, Orchestrator.Provider.OpenPayments,
     front_door_domain: "kidgarten.localhost",

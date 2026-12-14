@@ -17,5 +17,8 @@ over Open Payments, and records what happened for the evidence and the network v
 - [`s5-3-front-door/`](s5-3-front-door/): resolve wallet addresses under a dev front door with the
   Open Payments SDK, check each answer's node signature with an independent verifier, and a
   stand-in dishonest front door (used for D7).
+- [`network-view-feed/`](network-view-feed/): follow a running dev network's packets, hub events
+  and XRP Ledger over the owner RPC into the network view's event format, and replay a recorded run
+  log in Node (used for the network view, D2 and D4).
 - [`s2-3-sdk-check/`](s2-3-sdk-check/): a throwaway Mix project that drives the Open Payments Elixir
   SDK through one payment against a dev node and records each operation.

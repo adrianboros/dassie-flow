@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network view · replay</title>
+<link rel="stylesheet" href="network-view.css">
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; }
+  .bar { display: flex; gap: 10px; align-items: center; padding: 10px 12px; flex-wrap: wrap; }
+  .bar button, .bar select, .bar input { font: inherit; }
+  #digest { font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<!-- A static page: no server of ours. Open it over any file server (or file://) and give it a log:
+     ?log=<url of a .jsonl>, or choose a file. It replays the log in order and says it is a replay. -->
+<div class="bar">
+  <label>Log <input type="file" id="file" accept=".jsonl,.json,.txt"></label>
+  <button id="play">Play</button><button id="pause">Pause</button><button id="step">Step</button>
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="0">at once</option></select></label>
+  <span id="progress"></span> <span>digest <code id="digest">–</code></span>
+</div>
+<div id="nv"></div>
+<script type="module">
+import { NetworkView, Replayer, parseLog } from "./network-view.js";
+let view, rep;
+function load(text) {
+  view = new NetworkView(document.getElementById("nv"), { live: false });
+  window.view = view;
+  const events = parseLog(text);
+  rep = new Replayer(view, events, { speed: +document.getElementById("speed").value, onChange: (r) => {
+    document.getElementById("progress").textContent = `${r.i} / ${r.events.length} events`;
+    document.getElementById("digest").textContent = view.model.digest();
+  } });
+  window.rep = rep;
+  document.getElementById("progress").textContent = `0 / ${events.length} events`;
+}
+document.getElementById("file").onchange = async (e) => load(await e.target.files[0].text());
+document.getElementById("play").onclick = () => rep?.play();
+document.getElementById("pause").onclick = () => rep?.pause();
+document.getElementById("step").onclick = () => rep?.step();
+document.getElementById("speed").onchange = (e) => { if (rep) rep.speed = +e.target.value; };
+const q = new URLSearchParams(location.search);
+if (q.get("log")) {
+  const r = await fetch(q.get("log"));
+  load(await r.text());
+  if (q.get("speed")) { rep.speed = +q.get("speed"); document.getElementById("speed").value = q.get("speed"); }
+  if (q.get("autoplay") !== "0") rep.play();
+}
+</script>
+</body>
+</html>

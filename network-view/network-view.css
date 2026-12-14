@@ -1,0 +1,36 @@
+/* The network view's styles. Plain CSS, no build step. */
+.nv { --nv-bg:#f7f8fa; --nv-fg:#1c2330; --nv-mute:#667085; --nv-line:#c3cad6; --nv-lit:#e8590c;
+  --nv-node:#fff; --nv-edge:#98a2b3; --nv-explain:#6941c6; --nv-panel:#fff;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--nv-fg); background: var(--nv-bg); padding: 12px; box-sizing: border-box; }
+@media (prefers-color-scheme: dark) {
+  .nv { --nv-bg:#14181f; --nv-fg:#e6e9ef; --nv-mute:#9aa4b5; --nv-line:#3a4352; --nv-node:#1d232d; --nv-edge:#5b667a; --nv-panel:#1b212b; --nv-explain:#b69df8; }
+}
+.nv-banner { font-weight: 700; letter-spacing: .03em; padding: 6px 10px; border-radius: 8px; background: #fff3cd; color: #5c4400; margin-bottom: 10px; }
+.nv-banner[data-mode="live"] { background: #d1fadf; color: #05603a; }
+.nv-banner[data-mode="simulation"] { background: #e0e7ff; color: #2b3a8c; }
+.nv-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+.nv-svg { width: 100%; height: auto; background: var(--nv-panel); border-radius: 12px; border: 1px solid var(--nv-line); }
+.nv-line { fill: none; stroke: var(--nv-edge); stroke-width: 2; }
+.nv-relay .nv-line, .nv-settles .nv-line, .nv-ledger .nv-line { stroke-dasharray: 6 6; stroke-width: 1.5; }
+.nv-link.lit .nv-line { stroke: var(--nv-lit); stroke-width: 4; stroke-dasharray: none; }
+.nv-count { font-size: 12px; fill: var(--nv-mute); text-anchor: middle; }
+.nv-node rect { fill: var(--nv-node); stroke: var(--nv-edge); stroke-width: 2; }
+.nv-node.pulse rect { stroke: var(--nv-lit); stroke-width: 4; }
+.nv-name { text-anchor: middle; font-weight: 700; font-size: 15px; fill: var(--nv-fg); }
+.nv-sub { text-anchor: middle; font-size: 12px; fill: var(--nv-mute); }
+.nv-role-hub rect { stroke-dasharray: 2 0; fill: color-mix(in srgb, var(--nv-node) 85%, #7a5af8); }
+.nv-role-ledger rect { fill: color-mix(in srgb, var(--nv-node) 85%, #12b76a); }
+.nv-role-core rect { fill: color-mix(in srgb, var(--nv-node) 88%, #2e90fa); }
+.nv-packet { fill: var(--nv-lit); }
+.nv-caption { margin-top: 10px; padding: 8px 12px; border-radius: 8px; border: 2px dashed var(--nv-explain); color: var(--nv-explain); font-style: italic; }
+.nv-caption strong { font-style: normal; }
+.nv-ticker { list-style: none; margin: 10px 0 0; padding: 0; max-height: 200px; overflow: auto; font: 12px/1.5 ui-monospace, Menlo, monospace; border: 1px solid var(--nv-line); border-radius: 8px; background: var(--nv-panel); }
+.nv-ticker li { display: flex; gap: 8px; padding: 1px 8px; white-space: nowrap; }
+.nv-seq { color: var(--nv-mute); } .nv-time { color: var(--nv-mute); }
+.nv-badge { min-width: 62px; color: var(--nv-mute); }
+.nv-ticker li.nv-explain { color: var(--nv-explain); font-style: italic; }
+.nv-panel { background: var(--nv-panel); border: 1px solid var(--nv-line); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+.nv-panel h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--nv-mute); }
+.nv-panel ul { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow: auto; font-size: 13px; }
+.nv-panel li { padding: 2px 0; } .nv-panel small { color: var(--nv-mute); }
+.nv-legend { color: var(--nv-mute); font-size: 12px; }

@@ -155,7 +155,11 @@ defmodule Orchestrator.Payments do
 
     case Provider.call(Store.provider(server), :read_receiving_request, input) do
       {:ok, %{"observation" => obs}} ->
-        with :ok <- Store.transact(server, &Ledger.apply_observation(&1, obs)), do: {:ok, obs}
+        with :ok <- Store.transact(server, &Ledger.apply_observation(&1, obs)) do
+          Orchestrator.NetworkView.note_observation(obs)
+          Orchestrator.NetworkView.note_totals()
+          {:ok, obs}
+        end
 
       {:error, _} = e ->
         e
@@ -201,7 +205,12 @@ defmodule Orchestrator.Payments do
   defp list_and_apply(server, input, acc \\ []) do
     case Provider.call(Store.provider(server), :list_receiving_requests, input) do
       {:ok, %{"items" => items, "nextCursor" => next}} ->
-        Enum.each(items, fn obs -> Store.transact(server, &Ledger.apply_observation(&1, obs)) end)
+        Enum.each(items, fn obs ->
+          Store.transact(server, &Ledger.apply_observation(&1, obs))
+          Orchestrator.NetworkView.note_observation(obs)
+        end)
+
+        Orchestrator.NetworkView.note_totals()
         acc = acc ++ items
         if next, do: list_and_apply(server, Map.put(input, "cursor", next), acc), else: {:ok, acc}
 
@@ -241,10 +250,14 @@ defmodule Orchestrator.Payments do
 
   @doc "Applies every event the adapter has queued: observations as observations, payer events as permissions."
   def apply_events(server) do
-    server
-    |> Store.provider()
-    |> Provider.drain_events()
-    |> Enum.each(&apply_event(server, &1))
+    events = server |> Store.provider() |> Provider.drain_events()
+    Enum.each(events, &apply_event(server, &1))
+
+    # The network view's recorder is told after the harness has applied them, so the totals it
+    # writes are the ones the harness holds (no-ops when the recorder is not running).
+    Orchestrator.NetworkView.note_adapter_events(events)
+    Orchestrator.NetworkView.note_totals()
+    :ok
   end
 
   def apply_event(server, %{

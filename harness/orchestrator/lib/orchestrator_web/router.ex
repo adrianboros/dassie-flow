@@ -20,10 +20,12 @@ defmodule OrchestratorWeb.Router do
     pipe_through :browser
 
     get "/finish", FinishController, :show
+    get "/view/log.jsonl", NetworkViewController, :log
 
     live "/", HomeLive
     live "/organiser/:cid", OrganiserLive
     live "/pay/:oid", PayerLive
     live "/progress/:cid", ProgressLive
+    live "/view", NetworkViewLive
   end
 end

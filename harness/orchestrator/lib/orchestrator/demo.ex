@@ -63,6 +63,7 @@ defmodule Orchestrator.Demo do
            [[key: key, client_wallet: public_url() <> "/client", name: @adapter]]}
       },
       Orchestrator.Flow.sessions_child(),
+      {Orchestrator.NetworkView, Keyword.get(cfg, :network_view, [])},
       {Orchestrator.Store, name: @store, ledger: ledger, provider: {Adapter, @adapter}}
     ]
   end
