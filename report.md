@@ -346,4 +346,6 @@ in [`harness/network-view-feed/`](harness/network-view-feed/) ([`evidence/s6-cr1
 - The restored node spending its balances; a restore from a data copy; a restored core node.
 - Not checked in a browser: two fixes to the live view page's catch-up. Not run against a network:
   the tidied recovery scripts ([`harness/s6-1-recovery/`](harness/s6-1-recovery/)).
-- The demo script has not been run end to end yet; that is the run-through before the demo.
+- The demo script ran end to end twice from clean on 14 December, on the iOS Simulator with Safari,
+  without help and without a change (*runtime observation*, [`evidence/s7-2-run-through.md`](evidence/s7-2-run-through.md));
+  the network view ran there in the desktop app's browser pane, not yet in a desktop browser window.

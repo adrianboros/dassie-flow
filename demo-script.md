@@ -2,15 +2,18 @@
 
 About **ten minutes**, live, with a **marked five-minute cut** (the collection alone) and one
 closing minute on the judging criteria. The recording made at the run-through is the fallback if
-the live network will not start.
+the live network will not start: [`evidence/s7-2-capture/`](evidence/s7-2-capture/). The script ran
+end to end twice from clean on 14 December ([`evidence/s7-2-run-through.md`](evidence/s7-2-run-through.md));
+the start on the morning is [`demo-checklist.md`](demo-checklist.md).
 
 The story: **a school trip collection.** A parent pays their share from their own Dassie node; a
 second parent pays in a different currency; and we look at the parent's address, which sits under
 Kidgarten's front door, to see what Kidgarten can and cannot do with it. Scenarios D2, D4 and D7
 of [`report.md`](report.md). Everything is test money on a local network with synthetic families.
 
-Expected figures below come from earlier runs and are marked with their evidence; on the day the
-amounts will differ in their last digits.
+Expected figures below come from earlier runs and are marked with their evidence; the run-through
+saw the same quotes on both runs (25.252525253 USD and 50.509192259 XRP). On the day the amounts
+paid may differ in their last digits.
 
 ## The screen
 
@@ -45,8 +48,10 @@ from clean". Each step's check is what earlier runs showed.
 5. **The harness:** from `harness/orchestrator`, `ORCH_DEMO=1 ORCH_STATE=… ORCH_OFFSET=24000
    ORCH_TODAY=2026-12-17 mix phx.server` (with `ORCH_NV_FEED` and the feed started, as its README says).
 6. **The Simulator:** the dev CA trusted (`xcrun simctl keychain <udid> add-root-cert …`); Safari at
-   `https://localhost:4443/`; tab 2 left open at d9's wallet `https://localhost:29009/`, logged in
-   with the dev passphrase from Dassie's public dev table. **Open the view page last**, after the
+   `https://localhost:4443/`; first close Safari's old tabs; tab 2 left open at d9's wallet
+   `https://localhost:29009/` and tab 3 at d10's wallet `https://localhost:29010/`, **both logged in
+   now**, with the dev passphrases from Dassie's public dev table (wait for each page to load before
+   typing: a phrase typed into a loading page was lost, `evidence/s7-2-run-through.md`). **Open the view page last**, after the
    harness started (a page from an earlier run shows nothing of a new one).
 7. **For D7**, in the terminal, the stand-in dishonest door already running in `body` mode on a
    spare port (`MODE=body node tamper-door.ts …`, as [`harness/s5-3-front-door/README.md`](harness/s5-3-front-door/README.md)
@@ -90,8 +95,8 @@ Evidence: [`evidence/s4-3-d2.md`](evidence/s4-3-d2.md), [`evidence/s5-6-runs.md`
 |---|---|---|---|
 | 4:15 | Family f03's pay page: 25.00 USD, from Parent 3, whose node holds **XRP** | | "This family holds XRP, but the school takes dollars." |
 | 4:35 | *Review and pay*: "Your wallet quoted ≈50.5 XRP for 25.00 USD: ≈2.02 XRP per USD. You approve up to …" (50.509 XRP, `s5-6-runs.md`) | quote line | "Before the parent approves, the app shows the price and the rate: the wallet's own consent shows only a total." |
-| 4:55 | Tab 2: **d10's wallet** (`https://localhost:29010/`, log in), approve; Back link | consent line | |
-| 5:20 | Sending (about 27 s) | packets **d10 → d5** on the XRP hub and **d5 → d6** on the dollar hub; both hubs move; deposits and withdrawals on the ledger | "Kidgarten's node converts XRP to dollars as the packets cross it. With its inventory balanced, this cost +0.26 % over the test rate, with default charges." |
+| 4:55 | Tab 3: **d10's wallet** (`https://localhost:29010/`, already logged in), approve; Back link | consent line | |
+| 5:20 | Sending (about 27 s) | packets **d10 → d5** on the XRP hub and **d5 → d6** on the dollar hub; both hubs move; deposits and withdrawals on the ledger | "Kidgarten's node converts XRP to dollars as the packets cross it. With its inventory balanced, this cost about a quarter of a percent over the test rate, with default charges." |
 | 6:00 | Organiser: **50.00 USD received, 2 of 20 paid** | | "That is a Dassie network doing something Open Payments alone does not: a node in the middle converting and settling." |
 | 6:20 | | | "What doesn't work: one 50-dollar payment fails here. The converter's price moves faster than the quote allows, and the payment runs out of time. So the app keeps cross-currency payments at 25." |
 

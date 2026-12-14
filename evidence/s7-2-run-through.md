@@ -102,6 +102,10 @@ checklist ([`../demo-checklist.md`](../demo-checklist.md)) takes up points 1–3
 | 6 | The front door logs `WARN … no bootstrap nodes: no names are served` at start | its names were served on both runs; *inference:* logged before the nodes register | none for the demo |
 | 7 | The capture is the phone only (video) and the view as still frames | a recording of both side by side needs the owner's own screen recording (below) | the owner, optional |
 
+Done later on 14 December, at the owner's request: items 1, 3 (the run-through line; the view's
+catch-up fixes stay listed as not checked), 4 and 5 were edited into `demo-script.md`, `report.md`
+and `notes/demo-network.md`; item 2 is checked by the owner in a desktop browser.
+
 ## The capture
 
 In [`s7-2-capture/`](s7-2-capture/) (2.9 MB in all):

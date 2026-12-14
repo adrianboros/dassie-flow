@@ -96,9 +96,10 @@ Open Payments wallet addresses, one per asset, at `/pay/<asset>` (**source:**
 - A periphery node also keeps its default name `<node ID>.dassiepay.net` (its `status` lists both),
   which reaches nothing of ours in a dev run (**runtime observation**; see
   `../evidence/s2-1-periphery.md`). Use the `kidgarten.localhost` name.
-- **Untested:** whether `/pay/dsusd` on d8 and d9 answers through the front door (only `/pay/xrp` on
-  d8 and `/.well-known/pay` on all three were tried); **inference:** yes, as on d6, which runs the
-  same schemes.
+- `/pay/dsusd` on d8 answers through the front door, signed by d8 (**runtime observation**, two
+  runs, `../evidence/s7-2-run-through.md`). **Untested** on d9 directly; **inference:** yes, as on
+  d8, which runs the same schemes (d9's quotes and payments through the front door passed in the
+  same runs).
 
 ## The front door, and how it is wired
 
