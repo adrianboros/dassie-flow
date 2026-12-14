@@ -6,7 +6,7 @@
 //           socket), as Dassie's dev server follows its nodes (apps/dev/src/collect.ts): a packet
 //           sent to a peer is one hop, counted once. Only `from`, `to` and the sending node's own
 //           time are kept: a hop has no amount, asset or packet type, and none is forwarded. The
-//           far node is named by joining the packet's condition on both nodes (see below).
+//           far node is the node's own `destination_node` for the peering (hop-naming.ts).
 //   hub     each node's hub events (`subscribeHubEvents`): hold fundings (a node funding its payer
 //           side hold toward a peer, which is how a settlement over a hub is made) and withdrawals,
 //           and the node's own deposit/withdrawal moves.
@@ -17,6 +17,7 @@
 // Each line is `{"src","t","kind",...}`; `t` is the source's own time.
 import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
+import { HopNamer } from "./hop-naming.ts";
 import { RpcClient } from "@dassie/rpc";
 import { ipcConnector } from "@dassie/rpc/ipc";
 
@@ -37,43 +38,23 @@ const amount = (v: string | bigint, hub: string) =>
 
 
 // --- naming the far end of a hop ---------------------------------------------------------------
-// At the pinned Dassie a packet's destination is `peer:<n>`, the node's own number for that peering
-// (source: crates/dassie-connector/src/endpoint.rs, `EndpointId::Peer(u64)`), not a node ID, so the
-// number alone does not say which node the packet went to (the dev server's collector looks it up
-// by node ID and so cannot either: apps/dev/src/collect.ts, apps/dev/src/environment.ts). The feed
-// names it the one way the nodes' own records allow (an inference, written into every hop line as
-// `basis`): the receiving node records the same Prepare with the same execution condition, so the
-// first packet seen leaving X on peering n and arriving at Y gives n -> Y; peering numbers are never
-// reused (same file), so later packets on n need no join.
-const peerNode = new Map<string, string>(); // `${node}:${n}` -> far node
-const pendingOut = new Map<string, { node: string; n: string; t: string }>(); // condition -> sender record
-const pendingIn = new Map<string, string>(); // condition -> receiving node
-const waiting = new Map<string, string[]>(); // `${node}:${n}` -> times of hops not yet named
-const emitHop = (from: string, to: string, t: string) =>
-  write({ src: "hops", t, kind: "hop", from, to, basis: "peering number joined to the receiving node by the packet's condition" });
-function learn(node: string, n: string, far: string) {
-  const k = `${node}:${n}`;
-  if (peerNode.has(k)) return;
-  peerNode.set(k, far);
-  log(`peering ${k} is ${far}`);
-  for (const t of waiting.get(k) ?? []) emitHop(node, far, t);
-  waiting.delete(k);
-}
-function outgoing(node: string, n: string, t: string, cond: string) {
-  const k = `${node}:${n}`;
-  const far = peerNode.get(k);
-  if (far) return emitHop(node, far, t);
-  waiting.set(k, [...(waiting.get(k) ?? []), t]);
-  const rx = pendingIn.get(cond);
-  if (rx && rx !== node) { pendingIn.delete(cond); return learn(node, n, rx); }
-  pendingOut.set(cond, { node, n, t });
-  if (pendingOut.size > 8192) pendingOut.delete(pendingOut.keys().next().value!);
-}
-function incoming(node: string, cond: string) {
-  const tx = pendingOut.get(cond);
-  if (tx && tx.node !== node) { pendingOut.delete(cond); return learn(tx.node, tx.n, node); }
-  pendingIn.set(cond, node);
-  if (pendingIn.size > 8192) pendingIn.delete(pendingIn.keys().next().value!);
+// A packet's `destination` is `peer:<n>`, the node's own number for the peering, and the stream also
+// reports `destination_node`, that peer's node ID (source: Dassie proto/dassie/owner/v1/debug.proto,
+// `Packet`, at revision 610efe75). hop-naming.ts looks it up in the demo nodes' own IDs, read from
+// each node's `getBasicState`. No join across nodes' streams; see that file.
+const namer = new HopNamer((line) => write(line), iso);
+async function learnNodeIds() {
+  for (const node of nodes) {
+    for (let tries = 0; ; tries++) {
+      const c = new RpcClient({ url: "ipc", connect: ipcConnector(`${dir}/${node}.sock`) });
+      try {
+        const r = await c.call("getBasicState", {}) as any;
+        c.close();
+        if (r.nodeId) { namer.setNodeId(node, r.nodeId); log(`${node} is ${r.nodeId}`); break; }
+      } catch (e) { c.close(); if (tries > 30) throw e; }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
 }
 
 // hub account number -> node, per hub, learned from each node's own hub status
@@ -88,23 +69,10 @@ async function follow(node: string) {
         const { hubs } = await c.call("getHubStatus", {}) as any;
         for (const h of hubs) accountNode.set(`${hubOf(h.scheme)}:${h.account}`, node);
       } catch { /* a node with no hub (periphery nodes have one here; ignore otherwise) */ }
-      // A packet's first event has no destination yet (it is not routed): the receiving side is
-      // noted on that, the sending side when the destination appears. Each once per packet.
-      const seenIn = new Set<string>(), seenOut = new Set<string>();
-      const once = (set: Set<string>, key: string) => {
-        if (set.has(key)) return false;
-        set.add(key);
-        if (set.size > 4096) set.delete(set.values().next().value!);
-        return true;
-      };
       const hops = c.stream("subscribePackets", {} as never, (ev: any) => {
         if (ev.event.case !== "packet") return;
-        const p = ev.event.value;
-        const key = `${p.trace?.epoch}:${p.trace?.sequence}`;
-        const cond = Buffer.from(p.condition ?? []).toString("hex");
-        // Only from, to and the node's own time of a packet leave this function: never an amount.
-        if ((p.source.startsWith("peer:") || p.source.startsWith("btp:")) && once(seenIn, key)) incoming(node, cond);
-        if (p.destination.startsWith("peer:") && once(seenOut, key)) outgoing(node, p.destination.slice(5), iso(p.receivedAtUnixMs), cond);
+        // Only from, to and the node's own time of a packet leave this: never an amount.
+        namer.onPacket(node, ev.event.value);
       }, { idleTimeoutMs: 3_600_000 });
       const hub = c.stream("subscribeHubEvents", {} as never, (ev: any) => {
         const { case: k, value: v } = ev.event ?? {};
@@ -169,6 +137,7 @@ async function watchXrpl() {
   }
 }
 
+await learnNodeIds();
 for (const n of nodes) follow(n);
 if (xrplUrl && xrplUrl !== "-") watchXrpl();
 log(`feeding ${out} from ${nodes.join(",")}`);

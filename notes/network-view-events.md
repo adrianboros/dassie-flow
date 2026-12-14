@@ -39,16 +39,30 @@ the log does not rely on that: the lag between the hop feed and the adapter's ev
 shows as the order of `seq` (*runtime observation*, see the S5.6 as-built record). A late hop is
 drawn late.
 
-**How a hop's far node is named (*source* for the packet fields, *inference* for the join).** A
-packet's `destination` on a node's `SubscribePackets` stream is `peer:<n>`, that node's own number
+**How a hop's far node is named (*source*, since the fix of finding CR1; `../evidence/s6-cr1-hop-naming.md`).**
+A packet's `destination` on a node's `SubscribePackets` stream is `peer:<n>`, that node's own number
 for the peering (*source:* `crates/dassie-connector/src/endpoint.rs`, `EndpointId::Peer(u64)` at
-revision `610efe75`), not a node id; Dassie's dev collector looks it up by node id and so cannot name
-the far node either. The feed therefore names it by joining the Prepare's condition on the sender's
-record (destination `peer:<n>`) and the receiver's record (source `peer:<m>`): the receiver is the
-node whose stream reported the same condition as incoming. It remembers `node:n` as that far node
-(peering numbers are not reused within a run). This is an *inference*, and each `hop` line says so in
-`basis`. A first record of a packet carries no destination yet, so incoming and outgoing records are
-tracked apart.
+revision `610efe75`), not a node id. The same record also carries `destination_node`, "the node ID of
+the peer it came from, or went to; empty for an endpoint that is not a peer's, or a peering the node
+no longer has" (*source:* `proto/dassie/owner/v1/debug.proto`, `Packet`; filled from the node's own
+peering table in `crates/dassie-node/src/engine/core/mod.rs`, `traced`, and `rpc/ledger.rs`). The feed
+(`../harness/network-view-feed/hop-naming.ts`) looks that ID up in the demo nodes' own IDs, read from
+each node's `getBasicState`. Nothing is joined across nodes' streams, so the order they arrive in
+cannot matter and a hop cannot be given a node two hops away. An earlier version joined the packet's
+execution condition across the sender's and the receiver's streams (an *inference*); every hop of one
+packet carries the same condition, so that join could name a payer's peering after the payee (CR1).
+Per-hop fields do not rescue such a join: the stream reports amounts but no expiry (*source:*
+`debug.proto`, `Packet`), and a hop that is not converted keeps its amount.
+
+`basis` of a `hop` line is one of:
+
+- `the node's own destination_node for the peering, looked up in the demo nodes' IDs` (`to` is a node id);
+- `unplaced: the node reported no destination_node for this peering (one it no longer has)` (`to` is `null`);
+- `unplaced: the reported destination_node is not one of the demo's nodes` (`to` is `null`).
+
+A `hop` with `to: null` is never guessed; the view lists it as `hop.unplaced`. A first record of a
+packet carries no destination yet, so a hop is written on the first record that has one, once per
+packet and node.
 
 **Hub operations.** The feed keeps `hub.op` lines of kind `hold-fund` and `withdraw` only (the
 operations that move a node's money); a hub operation's `signer` is a hub account number, which the
@@ -71,7 +85,7 @@ drops everything but `from` and `to`, and the view draws none on a packet.
 | `run.start` | recorder | `run` (a label), `scenario`, optional `replay: {seed, commit}` for a replayed simulation (the view then says so) |
 | `run.end` | recorder | optional `reason` |
 | `topology` | topology | `nodes: [{id, label, sub, role}]` with `role` one of `core`, `periphery`, `door`, `hub`, `ledger`; `links: [{a, b, kind}]` with `kind` one of `peer`, `relay`, `settles`, `ledger` |
-| `hop` | hops | `from`, `to` (node ids), `basis` (how `to` was named, see below). Drawn only if the topology has a line between them; otherwise it is listed in the log as `hop.unplaced` and not drawn |
+| `hop` | hops | `from`, `to` (a node id, or `null` when the far node could not be named), `basis` (how `to` was named, see below). Drawn only if the topology has a line between them; otherwise it is listed in the log as `hop.unplaced` and not drawn |
 | `quote` | adapter | `attempt`, `payer`, `receiver` (node ids), `debit`, `receive` (amounts) |
 | `consent` | adapter | `attempt`, `payer` |
 | `incoming.observed` | adapter | `node` (the receiver), `url`, `status`, `received`, `incoming` (amount or `null`), `adapterEvent` (the adapter's eventId) |

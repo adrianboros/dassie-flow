@@ -9,11 +9,11 @@ dashboard's control channel or its `Origin`.
 
 | Source line | From | Keeps |
 |---|---|---|
-| `hop` | each node's `subscribePackets`, one line per packet sent to a peer | `from`, `to` and the sending node's own time. A packet's amounts are never written |
+| `hop` | each node's `subscribePackets`, one line per packet sent to a peer | `from`, `to` (the node's own `destination_node`, named by `hop-naming.ts`; `null` and a `basis` when it reports none) and the sending node's own time. A packet's amounts are never written |
 | `hub.op`, `hub.move` | each node's `subscribeHubEvents`: hold fundings (a settlement over a hub), withdrawals, and the node's own deposit/withdrawal moves | the hub event's own time |
 | `xrpl.tx` | the dev XRP Ledger's WebSocket, for the demo nodes' accounts (from each node's `listLedgers`) | the ledger's close time |
 
-Run it with Node 26 from a scratch directory set up as
+Run it with Node 26 from a scratch directory (copy `feed.ts` and `hop-naming.ts` into it) set up as
 [`../s2-1-stream-pay/README.md`](../s2-1-stream-pay/README.md) says (a `package.json` with
 `"type": "module"`, and a symlink `node_modules` to Dassie's `tests/e2e/node_modules`):
 
@@ -25,6 +25,8 @@ XRP Ledger accounts are read from the nodes once, at start.
 
 Then start the harness with `ORCH_NV_FEED=<feed.jsonl> ORCH_NV_LOG=<run.jsonl>`
 (see [`../orchestrator/README.md`](../orchestrator/README.md)) and open `https://localhost:<port>/view`.
+
+`node --test harness/network-view-feed/` runs the naming test (a three-hop packet whose nodes' streams arrive in all six orders).
 
 `replay_check.mjs <run.jsonl>` replays a recorded run log in Node (no browser, no harness) and prints the
 number of events, the digest of the drawing operations and whether any operation lacks an event.

@@ -1,0 +1,3 @@
+destination test.das.eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by.stream-hub-xrpl-testnet-dsusd.unSef9IXfRPzM-Tsn4Mis_BCOCzCMtgkFzFJUxbXnszP6NaFG43znvp3FgMjunIcJxKM_kSc21nyXTra01FHOH6bK-9f6dVGsEjYWqpdeQ ledger hub-xrpl-testnet-dsusd+usd USD
+sent 25252525253 of 25252525253 delivered undefined
+incoming payment hub-xrpl-testnet-dsusd+usd received 25252525253n USD scale 9
