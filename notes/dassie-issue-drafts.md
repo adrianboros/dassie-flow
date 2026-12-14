@@ -4,7 +4,7 @@ Drafts of issues to file in Dassie's repository, from the findings in
 [`../evidence/s4-2b-periphery-names.md`](../evidence/s4-2b-periphery-names.md). They are written to
 stand alone, for a reader who has only Dassie, and follow the shape of the issues already open there
 (what happens, how it showed, expected, cause with paths and spec citations, how to reproduce,
-version seen). Issue 1 is filed as [justmoon/dassie#870](https://github.com/justmoon/dassie/issues/870), with its fix as pull request [justmoon/dassie#871](https://github.com/justmoon/dassie/pull/871). Issues 2 and 3 are ready and are to be filed after the demo.
+version seen). Issue 1 is filed as [justmoon/dassie#870](https://github.com/justmoon/dassie/issues/870), with its fix as pull request [justmoon/dassie#871](https://github.com/justmoon/dassie/pull/871). Issues 2 and 3 are ready and are to be filed after the demo. Issue 4, from [`../evidence/s6-1-f6.md`](../evidence/s6-1-f6.md), is a draft for review.
 
 Labels: **source** (Dassie `610efe75`, version 0.4.5, paths relative to its repository), **runtime
 observation** (this project's evidence), **inference**.
@@ -201,6 +201,51 @@ In the dev shell (`nix develop`, aarch64-linux):
 - `node --test scripts/spec_test.ts`, `node --test apps/website/docs_test.ts`, `node --test apps/website/src/architecture/map_test.ts`
 
 And `node --run build:wasm && node --run check` (on macOS, outside the dev shell, which has no darwin shell).
+
+## 4. A node set up again from its phrase cannot settle with a peer it settled with before
+
+**Status: drafted on 14 Dec 2026 from [`../evidence/s6-1-f6.md`](../evidence/s6-1-f6.md); for the owner's review, to file after issues 2 and 3.** Not checked against upstream `main` after `610efe75` and not searched for duplicates there (no network was used in drafting); do both before filing. **Issue only, no pull request:** what should happen is a choice between real alternatives (below), so it is the maintainers'. Seen once, with one node; the cause is an inference from the spec, which the refusals do not confirm.
+
+Title: *A node set up again from its phrase cannot settle with a peer it settled with before*
+
+### What happens
+
+A node set up again from its phrase alone, on an empty data directory, gets its node ID, its XRP Ledger account and its hub account back with their balances, as the backup page says. It then peers with a node it settled with before the loss, and cannot pay through it: the former peer keeps sending it a settlement with the sequence their channel had reached, the restored node refuses it each time, and the peering ends for want of room. The owner's wallet shows no reason.
+
+### How it showed
+
+A dev network (`kidgarten-demo`, a scenario of our own on two hubs), a periphery node pinned to one core node as its only uplink. The periphery node was stopped, its data directory moved aside, and the node set up again with `dassie setup --passphrase-file <phrase>`, then given the network's ledger and hub configuration with `dassie setup` again (the dev network has no default hub). From the nodes' logs:
+
+- the restored node read the same node ID, the same owner book (851.137642 XRP) and the same hub account (95.936658 XRP) as before; no grants, payments or holds;
+- the core node sent it a settlement (`settling … amount=308668000`, funding a hold toward it) as **sequence 4** of their channel, and logged `sequence=4 status=400` **90 times in 13 minutes**;
+- the restored node asked the core node to settle 26 times and was answered each time, but its room toward the core node stayed short of a packet; it withdrew the peer and ended the peering (`reason=ShortOfRoom`), peered again once seven minutes later, and lost it the same way;
+- six payments from the restored node were refused at the quote ("the rate to the receiver could not be measured", then "there is no route to the recipient"). No payment was made.
+
+Not tried: a peer the node never settled with; a restore from a copy of the data directory; spending or withdrawing the restored balances by another way.
+
+### Cause (inference from the spec; the 400 answers give no reason)
+
+- `spec/areas/settlement.md` (settlement channels): "A channel belongs to the pair of nodes, not to a peering: it outlives the peering and the node's entry in the node table"; each `settlement` message "carries a sequence per sender and recipient that never resets"; the sender sends it "again until it is acknowledged, across restarts"; and the receiver "applies only the next sequence … and refuses anything else".
+- A channel left idle closes to disk, and "Its row stays on disk with its sequences" (same section), so the former peer keeps them however long the node was gone.
+- A node set up from its phrase has empty books (`apps/website/docs/node/backup/index.html`: "It starts with empty books: no peerings, no record of what peers owed it or it owed them"), so it has no channel and expects the first sequence. The former peer's sequence 4 is then "anything else", refused for ever.
+- The owner RPC lists settlement channels (`ListSettlementChannels`, `proto/dassie/owner/v1/transport.proto`) and has no method that resets or forgets one, so neither operator has a step that fixes it (a search of that file).
+
+### Where the docs and this differ
+
+The backup page tells the owner that the phrase brings back the node ID, the XRP Ledger accounts "with what they hold" and the hub keys, and to add ledgers and hubs again. It does not say that the node cannot then settle with the peers it had, which for a periphery node pinned to one uplink means it cannot pay at all.
+
+### Options
+
+1. *A restored node takes the former peer's sequence* when it has no channel row for that peer: the first settlement it sees sets the channel's start. This weakens exactly-once delivery for a node that lost its data, which may be acceptable since it lost its books too, but it is a change to what the channel guarantees.
+2. *The former peer resets the channel* when the other node presents a new session with no record of it (a peering handshake flag), dropping what was on its way, with what that means for the books of both.
+3. *An operator method to forget a channel* with a named node, used by hand after a restore.
+4. *Keep the rule and say it:* the backup page and `settlement.md` state that a node restored from its phrase alone cannot settle with former peers, and that the data copy is what keeps that.
+
+### To reproduce
+
+A hub scenario with a periphery node pinned to a core node. Make a few payments so they settle (their channel passes sequence 1). Stop the periphery node, start it on an empty data directory with the same settings, run `dassie setup --passphrase-file`, give it the ledger and hub configuration, and watch the core node's log for the settlement's sequence and the restored node's answers.
+
+Seen on 0.4.5 (`610efe75`).
 
 ## Not an issue: two integration tests that fail on macOS
 
