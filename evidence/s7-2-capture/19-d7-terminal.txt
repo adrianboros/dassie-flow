@@ -1,0 +1,12 @@
+# Step 3 (D7), run 2. Probes through the real front door (port 34300):
+{"label":"d10 /pay/xrp","status":200,"verdict":"verified, node uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi"}
+{"label":"d10 /pay/xrp again (new nonce)","status":200,"verdict":"verified, node uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi"}
+{"label":"d8 /pay/dsusd","status":200,"verdict":"verified, node w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq"}
+
+# The same probes through the stand-in dishonest door, body mode (port 34399):
+{"label":"d10 /pay/xrp","status":200,"verdict":"refused: content-digest does not match the body"}
+{"label":"d10 /pay/xrp again (new nonce)","status":200,"verdict":"refused: content-digest does not match the body"}
+{"label":"d8 /pay/dsusd","status":200,"verdict":"refused: content-digest does not match the body"}
+
+# resolve.exs (open_payments_elixir 1.0.1) through the dishonest door:
+"auth_server":"https://attacker.example/gnap"
