@@ -26,6 +26,14 @@ Traps found on the way:
 - **Quotes are not free:** each `quoteSend` makes an incoming payment on the receiver. Polling every
   2 s made 157 empty ones on the school in 7 minutes and got 429 from it now and then.
 - **`rpc.ts … listIncomingPayments` lists the newest 100** unless given `'{"limit":1000}'`.
+- **`respawn.ts` reads the saved line simply:** it splits the environment at upper-case names
+  (`NAME=`) and the command at spaces, so a lower-case variable is glued to the value before it and
+  an argument with a space is split. Check the `DASSIE_` values it prints before relying on the
+  node it started (*design choice;* the dev nodes' lines had neither).
+- **`f6watch.sh` and `d9run.sh` were tidied after the recorded runs** (the port taken from
+  `HTTPS_BASE`, labels corrected, a stop when d5's process is not found, the list's limit): the
+  recorded watch logs print `d8uplink` and `q8` where the script now prints `d9uplink` and `q9`.
+  The tidied copies were checked for syntax only, not run against a network.
 - **Stopping a node by hand leaves the dev server's view stale** (it logs `dN exited with 137` and
   marks it failed), and a node started again by hand is not stopped by the dev server's SIGTERM:
   stop it by its PID.

@@ -7,6 +7,7 @@ S=${STATE:?}; L=${LOGS:?}; B=${HTTPS_BASE:-41000}; lab=$1; sig=$2
 F='^[a-zA-Z ]*at [0-9]*\|"state":"[a-z]*"\|"sentAmount":"[0-9]*"\|"failure":"[^"]*"\|ERROR.*\|[0-9]*s: .*'
 d5pid=$(lsof -nP -t -iTCP:$((B+5)) -sTCP:LISTEN)
 echo "== $lab: d5 pid $d5pid"
+[ -n "$d5pid" ] || { echo "no process listens on d5's port $((B+5)): check HTTPS_BASE"; exit 1; }
 node books.ts $S d8 > $L/$lab-d8-books-before.txt; node books.ts $S d6 > $L/$lab-d6-books-before.txt
 node opay.ts $S d8 https://d6.localhost:$((B+6))/pay/dsusd hub-xrpl-testnet-dsusd+usd 20000000000 > $L/$lab-pay-inflight.txt 2>&1 &
 p=$!
@@ -19,4 +20,4 @@ echo "-- new payment d9 (one uplink) -> d6 1 USD, d5 down"; node opay.ts $S d9 h
 echo "-- new payment d10 -> d7 1 XRP, d5 down"; node opay.ts $S d10 https://d7.localhost:$((B+7))/pay/xrp hub-xrpl-testnet-xrp+xrp 1000000000 > $L/$lab-pay-new-d10-d7.txt 2>&1; grep -o "$F" $L/$lab-pay-new-d10-d7.txt
 echo "-- new payment d10 -> d6 1 USD (cross-asset), d5 down"; node opay.ts $S d10 https://d6.localhost:$((B+6))/pay/dsusd hub-xrpl-testnet-xrp+xrp 1000000000 > $L/$lab-pay-new-d10-d6.txt 2>&1; grep -o "$F" $L/$lab-pay-new-d10-d6.txt
 node books.ts $S d8 > $L/$lab-d8-books-after.txt; node books.ts $S d6 > $L/$lab-d6-books-after.txt
-node rpc.ts $S d6 listIncomingPayments > $L/$lab-d6-incoming.json
+node rpc.ts $S d6 listIncomingPayments '{"limit":1000}' > $L/$lab-d6-incoming.json

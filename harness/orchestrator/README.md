@@ -206,6 +206,9 @@ that catches up from `GET /view/log.jsonl` and then follows live). Settings, all
   (packets, hub events, ledger transactions), written by
   [`../network-view-feed/feed.ts`](../network-view-feed/README.md).
 
+Reload the page after the harness restarts: a new run numbers its events from 1, and a page left
+open from the run before shows none of them.
+
 The recorder (`Orchestrator.NetworkView`) adds the adapter's quotes, consent and payment statuses,
 the incoming payments the harness read, and the collection totals, each with its own time, and gives
 every line a `seq` in arrival order. It does nothing without a run being started.

@@ -31,8 +31,10 @@ defmodule OrchestratorWeb.NetworkViewLive do
       const flush = () => { const b = buffer; buffer = []; b.sort((a, c) => a.seq - c.seq).forEach(apply); };
       const catchUp = async () => {
         busy = true;
-        try { for (const ev of parseLog(await (await fetch("/view/log.jsonl")).text())) apply(ev); }
-        finally { busy = false; flush(); }
+        // A fetch that failed keeps the buffer, so the next pushed event tries again.
+        try { for (const ev of parseLog(await (await fetch("/view/log.jsonl")).text())) apply(ev); flush(); }
+        catch (e) { console.warn("network view: could not fetch the log", e); }
+        finally { busy = false; }
       };
       window.addEventListener("phx:nv", (e) => {
         buffer.push(e.detail);
