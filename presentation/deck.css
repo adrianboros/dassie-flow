@@ -1,0 +1,78 @@
+/* The demo deck. A 1600 × 900 stage scaled to the window (--k, set by deck.js). */
+:root { --bg:#0f1520; --panel:#172131; --fg:#e8edf5; --mute:#94a3b8; --accent:#f08c3a; --ok:#3ecf8e; --bad:#f26d6d; --line:#2a3850; --k:1; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden;
+  font: 22px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+  transform: translate(-50%, -50%) scale(var(--k)); }
+.slide { position: absolute; inset: 0; padding: 48px 64px 70px; display: none; flex-direction: column; gap: 18px; }
+.slide.active { display: flex; }
+h1 { font-size: 96px; margin: 0; letter-spacing: -.02em; }
+h2 { font-size: 40px; margin: 0; display: flex; align-items: baseline; gap: 16px; }
+h2 small { font-size: 22px; color: var(--mute); font-weight: 500; }
+h3 { margin: 0 0 8px; font-size: 22px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+code { font: 0.85em ui-monospace, Menlo, monospace; background: var(--panel); padding: 1px 6px; border-radius: 6px; }
+b, strong { color: #fff; }
+.tag { display: inline-block; font-size: 18px; font-weight: 800; color: var(--bg); background: var(--accent); border-radius: 8px; padding: 2px 10px; }
+.kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin: 0; }
+.lead { font-size: 38px; max-width: 1150px; margin: 0; }
+.big { font-size: 34px; margin: 0 0 18px; }
+.sub { color: var(--fg); margin: 0; max-width: 1400px; }
+.fine { color: var(--mute); font-size: 17px; margin: 0; }
+.title-slide { justify-content: center; gap: 28px; }
+.two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+.points { margin: 0; padding-left: 1.1em; } .points li { margin: 8px 0; }
+.cards { display: grid; gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; display: grid; gap: 4px; }
+.card b { font-size: 28px; } .card span:last-child { color: var(--mute); }
+.card .tag { justify-self: start; }
+.col { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.col.ok { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
+.col.bad { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
+.col ul { margin: 0 0 12px; padding-left: 1.1em; } .col li { margin: 6px 0; }
+.col.ok li b { color: var(--ok); } .col.bad li b { color: var(--bad); }
+.d7 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.criteria { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.criteria li { background: var(--panel); border-left: 6px solid var(--accent); border-radius: 10px; padding: 12px 20px; }
+.criteria b { display: inline-block; min-width: 190px; color: var(--accent); }
+.end { margin-top: 10px; color: var(--accent); font-weight: 800; }
+
+/* The network view inside the deck: dark, and without its event ticker. */
+.nv-host.nv { --nv-bg:var(--bg); --nv-fg:var(--fg); --nv-mute:var(--mute); --nv-line:var(--line); --nv-node:#1d2737;
+  --nv-edge:#5b6b85; --nv-panel:var(--panel); --nv-explain:#b69df8; --nv-lit:var(--accent); padding: 0; font-size: 15px; }
+.nv-host .nv-ticker { display: none; }
+.nv-host .nv-banner { font-size: 14px; padding: 4px 10px; margin-bottom: 8px; }
+.nv-host .nv-caption { font-size: 13px; padding: 6px 10px; }
+.nv-host .nv-main { grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; }
+.nv-host .nv-panel { padding: 6px 10px; margin-bottom: 8px; }
+.nv-host .nv-panel ul { max-height: 120px; font-size: 13px; }
+.nv-host .nv-legend { font-size: 12px; }
+
+.topo { display: grid; grid-template-columns: 1fr 420px; gap: 28px; align-items: start; flex: 1; }
+#topology .nv-host .nv-side { display: none; }
+#topology .nv-host .nv-main { grid-template-columns: 1fr; }
+.who { margin: 0; padding-left: 1.1em; font-size: 20px; } .who li { margin: 10px 0; }
+
+/* Scenario slides: the phone on the left, the network view on the right. */
+.play { display: grid; grid-template-columns: 300px 1fr; gap: 26px; height: 650px; }
+.phone { background: #000; border-radius: 30px; padding: 8px; height: 650px; box-shadow: 0 0 0 2px #2a3850; }
+.phone video { height: 100%; width: 100%; object-fit: contain; display: block; border-radius: 24px; background: #000; }
+.play .nv-host { height: 650px; overflow: hidden; }
+.play .nv-host .nv-panel ul { max-height: 84px; }
+.play .nv-host .nv-legend { display: none; }
+.scene .note-hop { color: var(--mute); font-size: 15px; margin: -8px 0 0; }
+.bar { display: flex; gap: 12px; align-items: center; font-size: 18px; }
+.bar button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px; cursor: pointer; }
+.bar button:hover { border-color: var(--accent); }
+.rates button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.clock { font-family: ui-monospace, Menlo, monospace; color: var(--mute); min-width: 230px; }
+.facts { margin-left: auto; color: var(--mute); font-size: 16px; }
+
+/* Speaker notes (N): shown at the bottom of the slide, for rehearsal or a presenter screen. */
+.notes { display: none; position: absolute; left: 64px; right: 64px; bottom: 64px; background: #fff8e6; color: #2b2210;
+  border-radius: 12px; padding: 12px 18px; font-size: 17px; line-height: 1.4; box-shadow: 0 6px 30px #0008; z-index: 5; }
+body.notes .slide.active .notes { display: block; }
+
+footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 8px 18px;
+  font-size: 13px; color: var(--mute); }
+.load-error { position: fixed; left: 20px; right: 20px; top: 20px; background: var(--bad); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 16px; }

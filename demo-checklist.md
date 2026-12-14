@@ -129,7 +129,9 @@ Then section 1 (close the Safari tabs), and section 2 with a **new `$STATE`** an
 
 ## If the network will not start
 
-Present from the recording and the recorded view, nothing else running:
+Present from the **deck**: `node presentation/serve.ts`, then `http://localhost:8765/presentation/`
+([`presentation/README.md`](presentation/README.md)). Its D2 and D4 slides replay run 2 with the
+phone and the view in step. Or, by hand, from the recording and the recorded view, nothing else running:
 [`evidence/s7-2-capture/run2-phone.mp4`](evidence/s7-2-capture/run2-phone.mp4) (the phone, run 2)
 beside `network-view/index.html?log=…` with
 [`evidence/s7-2-capture/run2-view.jsonl`](evidence/s7-2-capture/run2-view.jsonl) (the same run on
