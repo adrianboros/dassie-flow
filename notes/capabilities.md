@@ -50,7 +50,7 @@ F1 and F3–F5 are recorded in `s4-3-f1-f4.md`, `s5-2-f3.md` and `s5-1-f5.md`.
 | ID | Failure case | Status | Evidence |
 |---|---|---|---|
 | F2 | A node or route down when paying | **ran once each** on networks A and B (with D9): every failure clean, refused at the quote before any money moved; the payment in flight resumed and stopped at its amount | `s6-1-d9-f2.md` |
-| F6 | Recovery | **ran** on A and B: d5 back on its data resumed everything watched (routes and uplinks 16–72 s after a 4.5-minute outage; the payment left in flight completed at +109 s); d10 restored from its phrase alone read the same balances as before but could not pay through its former uplink in 13 minutes (once, one node; the cause is *inference*); five simulation seeds and two seed ranges pass at the pin | `s6-1-f6.md`, `s6-1-sim-seeds.md` |
+| F6 | Recovery | **ran** on A and B: d5 back on its data resumed everything watched (routes and uplinks 16–72 s after a 4.5-minute outage; the payment left in flight completed at +109 s); d10 restored from its phrase alone read the same balances as before but could not pay through its former peers (reproduced at the unpatched pin on 15 Dec; it could still withdraw to its ledger; a data copy restores everything; what keeps the room short is untested, `s15dec-issue4-proof.md`); five simulation seeds and two seed ranges pass at the pin | `s6-1-f6.md`, `s6-1-sim-seeds.md` |
 
 ## How often each scenario ran
 

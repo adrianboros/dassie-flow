@@ -66,12 +66,14 @@ of the core node, and payments stuck in `sending`.
    sponsor (`listHubFoundings`); on the testnet `dassie setup` adds the default hub itself
    (source: `keys-inventory.md`, R1).
 3. Its node ID, its ledger account and its hub account with their balances come back.
-4. **It could not pay again through its former uplink**: the uplink re-sent a settlement from the
-   old peering (sequence 4), the restored node refused it each time, and the peering ended for want
-   of room, twice. *Inference*, from the source that settlement sequences "never reset"
-   (`spec/areas/settlement.md`): the refusals are the old channel's sequence meeting an empty database. No step
-   was found that fixes this (runtime observation and inference, `s6-1-f6.md`). Restoring from a
-   data copy (R2) instead was not tried.
+4. **It could not pay over Interledger through its former peers**: each re-sent a settlement from
+   the old peering (d10's uplink sequence 4; d6 sequence 8 and d7 sequence 2 in the later run), the
+   restored node refused it each time (*source*, `crates/dassie-peer/src/node/settle.rs:481-488`;
+   *runtime observation*, `s6-1-f6.md` and `s15dec-issue4-proof.md`), and the peerings ended for want
+   of room. The refused settlement is not shown to be why the room is short (*source:* over a hub it
+   books nothing). It could still **withdraw from the hub to its ledger account** (5 XRP, at once). No step
+   was found that clears the refusals. Restoring from a copy of the data made when the node stopped
+   (R2) brought everything back within a minute (*runtime observation*).
 
 ## What is lost, per failure (runtime observation)
 
@@ -80,7 +82,7 @@ of the core node, and payments stuck in `sending`.
 | Core node killed and started again on its data | nothing |
 | App killed and started again | its attempts and sessions; the link from each receipt to its family until matched by hand; pending consents |
 | Front door domain changed | every old URL anyone holds; nothing on the nodes |
-| Node data lost, restored from phrase | grants, incoming and outgoing payments, hub holds, the certificate, its ledger and hub configuration until given again, and the use of its former uplink d5 (the one former peer tried; *inference:* any former peer it settled with) |
+| Node data lost, restored from phrase | grants, incoming and outgoing payments, hub holds, the certificate, its ledger and hub configuration until given again, and the use of every former peer for payments over Interledger (*runtime observation:* d5's former peers d6 and d7; the refusal is *source*) |
 
 ## The single point of failure in the demo (inference from the runs)
 

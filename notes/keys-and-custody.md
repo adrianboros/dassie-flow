@@ -167,10 +167,7 @@ the same node ID, and its XRP Ledger account and its hub account read the same b
 (851.137642 and 95.936658 XRP). Its grants, its incoming and outgoing payments and its holds were
 gone. In the 13 minutes watched it made no payment: its former uplink sent it the same settlement
 (sequence 4) 90 times and it refused each with status 400, and the peering ended for want of room,
-twice. What was **not** shown: that the restored node can spend or withdraw the balances it reads
-(nothing was moved; *inference* from its holding the same keys); that it can pay through a peer it
-never settled with (not tried); a restore of a core node, of a hosted node, or from a data copy
-(R2). *Inference:* the refusals are the old settlement channel's sequence meeting an empty
+twice. A later run (`evidence/s15dec-issue4-proof.md`, 15 Dec 2026) showed that the restored node **could withdraw** from the hub to its ledger account (5 XRP, *runtime observation*), so it holds its funds; a copy of its data made when it stopped brought everything back within a minute. What was **not** shown: a restore of a core node or of a hosted node; a peer the node never settled with, on a network (test only). *Inference:* the refusals are the old settlement channel's sequence meeting an empty
 database, since a channel's sequences never reset and the receiver refuses anything but the next
 one (`spec/areas/settlement.md`, settlement channels); the refusals themselves give no reason. So
 "the owner can continue elsewhere from the phrase" is, at this revision, *source* for identity and

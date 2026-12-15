@@ -119,10 +119,9 @@ restored from its 20-word phrase alone, the node read **its identity and its bal
 same node ID, its XRP Ledger account at 851.137642 XRP and its hub account at 95.936658 XRP, as
 before. Its grants, payments and holds were gone. It made **no payment in 13 minutes through its
 former uplink**: the uplink re-sent a settlement of sequence 4 and the restored node refused it
-**90 times**; the peering ended for want of room, twice. The cause is *inference* (a settlement
-channel's sequences "never reset" and the receiver refuses anything but the next one, `spec/areas/settlement.md`,
-settlement channels). **Spending the restored balances was not tried**, nor a peer it never settled
-with, nor a restore from a data copy.
+**90 times**; the peering ended for want of room, twice.
+
+Checked again on 15 Dec 2026 at the unpatched pin ([`evidence/s15dec-issue4-proof.md`](evidence/s15dec-issue4-proof.md)): the refusal is *source* (`crates/dassie-peer/src/node/settle.rs:481-488`, anything but the next sequence gets 400) and was reproduced (*runtime observation*) on Dassie's own `two-hubs` scenario, where it hits **every** former peer. What is **not shown** is that the refused settlement is why the room is short: over a hub that message books nothing (*source*), and which of the two keeps the room short is untested. "Cannot pay at all" is **refuted**: a hub withdrawal from the restored node worked at once (5 XRP to its ledger account); it cannot pay over Interledger through its former peers. A restore from a copy of the data made when the node stopped brought everything back within a minute (*runtime observation*); a peer it never settled with was tried by test only.
 
 ## 4. Roles: custody, key control, security and regulatory questions
 
@@ -346,7 +345,7 @@ in [`harness/network-view-feed/`](harness/network-view-feed/) ([`evidence/s6-cr1
 - No hosted node, no swap, no market maker, no promotion to core, no names under a front door, no
   route with a choice for fees to weigh.
 - The front door keeping a payment: Dassie's design text only.
-- The restored node spending its balances; a restore from a data copy; a restored core node.
+- A restored core node; a peer a restored node never settled with, on a network (test only); what keeps a restored node's room short.
 - Not checked in a browser: two fixes to the live view page's catch-up. Not run against a network:
   the tidied recovery scripts ([`harness/s6-1-recovery/`](harness/s6-1-recovery/)).
 - The demo script ran end to end twice from clean on 14 December, on the iOS Simulator with Safari,
