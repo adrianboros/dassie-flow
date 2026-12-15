@@ -1,6 +1,7 @@
 # Demo morning checklist
 
-The start of the demo, from a cold machine to the script's 0:00, in order. Run through twice on 14
+The start of the demo, from a cold machine to the script's 0:00, in order. The 8-minute path runs
+from the **deck** (section 6); sections 1–5 are for the live path and for recording again. Run through twice on 14
 December ([`evidence/s7-2-run-through.md`](evidence/s7-2-run-through.md)): the stack was up about
 45 s after the network's start command, and the phone ready about 75 s after that. Allow
 **15 minutes**. The script is [`demo-script.md`](demo-script.md).
@@ -128,18 +129,35 @@ The parents' wallet phrases are synthetic, from Dassie's public dev table; print
 - The view's catch-up was checked on 15 Dec (`evidence/s15dec-tests.md`): a reload or a reopened
   tab during a payment is safe to do on stage. To check a page yourself, paste
   `evidence/s15dec-capture/catchup-check.js` in its console.
-- **D9/F2 (d5 stopped) is optional**, not in the main script: it passed twice on 15 Dec but stalls
-  a payment for about 5 minutes and needs a hand-typed restart (`harness/s6-1-recovery/respawn.ts`
-  with d5's saved `ps -E -ww` line, minus its `PID TTY TIME` prefix). Save that line before the
-  talk if it will be shown.
+- **D9/F2 (d5 stopped) is a recorded module**, not run live: it stalls a payment for about 5
+  minutes and needs a hand-typed restart (`harness/s6-1-recovery/respawn.ts` with d5's saved
+  `ps -E -ww` line, minus its `PID TTY TIME` prefix). The deck plays the 15 Dec recording with the
+  stall cut (section 6).
 - Expected on the day (both rehearsal runs): f02 quote 25.252525253 USD, paid in about 18 s;
   f03 quote 50.509192259 XRP, paid in about 27 s, about a quarter of a percent over the test rate.
   Never a cross-asset payment above 25 USD.
 
-- [ ] **Optional chain extension only:** if you will show it, start the harness with `ORCH_CHAIN=1`
-      (home shows six collections) and log in the d8, d9 and d10 wallets.
-      See *Optional extension: the chain* in [`demo-script.md`](demo-script.md). Never in the
-      five-minute cut.
+- [ ] **The chain live (not in the 8-minute path, which plays it from the deck):** start the
+      harness with `ORCH_CHAIN=1` (home shows six collections) and log in the d8, d9 and d10
+      wallets. See the appendix's *Optional extension: the chain* in [`demo-script.md`](demo-script.md).
+
+## 6. The deck (the 8-minute path, and the modules on the live path)
+
+- [ ] `node presentation/serve.ts` from this repository (Node 26), then open
+      `http://localhost:8765/presentation/` in a desktop browser window, full screen (F).
+- [ ] `node presentation/check-scenes.mjs` prints five scenes with digests `3f5cfd3d` (D2),
+      `0545429b` (D4), `63239ac3` (D10), `6beabd6a` (chain), `462dbf74` (D9/F2).
+- [ ] Click through once: each scene slide shows the phone and the view; module slides open at 2×
+      and carry the yellow "recording of an earlier run" badge. Press 2 on D2 and D4.
+- [ ] Keys: **S** skips a module, **C** jumps to the close, **1/2/4** speed, Space play/pause.
+- [ ] A timer the presenter can see, started at the title slide: the skip rule reads it (latest
+      starts: D10 3:50, chain 4:55, D9/F2 5:55; the close by 7:20).
+- The module videos are in git (`evidence/demo-v2/*-phone.mp4`, 4.9 MB in all); the full-size
+  recordings are not ([`evidence/demo-v2-recordings.md`](evidence/demo-v2-recordings.md)).
+- To record a module again: one clean network per module as sections 1–5, the view log from
+  `ORCH_NV_LOG`, the phone with `xcrun simctl io <device> recordVideo --codec=h264` (stop with
+  Ctrl-C), re-encoded with `ffmpeg -vf "fps=10,scale=360:-2" -c:v libx264 -crf 30`; then
+  calibrate `t0` and the scene ranges in `presentation/scenes.js` as the evidence file says.
 
 ## Reset (between rehearsals, or after a failure)
 
@@ -152,9 +170,9 @@ Then section 1 (close the Safari tabs), and section 2 with a **new `$STATE`** an
 
 ## If the network will not start
 
-Present from the **deck**: `node presentation/serve.ts`, then `http://localhost:8765/presentation/`
+Present from the **deck** (section 6): it is the 8-minute path itself
 ([`presentation/README.md`](presentation/README.md)). Its D2 and D4 slides replay run 2 with the
-phone and the view in step. Or, by hand, from the recording and the recorded view, nothing else running:
+phone and the view in step; the three modules replay the 15 Dec recordings. Or, by hand, from the recording and the recorded view, nothing else running:
 [`evidence/s7-2-capture/run2-phone.mp4`](evidence/s7-2-capture/run2-phone.mp4) (the phone, run 2)
 beside `network-view/index.html?log=…` with
 [`evidence/s7-2-capture/run2-view.jsonl`](evidence/s7-2-capture/run2-view.jsonl) (the same run on
