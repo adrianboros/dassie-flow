@@ -3,7 +3,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden;
   font: 22px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+.stage { position: absolute; left: 50%; top: calc(var(--ah, 100vh) / 2); width: 1600px; height: 900px;
   transform: translate(-50%, -50%) scale(var(--k)); }
 .slide { position: absolute; inset: 0; padding: 48px 64px 70px; display: none; flex-direction: column; gap: 18px; }
 .slide.active { display: flex; }
@@ -68,10 +68,12 @@ b, strong { color: #fff; }
 .clock { font-family: ui-monospace, Menlo, monospace; color: var(--mute); min-width: 230px; }
 .facts { margin-left: auto; color: var(--mute); font-size: 16px; }
 
-/* Speaker notes (N): shown at the bottom of the slide, for rehearsal or a presenter screen. */
-.notes { display: none; position: absolute; left: 64px; right: 64px; bottom: 64px; background: #fff8e6; color: #2b2210;
-  border-radius: 12px; padding: 12px 18px; font-size: 17px; line-height: 1.4; box-shadow: 0 6px 30px #0008; z-index: 5; }
-body.show-notes .slide.active .notes { display: block; }
+/* Speaker notes (N): shown in a panel below the stage (deck.js copies the slide's notes into it and
+   shrinks the stage to fit), so the buttons stay visible while reading. */
+.notes { display: none; }
+#notes-panel { display: none; position: fixed; left: 12px; right: 12px; bottom: 34px; overflow: auto; background: #fff8e6;
+  color: #2b2210; border-radius: 12px; padding: 12px 18px; font-size: 18px; line-height: 1.45; z-index: 20; }
+body.show-notes #notes-panel { display: block; }
 
 footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 8px 18px;
   font-size: 13px; color: var(--mute); }

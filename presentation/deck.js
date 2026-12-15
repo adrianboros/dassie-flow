@@ -151,6 +151,7 @@ function show(n) {
   for (const [s, p] of players) if (s !== slides[current]) { p.endCut(); p.video.pause(); }
   document.getElementById("page").textContent = `${current + 1} / ${slides.length}`;
   history.replaceState(null, "", `#${current + 1}`);
+  showNotes();
 }
 
 const isModule = (s) => s?.dataset.module !== undefined;
@@ -163,9 +164,25 @@ function skipModule() {
   show(current + 1);
 }
 
+// The notes panel below the stage: N toggles it; it holds a copy of the active slide's notes.
+const notesPanel = Object.assign(document.createElement("div"), { id: "notes-panel" });
+document.body.append(notesPanel);
+
+function showNotes() {
+  const aside = slides[current]?.querySelector(".notes");
+  notesPanel.textContent = aside ? aside.textContent.trim() : "No notes for this slide.";
+  notesPanel.scrollTop = 0;
+}
+
 function fit() {
-  const k = Math.min(innerWidth / 1600, innerHeight / 900);
-  document.documentElement.style.setProperty("--k", k);
+  const on = document.body.classList.contains("show-notes");
+  const panelH = on ? Math.round(innerHeight * 0.3) : 0;
+  const availH = innerHeight - (on ? panelH + 40 : 0);
+  const k = Math.min(innerWidth / 1600, availH / 900);
+  const root = document.documentElement.style;
+  root.setProperty("--k", k);
+  root.setProperty("--ah", on ? `${availH}px` : "100vh");
+  notesPanel.style.height = `${panelH}px`;
 }
 
 addEventListener("resize", fit);
@@ -183,7 +200,7 @@ addEventListener("keydown", (e) => {
     case "s": skipModule(); break;
     case "c": show(slides.indexOf(document.getElementById("close"))); break;
     case "1": case "2": case "4": player?.setRate(Number(e.key)); break;
-    case "n": document.body.classList.toggle("show-notes"); break;
+    case "n": document.body.classList.toggle("show-notes"); showNotes(); fit(); break;
     case "f": document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
     default: return;
   }
