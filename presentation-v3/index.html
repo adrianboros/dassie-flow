@@ -83,10 +83,10 @@
   <aside class="notes">
     We are about to watch family f02 pay their 25 dollars from their own node. This is a recording of a real run. [Press 2, then Space.]<br>
     The school asked for 25 dollars. The list lives in the app.<br>
-    [Quote] Now the app asks the school's node for a payment request. And it asks the parent's node for a quote: about 25 dollars 25 cents, a small margin on top.<br>
-    [Wallet. PAUSE.] This is the parent's own node, not the app. Notice the colours: a green frame is a node's own screen, and blue is the app. Kidgarten cannot approve this. The parent does, up to this amount. That permission is called a grant.<br>
-    [Packets] Now the money moves. The parent's node sends tiny packets, ten cents at most, through Kidgarten's node to the school's. Between neighbours, the nodes settle up over a hub. That takes about seventeen seconds.<br>
-    [Paid. PAUSE.] The school's node says the money arrived. Only now does the app count the family. Reminders are recorded, never sent.<br>
+    [Quote] Now the app asks the school's node for a payment request (GET school wallet address; POST /grant for IP access: create, read, list, complete, given at once, first time only; POST /incoming-payments: 25.00 USD, expiry, metadata attemptId). And it asks the parent's node for a quote (GET parent wallet address; POST /grant quote:create, given at once; POST /quotes with the IP URL, debit 25.252525253 USD): about 25 dollars 25 cents, a small margin on top.<br>
+    [Wallet. PAUSE.] (The app first asked POST /grant, interactive: quote:create + OP create/read, debit limit = quote + 10 %, redirect start and finish. That gave the interact URL the parent just opened.) This is the parent's own node, not the app. Notice the colours: a green frame is a node's own screen, and blue is the app. Kidgarten cannot approve this. The parent does, up to this amount. That permission is called a grant. (Approval is in the wallet, outside the protocol. Back to the app: finish redirect with interact_ref + hash; app checks the hash; POST /grant/continue gives the access token.)<br>
+    [Packets] Now the money moves. The parent's node sends tiny packets, ten cents at most, through Kidgarten's node to the school's. Between neighbours, the nodes settle up over a hub. That takes about seventeen seconds. (The app re-reads the IP, POST /quotes again, POST /outgoing-payments from that quote. The node then streams the packets over ILP. Dassie pushes nothing, so the app polls: GET OP, GET IP.)<br>
+    [Paid. PAUSE.] The school's node says the money arrived. Only now does the app count the family. (GET IP with its IP grant: receivedAmount 25.00 reached incomingAmount, so completed. The OP's own sentAmount is not used.) Reminders are recorded, never sent.<br>
     The point: the app keeps the list. The parent keeps the money.<br>
     [Short on time: skip the quote and the packets. Say the wallet line and the paid line.]
   </aside>
@@ -107,8 +107,8 @@
   <p class="note-hop">Replay of a recorded run (run 2 of the run-through, 14 Dec 2026), the view following the phone video's clock. A dot is a packet the nodes reported between two peers; it carries no amount, so none is drawn. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
   <aside class="notes">
     Another family. They hold XRP, but the school takes dollars. This is a recording too. [Press 2, then Space.]<br>
-    [Quote] Before approving, the app shows the price: about 50.5 XRP for 25 dollars.<br>
-    [Packets] The parent's node pays in XRP. Kidgarten's node converts it to dollars as the packets cross. Two hubs move, one for XRP, one for dollars. It cost about a quarter of a percent over the test rate, with Kidgarten's node balanced.<br>
+    [Quote] Before approving, the app shows the price: about 50.5 XRP for 25 dollars. (Same calls as D2: IP at the school, quote at the parent's node. The quote debit is in XRP: 50.509192259 XRP for 25.00 USD received. The grant's debit limit is that plus 10 %.)<br>
+    [Packets] The parent's node pays in XRP. Kidgarten's node converts it to dollars as the packets cross. Two hubs move, one for XRP, one for dollars. It cost about a quarter of a percent over the test rate, with Kidgarten's node balanced. (OP sent 50.13 XRP. The app still credits only from GET IP at the school.)<br>
     Open Payments is how you ask and approve. Underneath, Dassie nodes route, convert and settle. This is that part.<br>
     [Honest line] What does not work: one 50 dollar payment across currencies failed. The price moves faster than the quote allows. So 25 is the safe size, and the app keeps them there.<br>
     [Short on time: the first sentence and the honest line.]
@@ -160,7 +160,7 @@
   <aside class="notes">
     [MODULE 1 of 3. SKIP FIRST. Play only if the clock is at 3:50 or earlier, otherwise press S.]<br>
     What follows are recordings of earlier runs on the same network, played at double speed.<br>
-    A class fundraiser. The class wants 1,000 XRP, a test coin. A parent pays a 20 XRP pledge from their own node, through Kidgarten's node, to the association.<br>
+    A class fundraiser. The class wants 1,000 XRP, a test coin. A parent pays a 20 XRP pledge from their own node, through Kidgarten's node, to the association. (Same calls as D2, at d7: IP 20.00 XRP, quote debit 20.202020203 XRP, grant up to XRP 22.22, OP.)<br>
     [At the end] The app counts only what arrived: 20 of 1,000. Two percent, one contribution. The other 990 are promises. They are shown apart, never as progress.<br>
     It is progress, not escrow. Nobody holds the money.
   </aside>
@@ -184,7 +184,7 @@
     [MODULE 2 of 3. SKIP SECOND. Play only if the clock is at 4:55 or earlier, otherwise press S.]<br>
     Two parents paid the teacher 25 dollars each. One paid from XRP. Now the teacher's own wallet pays the kindergarten the 50 dollar deposit.<br>
     To the network, those are two ordinary payments. The teacher's wallet collects in one and pays in the other.<br>
-    [Totals] 50 in, 50 out. But the app does not link them. The 50 is typed in, and nothing checks it against what was collected.<br>
+    (A: an IP at the teacher's wallet for each parent's 25. B: the teacher's node is the payer: IP at the school's node for 50.00 USD, quote at the teacher's node, grant up to $55.55, OP.) [Totals] 50 in, 50 out. But the app does not link them. The 50 is typed in, and nothing checks it against what was collected.<br>
     And a person who collects and forwards other people's money is an open custody question. We do not answer it.
   </aside>
 </section>
@@ -234,9 +234,9 @@
   <ul class="criteria">
     <li><b>Usefulness</b> a school collection, a split, a fundraiser, a direct payment, every participant on their own node; and a handoff for the team that will build payments into a community app.</li>
     <li><b>Working demo</b> what you saw are recordings of runs on this laptop, and the front-door checks ran live; the core ran end to end twice from clean networks before today.</li>
-    <li><b>AI craft</b> about thirty Claude sessions, the model picked by where a mistake would be silent; every phase ended with an AI review and an adversarial gate, and every session wrote down what the AI got wrong.</li>
+    <li><b>AI craft</b> nearly forty Claude sessions, the model picked by where a mistake would be silent; every phase ended with an AI review and an adversarial gate, and every session wrote down what the AI got wrong.</li>
     <li><b>Reusability</b> the adapter contract and its JSON Schema, the money rules with property tests, fixtures, the signature verifier, the network view, the demo scenario patch, upstream issues: Apache-2.0.</li>
-    <li><b>Cost awareness</b> spend recorded every session: about US$27 of usage credits by 14 December; the report says what the tool does not report.</li>
+    <li><b>Cost awareness</b> the tool reports no per-session cost, so we tracked context size where it gave one, and the account's spend: about US$27 of usage credits by 14 December; the report says what is not measured.</li>
   </ul>
   <p class="big end">And it's built on Dassie.</p>
   <aside class="notes">

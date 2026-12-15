@@ -40,6 +40,27 @@ trip: the school asks each family for 25 dollars. [demo-script.md]
   app. They are an explanation read from the video, not logged events. [presentation-v3/index.html,
   note under D2]
 
+**The Open Payments calls in one payment, in order.** IP is an incoming payment (the school's
+payment request); OP is an outgoing payment (the parent's). The sequence is the harness's, as the
+D2 run logged it. [notes/adapter-contract.md §5.1, §6.1–6.4; evidence/s4-3-d2.md]
+1. *The payment request, at the school's node.* GET the school's wallet address; POST /grant for IP
+   access (create, read, list, complete), which a Dassie node gives at once, asked only the first
+   time; POST /incoming-payments with the amount, an expiry and metadata `attemptId`.
+2. *The quote, at the parent's node.* GET the parent's wallet address; POST /grant for `quote:create`,
+   given at once; POST /quotes with the IP's URL. The answer holds the debit amount (25.252525253
+   USD for D2; 50.509192259 XRP for D4). The app shows it to the parent before they approve.
+3. *The permission.* POST /grant, interactive: `quote:create` and OP create/read, with a debit
+   limit of the quote plus 10 %, a redirect start and a redirect finish. It returns an interact
+   URL. The parent approves in their own wallet, outside the protocol. The finish redirect brings
+   `interact_ref` and a hash; the app checks the hash, then POST /grant/continue returns the access
+   token.
+4. *The payment.* Read the IP afresh, POST /quotes again (a Dassie quote lasts 5 minutes), POST
+   /outgoing-payments from that quote. The node then sends the packets over ILP.
+5. *Watching.* Dassie pushes nothing, so the app polls GET OP and GET IP. It credits the family only
+   when GET IP at the school shows `receivedAmount` has reached `incomingAmount`. The OP's own
+   `sentAmount` stays below its debit (STREAM's 1 % margin) and is not used.
+[notes/adapter-contract.md §6.1, §6.3, §6.4; occ-handoff.md §2–3]
+
 **What each scenario proves.**
 - *D2, the collection:* a family pays 25.00 USD from its own node; consent happens in its own
   wallet; the app counts only what the school's node reports. Quote 25.252525253 USD, 17 s of
@@ -102,16 +123,16 @@ up.
 
 We are about to watch family f02 pay their 25 dollars from their own node. This is a recording of a
 real run. The school asked for 25 dollars. The list lives in the app. Now the app asks the school's
-node for a payment request. And it asks the parent's node for a quote: about 25 dollars 25 cents, a
-small margin on top.
+node for a payment request [step 1 of the call list]. And it asks the parent's node for a quote
+[step 2]: about 25 dollars 25 cents, a small margin on top.
 
 [At the wallet, pause.] This is the parent's own node, not the app. Notice the colours: a green
 frame is a node's own screen, and blue is the app. Kidgarten cannot approve this. The parent does,
-up to this amount. That permission is called a grant.
+up to this amount. That permission is called a grant. [step 3]
 
 Now the money moves. The parent's node sends tiny packets, ten cents at most, through Kidgarten's
 node to the school's. Between neighbours, the nodes settle up over a hub. That takes about seventeen
-seconds.
+seconds. [steps 4 and 5]
 
 [Paid, pause.] The school's node says the money arrived. Only now does the app count the family.
 Reminders are recorded, never sent. The point: the app keeps the list. The parent keeps the money.
@@ -149,7 +170,7 @@ What follows are recordings of earlier runs on the same network, played at doubl
 fundraiser. The class wants 1,000 XRP, a test coin. A parent pays a 20 XRP pledge from their own
 node, through Kidgarten's node, to the association. The app counts only what arrived: 20 of 1,000.
 Two percent, one contribution. The other 990 are promises. They are shown apart, never as progress.
-It is progress, not escrow. Nobody holds the money.
+It is progress, not escrow. The money went straight to the association's node. The app never holds it.
 
 **4:55 – 5:55 · Module 2, the chain** (skip second; latest start 4:55)
 
@@ -172,12 +193,12 @@ does not say why. And new payments are refused while that node is down.
 
 The network routed, converted, settled and signed. The app kept the list and totals, and simulated
 reminders: recorded, never sent. We do not claim real money, a public network, or a harmless front
-door. A node restored from its backup words was not shown paying through old peers.
+door. A node restored from its backup words cannot pay through its old peers. We reproduced that.
 
 Useful: a collection, a fundraiser, a chain, and a handoff for the team building the app. Working
-demo: recordings of real runs; the script ran twice from clean. AI craft: about thirty Claude
-sessions, each phase with an AI review and a gate. Reusable: Apache-2.0. Cost: spend recorded every
-session. And it is built on Dassie.
+demo: recordings of real runs; the script ran twice from clean. AI craft: nearly forty Claude
+sessions, each phase with an AI review and a gate. Reusable: Apache-2.0. Cost: the tool reports no
+cost per session, so we tracked context size where it gave one, and the account's spend. And it is built on Dassie.
 
 Spoken words, about 900, which is about six minutes at 150 words a minute; the recordings fill the
 rest of the slots.
@@ -240,7 +261,7 @@ We tried one restore, once. From its 20-word phrase alone, the node got its iden
 back, but its grants and payments were gone and it made no payment in 13 minutes through its old
 peer; the peer's settlement was refused 90 times. A hub withdrawal worked at once. A restore from a
 copy of the data made at stop brought everything back within a minute. So say: the money was not
-lost; paying again through old peers was not shown. [report.md "Restoring a node from its phrase";
+lost, and the node can withdraw it, but it cannot pay through its old peers. [report.md "Restoring a node from its phrase";
 evidence/s15dec-issue4-proof.md]
 
 **10. What does a conversion cost?**
@@ -256,7 +277,7 @@ checks are the one thing that can be typed live. The demo script ran end to end 
 app are recorded and never sent. [demo-script.md; report.md §3; evidence/s7-2-run-through.md]
 
 **12. How was AI used, and what did it cost?**
-About thirty Claude Code sessions wrote the code and notes; the owner set the questions and ran the
+Nearly forty Claude Code sessions wrote the code and notes; the owner set the questions and ran the
 screens. The model was chosen by where a mistake would be silent. Each phase ended with an AI code
 review and an adversarial gate, and the gates caught more than the sessions did. Spend: about
 US$27 of usage credits by 14 December and 86 percent of one seat's weekly limit, both account-wide.

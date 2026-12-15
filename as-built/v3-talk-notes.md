@@ -8,8 +8,10 @@ Date: 2026-12-16 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
   order on the scene slides: what is about to be seen, what happens while the recording plays, the
   one point, what to say if time is short. Cues are in square brackets and are not spoken. The
   module notes carry the skip rule and latest start from `demo-script.md`; the phone colours
-  (green: a node's own screen, blue: the app) are said once, on D2. Nothing else in the file
-  changed.
+  (green: a node's own screen, blue: the app) are said once, on D2. Later the same day, at the owner's request, each
+  step on D2, D4, D7, D10 and the chain carries the Open Payments calls it consists of, in order,
+  in parentheses (IP incoming payment, OP outgoing payment); they are cues, not spoken, and the
+  word counts below exclude them. Nothing else in the file changed.
 - `presentation-v3/talk.md`: a primer ("know this before you speak"), the 8-minute talk as one
   continuous narrative with the slot times of `demo-script.md`, and twelve questions a judge may
   ask, each with an answer and the source files in brackets.
@@ -25,8 +27,8 @@ Date: 2026-12-16 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
   40 s (100), about a second over. The title, question and network slides are shorter than the
   90–180 words asked for per core slide, because their three slots together allow only 45 s.
 - *Runtime observation* (the deck's built-in browser pane, 800 × 600): the notes panel is a fixed
-  230 px box that scrolls. Nine of the 11 notes fit without scrolling; D2 (285 px of text) and D7 (233 px)
-  need a short scroll, none is cut.
+  230 px box that scrolls. After the Open Payments call lists were added in parentheses, D2 needs
+  about 2.6 screens of scroll (598 px of text), D4 1.4 (311 px), D7 a little; nothing is cut.
 - *Runtime observation:* the panel copies the note's `textContent`, so `<br>` and the line breaks
   of the source do not show: each note reads as one paragraph, cues in brackets. Not changed
   (`deck.js` and `deck.css` were outside this task); `white-space: pre-line` on `#notes-panel`
@@ -47,7 +49,9 @@ Date: 2026-12-16 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
 - Model and task: Claude Sonnet 5.5, asked to rewrite the 11 speaker notes of the V3 deck as
   natural spoken script for a presenter who is not a Dassie expert, to write `talk.md` (primer,
   timed narrative, twelve judge questions with sources) and this record.
-- Corrections: the first draft ran 1,010 words and overran three slots (title, question and
+- Corrections: the call lists come from `notes/adapter-contract.md` and the D2 run's log lines in
+  `evidence/s4-3-d2.md`; the wallet-address GETs are inferred from the SDK flow, not read from a
+  log. The first draft ran 1,010 words and overran three slots (title, question and
   network 67 s against 45 s; D7; the close), which the session found by counting and cut; no
   person corrected it.
 - Usage: the tool reports no per-session token count or cost to the session; none is recorded.
