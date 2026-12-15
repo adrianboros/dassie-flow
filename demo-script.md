@@ -139,6 +139,30 @@ Evidence: [`evidence/s5-3-d7.md`](evidence/s5-3-d7.md); the caveat: `spec/design
 >   the tool, and the report says so."
 > - "And it's built on Dassie."
 
+## Optional extension: the chain (S3), after step 1 or as an answer to a question
+
+**Optional. Not in the five-minute cut. The ten-minute script above is unchanged.** Rehearsed twice
+from clean on 15 December 2026 ([`evidence/s3-chain-build.md`](evidence/s3-chain-build.md)).
+
+**Setup:** start the harness with `ORCH_CHAIN=1` on a **new state directory** (home then shows six
+collections, S3a and S3b at the end), with d8, d9 and d10 wallets logged in beforehand. One wallet
+collects on one collection at a time, so do not run it on the same network as a step that uses d9
+as collector; reset (below) if the ten-minute script ran first.
+
+**Time (runtime observation):** all three payments took 2 min 35 s and 2 min 56 s on the phone. That
+**does not fit two minutes**. What fits: **S3b alone** (about 55 s: the teacher's wallet pays the
+school 50 USD) plus the totals, about 1 min 30 s, or S3a with one payer plus S3b, about 1 min 40 s.
+Say which you show before starting.
+
+**What to say:** "Parents pay the teacher; the teacher forwards the sum to the school. For the
+network it is two ordinary payments, and the teacher's wallet is a payer in one and a collector in
+the other. The app does not link the two: the forwarded amount is typed in, and the app cannot
+check it against what was collected. And a person who collects and forwards others' money is an
+open custody question."
+
+**Reset:** stop everything as in the reset below, then start again with a new state directory and
+`ORCH_CHAIN=1`.
+
 ## Reset between steps
 
 - **Between steps 1 and 2: nothing.** The same network carries both: a dollar payment forwarded by

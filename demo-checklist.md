@@ -136,6 +136,11 @@ The parents' wallet phrases are synthetic, from Dassie's public dev table; print
   f03 quote 50.509192259 XRP, paid in about 27 s, about a quarter of a percent over the test rate.
   Never a cross-asset payment above 25 USD.
 
+- [ ] **Optional chain extension only:** if you will show it, start the harness with `ORCH_CHAIN=1`
+      (home shows six collections) and log in the d8, d9 and d10 wallets.
+      See *Optional extension: the chain* in [`demo-script.md`](demo-script.md). Never in the
+      five-minute cut.
+
 ## Reset (between rehearsals, or after a failure)
 
     kill -TERM "$(cat "$STATE/dev.pid")"           # the network; wait 15 s
