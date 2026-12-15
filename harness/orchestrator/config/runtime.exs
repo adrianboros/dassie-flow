@@ -101,6 +101,10 @@ end
 
 # The demo network (see README.md, "Running against the demo network"). Everything is read from
 # the environment, so nothing about a run is committed.
+if System.get_env("ORCH_FIXTURES") do
+  config :orchestrator, :fixtures_dir, System.get_env("ORCH_FIXTURES")
+end
+
 if System.get_env("ORCH_DEMO") do
   state = System.fetch_env!("ORCH_STATE")
   port = String.to_integer(System.get_env("ORCH_PORT", "4443"))
@@ -109,6 +113,10 @@ if System.get_env("ORCH_DEMO") do
     offset: String.to_integer(System.fetch_env!("ORCH_OFFSET")),
     public_url: "https://localhost:#{port}",
     key_file: Path.join(state, "client-ed25519.pem"),
+    chain: System.get_env("ORCH_CHAIN") == "1",
+    collections:
+      System.get_env("ORCH_COLLECTIONS") &&
+        String.split(System.get_env("ORCH_COLLECTIONS"), ",", trim: true),
     today: System.get_env("ORCH_TODAY") && Date.from_iso8601!(System.get_env("ORCH_TODAY")),
     # The network view's recorder (notes/network-view-events.md): ORCH_NV_LOG is the run log it
     # writes, ORCH_NV_FEED the comma-separated feed files it tails (harness/network-view-feed/).

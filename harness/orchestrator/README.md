@@ -194,6 +194,20 @@ runs, the trip being due 16 Dec). The seeded collections are `d1-direct`, `trip`
 `d10-fundraiser` and `d3-split` (one expense split between school and association, paid one leg at a
 time from `/pay/:oid?leg=school` and `?leg=gift`); the wallet addresses of the fixtures are rewritten in memory to the run's ports.
 
+### The optional chain collections
+
+With `ORCH_DEMO=1` the harness seeds the four collections of the ten-minute script. Two more are
+optional and off by default:
+
+- `ORCH_CHAIN=1` adds `chain-trip` (S3a: the teacher's wallet collects) and `chain-deposit` (S3b: the
+  same wallet pays the school's collection).
+- `ORCH_COLLECTIONS=a,b` replaces the list with exactly those fixture collection ids.
+- `ORCH_FIXTURES=<dir>` reads fixtures from another directory.
+
+One wallet collects on one collection at a time (shared-wallet rule), so S3a and S3b never run
+together with the default trip. The amount of S3b is typed in its fixture; the app does not link it
+to what S3a collected.
+
 ### The network view
 
 With `ORCH_DEMO=1` the harness also records a run for the network view and serves it at

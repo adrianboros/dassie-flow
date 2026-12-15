@@ -14,6 +14,8 @@ keys. Any other implementation can read them: JSON plus a JSON Schema, no stack 
 | [`schedules.json`](schedules.json) | Instalment schedules; a collection with the signup payment on and one with it off |
 | [`d3-split.json`](d3-split.json) | One expense split between two beneficiaries |
 | [`d10-fundraiser.json`](d10-fundraiser.json) | A fundraiser with a 1,000-unit target |
+| [`s3-chain-trip.json`](s3-chain-trip.json) | Optional chain, first leg: the teacher collects 25 USD from each of two parents (DSUSD and XRP), 50 in all |
+| [`s3-chain-deposit.json`](s3-chain-deposit.json) | Optional chain, second leg: the teacher pays the school one obligation of 50 USD; the amount is typed, not linked to the first leg |
 | [`network-payments.json`](network-payments.json) | One obligation each for the direct, cross-asset, routed, settlement-run and outage scenarios |
 | [`failure-cases.json`](failure-cases.json) | Scripted cases: expiry, partial payment, duplicate receipt, and the cases beside them |
 | [`validate.ts`](validate.ts) | Validates the set; see below |

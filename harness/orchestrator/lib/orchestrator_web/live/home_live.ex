@@ -10,7 +10,9 @@ defmodule OrchestratorWeb.HomeLive do
     "d1-direct" => {"D1", "Direct payment, parent to association"},
     "trip" => {"D2", "School trip, family payments"},
     "d10-fundraiser" => {"D10", "Fundraiser with a target"},
-    "d3-split" => {"D3", "Split expense: school and association"}
+    "d3-split" => {"D3", "Split expense: school and association"},
+    "chain-trip" => {"S3a", "Trip money, collected by the teacher"},
+    "chain-deposit" => {"S3b", "Trip deposit, forwarded to the kindergarten"}
   }
 
   def mount(_params, _session, socket) do
@@ -19,7 +21,7 @@ defmodule OrchestratorWeb.HomeLive do
     cards =
       for cid <- Demo.collections() do
         c = l.collections[cid]
-        {code, name} = @titles[cid]
+        {code, name} = Map.get(@titles, cid, {"", cid})
 
         live =
           for o <- Enum.sort_by(Totals.obligations_of(l, cid), & &1.id),

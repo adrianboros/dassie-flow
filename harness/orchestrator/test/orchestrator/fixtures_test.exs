@@ -16,9 +16,9 @@ defmodule Orchestrator.FixturesTest do
   end
 
   test "every fixture file seeds, unchanged", %{set: set} do
-    assert map_size(set.files) == 8
+    assert map_size(set.files) == 10
     l = Fixtures.seed(Ledger.new(), set)
-    assert map_size(l.obligations) == 87
+    assert map_size(l.obligations) == 90
     assert map_size(l.collections) == map_size(set.by["collections"])
 
     for f <- Path.wildcard(Path.join(Fixtures.default_dir(), "*.json")) do
@@ -48,7 +48,8 @@ defmodule Orchestrator.FixturesTest do
     end
   end
 
-  for file <- ["d2-school-trip.json", "d3-split.json", "d10-fundraiser.json"] do
+  for file <-
+        ~w(d2-school-trip.json d3-split.json d10-fundraiser.json s3-chain-trip.json s3-chain-deposit.json) do
     test "replaying #{file} gives its expected totals", %{set: set} do
       doc = set.files[unquote(file)]
       cid = hd(doc["collections"])["id"]

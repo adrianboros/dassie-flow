@@ -10,7 +10,7 @@ defmodule Orchestrator.Demo do
   - The fixtures name the demo network at port offset 21000 (`notes/demo-network.md`); a run uses
     another offset, so the wallet addresses are rewritten **in memory** to the run's ports. The
     fixture files are read and never written (`Orchestrator.Fixtures`).
-  - Four collections are seeded: `d1-direct` (D1), `trip` (D2), `d10-fundraiser` (D10) and `d3-split` (D3, two legs).
+  - Four collections are seeded by default (two more with `ORCH_CHAIN=1`, see `collections/0`): `d1-direct` (D1), `trip` (D2), `d10-fundraiser` (D10) and `d3-split` (D3, two legs).
   - The payer of an obligation is the live wallet the fixture names for it; an obligation with no
     live payer cannot be paid from the screens.
   - "Today" for due dates is `:today` (default: the UTC date now). A reminder goes only to an
@@ -23,13 +23,30 @@ defmodule Orchestrator.Demo do
   alias Orchestrator.Provider.OpenPayments, as: Adapter
 
   @collections ["d1-direct", "trip", "d10-fundraiser", "d3-split"]
+  # S3 (`notes/scenario-ideas.md`): the teacher's trip collection (collector d9) and the deposit she
+  # forwards (collector d6, payer d9). Optional; never part of the ten-minute script.
+  @chain ["chain-trip", "chain-deposit"]
   @store Orchestrator.Store
   @adapter Orchestrator.Provider.OpenPayments.Server
 
   def enabled?, do: Application.get_env(:orchestrator, :demo) != nil
   def config, do: Application.fetch_env!(:orchestrator, :demo)
   def store, do: @store
-  def collections, do: @collections
+
+  @doc """
+  The collections the screens show: the four of the ten-minute script by default. A run may name
+  others with `:collections` in the demo config (`ORCH_COLLECTIONS`, a comma-separated list of
+  fixture ids) or add the chain pair with `ORCH_CHAIN=1` (`@chain`). Without either the list is
+  exactly what it was before the chain scenario existed.
+  """
+  def collections do
+    cfg = if enabled?(), do: config(), else: []
+
+    case Keyword.get(cfg, :collections) do
+      nil -> @collections ++ if(Keyword.get(cfg, :chain), do: @chain, else: [])
+      ids -> ids
+    end
+  end
 
   def today do
     case Keyword.get(config(), :today) do
@@ -77,7 +94,7 @@ defmodule Orchestrator.Demo do
     set = fixtures(cfg)
     :persistent_term.put({__MODULE__, :payers}, payers(set))
     :persistent_term.put({__MODULE__, :set}, set)
-    Fixtures.seed(Ledger.new(), set, @collections)
+    Fixtures.seed(Ledger.new(), set, collections())
   end
 
   def jwk, do: :persistent_term.get({__MODULE__, :jwk})

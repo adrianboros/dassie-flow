@@ -1,0 +1,150 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "s3-chain-trip",
+  "description": "Chain, first collection: the teacher collects trip money (two live payers, Parent 1 in DSUSD and Parent 3 in XRP, 25 USD each) at her own node, which is Parent 2's node d9. One collection on d9 at a time. Optional; not part of the ten-minute script's collections.",
+  "serves": {
+    "scenarios": [],
+    "failureCases": [],
+    "properties": [
+      "P9"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-chain-p1",
+      "kind": "guardian",
+      "displayName": "Guardian CH-P1",
+      "family": "chain-p1"
+    },
+    {
+      "id": "m-chain-p3",
+      "kind": "guardian",
+      "displayName": "Guardian CH-P3",
+      "family": "chain-p3"
+    }
+  ],
+  "families": [
+    {
+      "id": "chain-p1",
+      "label": "Chain family P1",
+      "guardians": [
+        "m-chain-p1"
+      ],
+      "liveWallets": [
+        "w-p1-dsusd"
+      ]
+    },
+    {
+      "id": "chain-p3",
+      "label": "Chain family P3",
+      "guardians": [
+        "m-chain-p3"
+      ],
+      "liveWallets": [
+        "w-p3-xrp"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "chain-trip",
+      "purpose": "Trip money, collected by the teacher",
+      "kind": "trip",
+      "state": "open",
+      "organiser": "m-teacher",
+      "collector": "c-teacher",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-chain-p1",
+      "collection": "chain-trip",
+      "family": "chain-p1",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "o-chain-p1-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-chain-p1"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p1-dsusd",
+        "expectedReceived": "25000000000"
+      }
+    },
+    {
+      "id": "o-chain-p3",
+      "collection": "chain-trip",
+      "family": "chain-p3",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "o-chain-p3-l1",
+          "label": "Trip seat",
+          "amount": "25000000000",
+          "participant": "p-chain-p3"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "25000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p3-xrp",
+        "expectedReceived": "25000000000"
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "id": "chain-trip-end",
+      "afterOrder": 99,
+      "description": "Both live payers have paid in full.",
+      "collection": {
+        "received": "50000000000",
+        "owed": "50000000000",
+        "outstanding": "0",
+        "excess": "0"
+      },
+      "obligationStates": {
+        "paid": 2,
+        "open": 0
+      }
+    }
+  ]
+}

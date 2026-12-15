@@ -1,0 +1,108 @@
+{
+  "fixtures": "fixtures/1",
+  "id": "s3-chain-deposit",
+  "description": "Chain, second collection: the teacher's wallet (d9, Parent 2's node) pays the kindergarten (school, d6) a trip deposit of 50 USD. The amount is typed here: nothing links it to what the first collection received (owner decision 15 Dec 2026, no link between collections). Optional.",
+  "serves": {
+    "scenarios": [],
+    "failureCases": [],
+    "properties": [
+      "P9"
+    ]
+  },
+  "members": [
+    {
+      "id": "m-chain-t",
+      "kind": "teacher",
+      "displayName": "Teacher T1 (pays the deposit)",
+      "family": "chain-class",
+      "organisation": "org-school"
+    }
+  ],
+  "families": [
+    {
+      "id": "chain-class",
+      "label": "Class of Tomas",
+      "guardians": [
+        "m-chain-t"
+      ],
+      "liveWallets": [
+        "w-p2-dsusd"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "chain-deposit",
+      "purpose": "Trip deposit, class of Tomas",
+      "kind": "direct",
+      "state": "open",
+      "organiser": "m-organiser",
+      "collector": "c-school",
+      "asset": {
+        "assetCode": "USD",
+        "assetScale": 9
+      },
+      "startsWithSignupPayment": false,
+      "scheduleOptions": [
+        {
+          "id": "full",
+          "label": "Full payment",
+          "parts": [
+            {
+              "weight": 1,
+              "due": "2026-12-20"
+            }
+          ]
+        }
+      ],
+      "dueDate": "2026-12-20",
+      "opensOn": "2026-12-09"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o-chain-deposit",
+      "collection": "chain-deposit",
+      "family": "chain-class",
+      "state": "open",
+      "issuedOn": "2026-12-09",
+      "lines": [
+        {
+          "id": "o-chain-deposit-l1",
+          "label": "Trip deposit, class of Tomas",
+          "amount": "50000000000",
+          "participant": "p-chain-class"
+        }
+      ],
+      "scheduleOption": "full",
+      "schedule": [
+        {
+          "due": "2026-12-20",
+          "amount": "50000000000"
+        }
+      ],
+      "payer": {
+        "mode": "live",
+        "wallet": "w-p2-dsusd",
+        "expectedReceived": "50000000000"
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "id": "chain-deposit-end",
+      "afterOrder": 99,
+      "description": "The teacher's wallet has paid the deposit in full.",
+      "collection": {
+        "received": "50000000000",
+        "owed": "50000000000",
+        "outstanding": "0",
+        "excess": "0"
+      },
+      "obligationStates": {
+        "paid": 1,
+        "open": 0
+      }
+    }
+  ]
+}
