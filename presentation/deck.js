@@ -2,18 +2,10 @@
 // step with the phone video of the same run. No build step, no dependencies.
 import { NetworkView, parseLog } from "../network-view/network-view.js";
 
-// The recorded run: run 2 of the run-through on 14 December 2026 (evidence/s7-2-run-through.md).
-const LOG_URL = "../evidence/s7-2-capture/run2-view.jsonl";
-// Wall-clock time of the phone video's first frame. Calibrated against two events seen on the phone
-// (f02 shown paid at 89 s, payment sent 07:06:38.6; f03 shown paid at 201 s, sent 07:08:31.3).
-const VIDEO_T0 = Date.parse("2026-12-14T07:05:10.0Z");
-// Each scene: the part of the video to show and the part of the log it plays (by `seq`).
-const SCENES = {
-  d2: { from: 0, to: 123, seqFrom: 4, seqTo: 868 },
-  d4: { from: 123, to: 211, seqFrom: 869, seqTo: Infinity },
-};
+// The recorded runs and the scenes that replay them: scenes.js.
+import { RUNS, SCENES } from "./scenes.js";
 
-let events = [];
+const runs = new Map(); // run key -> events
 const slides = [...document.querySelectorAll(".slide")];
 const players = new Map();
 let current = 0;
@@ -21,35 +13,42 @@ let current = 0;
 // --- scene player -----------------------------------------------------------------------------
 
 class ScenePlayer {
-  constructor(slide, scene) {
+  constructor(slide, key) {
     this.slide = slide;
-    this.scene = scene;
+    this.key = key;
+    this.scene = SCENES[key];
+    this.events = runs.get(this.scene.run);
+    this.t0 = Date.parse(RUNS[this.scene.run].t0);
     this.video = slide.querySelector("video");
     this.nvEl = slide.querySelector(".nv-host");
     this.clock = slide.querySelector(".clock");
+    this.cutCard = slide.querySelector(".cut-card");
     this.video.addEventListener("loadedmetadata", () => this.rewind(), { once: true });
     if (this.video.readyState >= 1) this.rewind();
     this.video.addEventListener("seeking", () => this.sync(true));
     this.video.addEventListener("play", () => this.loop());
     slide.querySelector("[data-act=play]").onclick = () => this.toggle();
     slide.querySelector("[data-act=restart]").onclick = () => this.rewind();
-    for (const b of slide.querySelectorAll("[data-rate]")) {
-      b.onclick = () => {
-        this.video.playbackRate = Number(b.dataset.rate);
-        for (const o of slide.querySelectorAll("[data-rate]")) o.classList.toggle("on", o === b);
-      };
-    }
+    for (const b of slide.querySelectorAll("[data-rate]")) b.onclick = () => this.setRate(Number(b.dataset.rate));
+    this.setRate(this.scene.rate ?? 1);
+  }
+
+  setRate(r) {
+    this.video.playbackRate = r;
+    for (const o of this.slide.querySelectorAll("[data-rate]")) o.classList.toggle("on", Number(o.dataset.rate) === r);
   }
 
   // A new view with what happened before the scene (no packets), then the scene from its start.
   reset() {
     this.view = new NetworkView(this.nvEl, { live: false, pulseMs: 900 });
     let i = 0;
-    for (; i < events.length && events[i].seq < this.scene.seqFrom; i++) {
-      if (events[i].kind !== "hop") this.view.push(events[i]);
+    for (; i < this.events.length && this.events[i].seq < this.scene.seqFrom; i++) {
+      if (this.events[i].kind !== "hop") this.view.push(this.events[i]);
     }
     this.i = i;
     this.lastWall = 0;
+    this.endCut();
+    this.cutsDone = new Set();
   }
 
   rewind() {
@@ -60,28 +59,62 @@ class ScenePlayer {
   }
 
   toggle() {
+    if (this.cutting) return this.finishCut();
     if (this.video.paused) {
       if (this.video.currentTime >= this.scene.to - 0.2) this.rewind();
       this.video.play();
     } else this.video.pause();
   }
 
+  // A cut: pause, show the card (an explanation, not an observation), then jump past the cut.
+  startCut(cut) {
+    this.cutting = cut;
+    this.video.pause();
+    this.cutCard.hidden = false;
+    this.cutCard.querySelector(".cut-text").textContent = cut.text;
+    this.cutTimer = setTimeout(() => this.finishCut(), cut.holdMs);
+  }
+
+  finishCut() {
+    const cut = this.cutting;
+    if (!cut) return;
+    this.cutsDone.add(cut);
+    this.endCut();
+    this.video.currentTime = cut.to;
+    this.video.play();
+  }
+
+  endCut() {
+    clearTimeout(this.cutTimer);
+    this.cutting = null;
+    if (this.cutCard) this.cutCard.hidden = true;
+  }
+
   // Applies every event recorded up to the video's present moment. A jump back rebuilds the view.
   sync(seeked = false) {
     if (!this.view) return;
-    const wall = VIDEO_T0 + this.video.currentTime * 1000;
-    if (seeked && wall < this.lastWall) this.reset();
-    while (this.i < events.length) {
-      const ev = events[this.i];
+    const t = this.video.currentTime;
+    const wall = this.t0 + t * 1000;
+    if (seeked && wall < this.lastWall) {
+      const done = this.cutsDone;
+      this.reset();
+      for (const c of done) if (c.to <= t) this.cutsDone.add(c);
+    }
+    while (this.i < this.events.length) {
+      const ev = this.events[this.i];
       if (ev.seq > this.scene.seqTo || Date.parse(ev.rec) > wall) break;
       this.view.push(ev);
       this.i++;
     }
     this.lastWall = wall;
-    const t = Math.max(0, this.video.currentTime - this.scene.from);
-    this.clock.textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")} · ${new Date(wall).toISOString().slice(11, 19)} UTC`;
-    if (this.video.currentTime >= this.scene.to) this.video.pause();
-    this.slide.querySelector("[data-act=play]").textContent = this.video.paused ? "▶ Play" : "❚❚ Pause";
+    const rel = Math.max(0, t - this.scene.from);
+    this.clock.textContent = `${Math.floor(rel / 60)}:${String(Math.floor(rel % 60)).padStart(2, "0")} · ${new Date(wall).toISOString().slice(11, 19)} UTC`;
+    if (!this.video.paused && !this.cutting) {
+      const cut = this.scene.cuts?.find((c) => !this.cutsDone.has(c) && t >= c.at && t < c.to);
+      if (cut) this.startCut(cut);
+    }
+    if (t >= this.scene.to) this.video.pause();
+    this.slide.querySelector("[data-act=play]").textContent = this.video.paused && !this.cutting ? "▶ Play" : "❚❚ Pause";
   }
 
   loop() {
@@ -91,6 +124,11 @@ class ScenePlayer {
     };
     requestAnimationFrame(tick);
   }
+
+  // For checks: the digest of what the view has drawn, and how far the scene got.
+  state() {
+    return { scene: this.key, digest: this.view.model.digest(), ops: this.view.model.ops.length, lastSeq: this.events[this.i - 1]?.seq ?? 0, time: this.video.currentTime };
+  }
 }
 
 // --- the topology slide: the network before any payment ----------------------------------------
@@ -99,7 +137,7 @@ function drawTopology() {
   const host = document.querySelector("#topology .nv-host");
   if (!host) return;
   const view = new NetworkView(host, { live: false });
-  for (const ev of events) {
+  for (const ev of runs.get("s72")) {
     if (ev.seq >= SCENES.d2.seqFrom) break;
     view.push(ev);
   }
@@ -110,9 +148,19 @@ function drawTopology() {
 function show(n) {
   current = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, i) => s.classList.toggle("active", i === current));
-  for (const [s, p] of players) if (s !== slides[current]) p.video.pause();
+  for (const [s, p] of players) if (s !== slides[current]) { p.endCut(); p.video.pause(); }
   document.getElementById("page").textContent = `${current + 1} / ${slides.length}`;
   history.replaceState(null, "", `#${current + 1}`);
+}
+
+const isModule = (s) => s?.dataset.module !== undefined;
+
+// S: skip a module. On a module slide, go to the slide after it; on the slide just before a module,
+// jump over that module. Anywhere else, S does what → does.
+function skipModule() {
+  if (isModule(slides[current])) return show(current + 1);
+  if (isModule(slides[current + 1])) return show(current + 2);
+  show(current + 1);
 }
 
 function fit() {
@@ -122,6 +170,7 @@ function fit() {
 
 addEventListener("resize", fit);
 addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest?.("button") && e.key === " ") e.preventDefault();
   const player = players.get(slides[current]);
   switch (e.key) {
@@ -131,6 +180,9 @@ addEventListener("keydown", (e) => {
     case "End": show(slides.length - 1); break;
     case " ": e.preventDefault(); player?.toggle(); break;
     case "r": player?.rewind(); break;
+    case "s": skipModule(); break;
+    case "c": show(slides.indexOf(document.getElementById("close"))); break;
+    case "1": case "2": case "4": player?.setRate(Number(e.key)); break;
     case "n": document.body.classList.toggle("notes"); break;
     case "f": document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
     default: return;
@@ -140,9 +192,17 @@ addEventListener("keydown", (e) => {
 fit();
 show(Number(location.hash.slice(1)) - 1 || 0);
 try {
-  events = parseLog(await (await fetch(LOG_URL)).text());
+  const needed = new Set(["s72", ...slides.filter((s) => s.dataset.scene).map((s) => SCENES[s.dataset.scene].run)]);
+  await Promise.all([...needed].map(async (k) => {
+    const res = await fetch(RUNS[k].log);
+    if (!res.ok) throw new Error(`${RUNS[k].log}: ${res.status}`);
+    runs.set(k, parseLog(await res.text()));
+  }));
   drawTopology();
-  for (const s of slides) if (s.dataset.scene) players.set(s, new ScenePlayer(s, SCENES[s.dataset.scene]));
+  for (const s of slides) if (s.dataset.scene) players.set(s, new ScenePlayer(s, s.dataset.scene));
 } catch (err) {
-  document.body.insertAdjacentHTML("beforeend", `<p class="load-error">The recorded run did not load (${err.message}). Serve the repository with <code>node presentation/serve.ts</code> and open <code>http://localhost:8765/presentation/</code>.</p>`);
+  document.body.insertAdjacentHTML("beforeend", `<p class="load-error">A recorded run did not load (${err.message}). Serve the repository with <code>node presentation/serve.ts</code> and open <code>http://localhost:8765/presentation/</code>.</p>`);
 }
+
+// For checks in a browser console: every scene's player state (see README.md, "Checks").
+window.deck = { players: () => [...players.values()].map((p) => p.state()), player: (key) => [...players.values()].find((p) => p.key === key), show };

@@ -9,7 +9,7 @@
 </head>
 <body>
 <!-- The demo deck. Serve the repository with `node presentation/serve.ts` and open
-     http://localhost:8765/presentation/ . Keys: ← → slides, Space play/pause, R restart, N notes, F full screen. -->
+     http://localhost:8765/presentation/ . Keys: ← → slides, Space play/pause, R restart, 1/2/4 speed, S skip a module, C the close, N notes, F full screen. -->
 <main class="stage">
 
 <section class="slide title-slide">
@@ -119,7 +119,70 @@
   <aside class="notes">Live alternative: the two probe commands and resolve.exs in the terminal (demo-checklist.md, step 6). “So Kidgarten's app should check signatures, and say what it can see.”</aside>
 </section>
 
-<section class="slide">
+<!-- The three modules: recordings of earlier runs, skippable (S skips one, C jumps to the close). -->
+<section class="slide scene" data-scene="d10" data-module>
+  <h2><span class="tag">D10</span> A fundraiser with a target <small>Parent 3 pays a 20.00 XRP pledge towards 1,000.00 XRP</small></h2>
+  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live</p>
+  <div class="play">
+    <div class="phone"><video src="../evidence/demo-v2/d10-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">quote 20.202020203 XRP · d10 → d5 → d7 · 20.00 of 1,000.00 XRP · 2% · 1 contribution · 990.00 pledged, not paid</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (module D10, 15 Dec 2026), the view following the phone video's clock. Only pledge o-d10-01 has a payer node in this demo; the other pledges cannot be paid.</p>
+  <aside class="notes">
+    “A fundraiser with a target: the class wants 1,000 XRP. A parent pays a 20 XRP pledge from their own node, through Kidgarten's node, to the association.”<br>
+    Progress: “The app counts only money that arrived: 20 of 1,000, two percent, one contribution. The 990 pledged and not paid are shown apart, never as progress.”
+  </aside>
+</section>
+
+<section class="slide scene" data-scene="chain" data-module>
+  <h2><span class="tag">S3</span> The chain <small>the teacher's wallet forwards 50.00 USD to the kindergarten</small></h2>
+  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live · part B; part A (two parents paying the teacher) ran just before it</p>
+  <div class="play">
+    <div class="phone"><video src="../evidence/demo-v2/chain-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">A: 25.00 + 25.00 USD into the teacher's wallet (d9) · B: d9 → d5 → d6, 50.00 USD, up to $55.55 · totals A 50.00 / B 50.00</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (module S3, 15 Dec 2026), from part B; part A's totals are already applied. The app does not link A and B: the forwarded amount is typed in.</p>
+  <aside class="notes">
+    “Parents paid the teacher; now the teacher forwards the sum to the kindergarten. For the network these are two ordinary payments; the teacher's wallet is a collector in one and a payer in the other.”<br>
+    “The app does not link the two: it cannot check the forwarded amount against what was collected. And a person who collects and forwards others' money is an open custody question.”
+  </aside>
+</section>
+
+<section class="slide scene" data-scene="f2" data-module>
+  <h2><span class="tag">D9</span> Kidgarten's node stops mid-payment <small>d5 is killed while Parent 3 pays, then started again</small></h2>
+  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live · with two labelled cuts</p>
+  <div class="play">
+    <div class="phone"><video src="../evidence/demo-v2/f2-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+    <div class="cut-card" hidden><b>Cut · explanation, not an observation</b><span class="cut-text"></span></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">f03, 25.00 USD from XRP · d5 down 4 min · stuck, not failed · finished at exactly 25.00 USD · 1 of 20 paid</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (module D9/F2, 15 Dec 2026). The stall is cut: the video jumps, the clock shows the jump, and the view applies the skipped events in their order.</p>
+  <aside class="notes">
+    “What if Kidgarten's own node fails mid-payment? We kill it while a parent pays.”<br>
+    Stall: “The payment is stuck, not failed. Part has arrived; the family is not counted as paid. Nothing is lost: the parent's money stays in the parent's node.”<br>
+    After the cut: “We start Kidgarten's node again by hand. The payment finishes by itself at exactly 25 dollars, paid once.” Honest line: “The payer's screen only says it is waiting; it does not say why.”
+  </aside>
+</section>
+
+<section class="slide" id="close">
   <h2>What the network does, and what the app simulates</h2>
   <div class="two">
     <div class="col ok"><h3>The network performs</h3><ul class="points">
@@ -143,7 +206,7 @@
 </section>
 
 </main>
-<footer><span>Dassie Flow · test money, synthetic families</span><span id="page"></span><span class="keys">← → · Space · N notes · F full screen</span></footer>
+<footer><span>Dassie Flow · test money, synthetic families</span><span id="page"></span><span class="keys">← → · Space · 1 2 4 speed · S skip module · C close · N notes · F full screen</span></footer>
 <script type="module" src="deck.js"></script>
 </body>
 </html>
