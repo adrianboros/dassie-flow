@@ -5,7 +5,7 @@ Date: 2026-12-15 · Dassie revision: 610efe75602a6b7e6ecbf0b3de6605c39c51a8c5
 ## Built
 - [`notes/scenario-ideas.md`](../notes/scenario-ideas.md): eight proposed scenarios (a parent's
   birthday kitty, a teacher's supply fund, parents → teacher → kindergarten, a two-currency
-  excursion chain, an association treasurer chain, a split with a teacher leg, instalments, a
+  excursion chain, an association treasurer chain, a split with a teacher leg, summer camp instalments, a
   refund), each with its topology, flow, what exists, what is missing, nearest demo scenario,
   hours, risks and what it adds; a list of gaps all chains share; questions for the owner; a
   recommendation.
