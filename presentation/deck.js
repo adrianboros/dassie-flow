@@ -170,7 +170,7 @@ document.body.append(notesPanel);
 
 function showNotes() {
   const aside = slides[current]?.querySelector(".notes");
-  notesPanel.textContent = aside ? aside.textContent.trim() : "No notes for this slide.";
+  notesPanel.innerHTML = aside ? aside.innerHTML.trim() : "No notes for this slide.";
   notesPanel.scrollTop = 0;
 }
 
