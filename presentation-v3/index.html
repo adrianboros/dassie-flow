@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 · Dassie Flow · a school trip collection on Dassie</title>
+<link rel="stylesheet" href="../network-view/network-view.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!-- The demo deck. Serve the repository with `node presentation/serve.ts` and open
+     http://localhost:8765/presentation/ . Keys: ← → slides, Space play/pause, R restart, 1/2/4 speed, S skip a module, C the close, N notes, F full screen. -->
+<main class="stage">
+
+<section class="slide title-slide">
+  <p class="kicker">Interledger hackathon · 18 December 2026</p>
+  <h1>Dassie Flow</h1>
+  <p class="lead">A school trip collection where every parent's money stays in a node the parent controls.</p>
+  <p class="fine">A real Dassie network on one laptop · test money on a fake XRP Ledger · synthetic families · Apache-2.0</p>
+  <aside class="notes">
+    Dassie lets people run their own payment node: a small server that holds their own money.<br>
+    Our question: can a school app collect money for a trip, and never hold it?<br>
+    [Start your clock here. Short on time: say only the question.]
+  </aside>
+</section>
+
+<section class="slide">
+  <h2>The question</h2>
+  <div class="two">
+    <div>
+      <p class="big">Can a community app <strong>collect money</strong> for a school trip on Dassie <strong>without ever holding it</strong>?</p>
+      <ul class="points">
+        <li>Each family pays from <strong>its own Dassie node</strong>, and approves in <strong>its own wallet</strong>.</li>
+        <li>The app keeps the list: families, amounts owed, due dates, reminders.</li>
+        <li>The network moves the money: routing, conversion, settlement over hubs.</li>
+      </ul>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag">D2</span><b>The collection</b><span>a parent pays 25 USD from their node</span></div>
+      <div class="card"><span class="tag">D4</span><b>Another currency</b><span>a parent holding XRP pays the school in dollars</span></div>
+      <div class="card"><span class="tag">D7</span><b>The front door</b><span>what Kidgarten can and cannot do with a parent's address</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    A school asks each family for 25 dollars. The app, Kidgarten, keeps the list. But each family pays from its own node, and approves in its own wallet.<br>
+    We tried paying in dollars, paying from another currency, and a family's address. One laptop, test money, made-up families.<br>
+    [Short on time: the first sentence.]
+  </aside>
+</section>
+
+<section class="slide" id="topology">
+  <h2>The network <small>who is who, and how they peer</small></h2>
+  <div class="topo">
+    <div class="nv-host"></div>
+    <ul class="who">
+      <li><b>Kidgarten node</b> (d5): holds XRP and dollars, converts, forwards. The parents' only uplink.</li>
+      <li><b>School</b> (d6): receives dollars. <b>Association</b> (d7): receives XRP.</li>
+      <li><b>Parents</b> (d8, d9, d10): their own nodes at home, addressed under Kidgarten's front door.</li>
+      <li><b>Two hubs</b> on the (fake) XRP Ledger, four validators each: nodes settle with each other through them.</li>
+      <li class="fine">Solid lines: peerings that carry packets. Dashed: the front door's relay, hub settlement, ledger.</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    Three parents run their own nodes at home. They reach everyone through Kidgarten's node, which passes money on to the school.<br>
+    Two hubs, shared account books on a test ledger, let the nodes settle up.<br>
+    [Nothing moves yet. Press 2 at the start of D2.]
+  </aside>
+</section>
+
+<section class="slide scene" data-scene="d2">
+  <h2><span class="tag">D2</span> The collection <small>family f02 pays 25.00 USD from Parent 2's node</small></h2>
+  <div class="play">
+    <div class="phone"><video src="../evidence/s7-2-capture/run2-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1" class="on">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">quote 25.252525253 USD · paid in 17 s of packets · d9 → d5 → d6 · 1 of 20 families paid</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (run 2 of the run-through, 14 Dec 2026), the view following the phone video's clock. A dot is a packet the nodes reported between two peers; it carries no amount, so none is drawn. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <aside class="notes">
+    We are about to watch family f02 pay their 25 dollars from their own node. This is a recording of a real run. [Press 2, then Space.]<br>
+    The school asked for 25 dollars. The list lives in the app.<br>
+    [Quote] Now the app asks the school's node for a payment request. And it asks the parent's node for a quote: about 25 dollars 25 cents, a small margin on top.<br>
+    [Wallet. PAUSE.] This is the parent's own node, not the app. Notice the colours: a green frame is a node's own screen, and blue is the app. Kidgarten cannot approve this. The parent does, up to this amount. That permission is called a grant.<br>
+    [Packets] Now the money moves. The parent's node sends tiny packets, ten cents at most, through Kidgarten's node to the school's. Between neighbours, the nodes settle up over a hub. That takes about seventeen seconds.<br>
+    [Paid. PAUSE.] The school's node says the money arrived. Only now does the app count the family. Reminders are recorded, never sent.<br>
+    The point: the app keeps the list. The parent keeps the money.<br>
+    [Short on time: skip the quote and the packets. Say the wallet line and the paid line.]
+  </aside>
+</section>
+
+<section class="slide scene" data-scene="d4">
+  <h2><span class="tag">D4</span> Another currency <small>family f03 pays 25.00 USD from Parent 3's XRP</small></h2>
+  <div class="play">
+    <div class="phone"><video src="../evidence/s7-2-capture/run2-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1" class="on">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">quote 50.509 XRP · sent 50.117 XRP for 25.00 USD · d10 → d5 → d6, both hubs · 2 of 20 paid</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (run 2 of the run-through, 14 Dec 2026), the view following the phone video's clock. A dot is a packet the nodes reported between two peers; it carries no amount, so none is drawn. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <aside class="notes">
+    Another family. They hold XRP, but the school takes dollars. This is a recording too. [Press 2, then Space.]<br>
+    [Quote] Before approving, the app shows the price: about 50.5 XRP for 25 dollars.<br>
+    [Packets] The parent's node pays in XRP. Kidgarten's node converts it to dollars as the packets cross. Two hubs move, one for XRP, one for dollars. It cost about a quarter of a percent over the test rate, with Kidgarten's node balanced.<br>
+    Open Payments is how you ask and approve. Underneath, Dassie nodes route, convert and settle. This is that part.<br>
+    [Honest line] What does not work: one 50 dollar payment across currencies failed. The price moves faster than the quote allows. So 25 is the safe size, and the app keeps them there.<br>
+    [Short on time: the first sentence and the honest line.]
+  </aside>
+</section>
+
+<section class="slide">
+  <h2><span class="tag">D7</span> A parent's address under the front door</h2>
+  <p class="sub">The parent's node runs at home without a public name. Kidgarten's front door gives it
+    <code>https://uq3bwexk….kidgarten.localhost/pay/xrp</code> and passes requests through.</p>
+  <div class="d7">
+    <div class="col ok">
+      <h3>Through the real front door</h3>
+      <ul><li>d10 /pay/xrp <b>verified</b>, signed by node uq3bwexk…</li><li>d10 /pay/xrp, new nonce <b>verified</b></li><li>d8 /pay/dsusd <b>verified</b>, signed by node w6rppvwe…</li></ul>
+      <p>Every answer is signed by the parent's own node; the node ID is in the address, so anyone can check it.</p>
+    </div>
+    <div class="col bad">
+      <h3>Through a dishonest door that rewrites the answer</h3>
+      <ul><li>the same three answers: <b>refused</b>, “content-digest does not match the body”</li><li>a plain Open Payments client (the Elixir SDK) <b>accepts</b> <code>authServer: https://attacker.example/gnap</code></li></ul>
+      <p>A door that changes an answer is caught, if the client checks.</p>
+    </div>
+  </div>
+  <p class="sub">The front door holds no key and cannot approve a grant: approval happens in the parent's own wallet, on <code>localhost</code>.
+    But it sees every incoming payment's secret; Dassie's own design text says an operator also on the payment's path could keep payments from clients that don't check signatures. <em>Not run: Dassie's text.</em></p>
+  <p class="fine">Runtime observation, run 2 of the run-through, 14 Dec 2026 (evidence/s7-2-capture/19-d7-terminal.txt; evidence/s5-3-d7.md).</p>
+  <aside class="notes">
+    A parent's address. The parents' nodes run at home with no public name. Kidgarten's front door gives each one an address under its own domain, and passes requests through.<br>
+    Every answer is signed by the parent's own node. So a door that rewrites an answer is caught, if the client checks. We built a dishonest door. Our checker refused every forged answer. A plain Open Payments client accepted them.<br>
+    The door has no key and cannot approve anything. But it is not harmless: it sees every incoming payment's secret. Dassie's own design says an operator on the payment's path could keep payments from clients that do not check. We did not run that. So the app should check signatures, and say what Kidgarten can see.<br>
+    [The slide shows the 14 December run-through. If the terminal is open, type the probes live; otherwise say it is recorded output. Short on time: the last paragraph.]
+  </aside>
+</section>
+
+<!-- The three modules: recordings of earlier runs, skippable (S skips one, C jumps to the close). -->
+<section class="slide scene" data-scene="d10" data-module>
+  <h2><span class="tag">D10</span> A fundraiser with a target <small>Parent 3 pays a 20.00 XRP pledge towards 1,000.00 XRP</small></h2>
+  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live</p>
+  <div class="play">
+    <div class="phone"><video src="../evidence/demo-v2/d10-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">quote 20.202020203 XRP · d10 → d5 → d7 · 20.00 of 1,000.00 XRP · 2% · 1 contribution · 990.00 pledged, not paid</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (module D10, 15 Dec 2026), the view following the phone video's clock. Only pledge o-d10-01 has a payer node in this demo; the other pledges cannot be paid. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <aside class="notes">
+    [MODULE 1 of 3. SKIP FIRST. Play only if the clock is at 3:50 or earlier, otherwise press S.]<br>
+    What follows are recordings of earlier runs on the same network, played at double speed.<br>
+    A class fundraiser. The class wants 1,000 XRP, a test coin. A parent pays a 20 XRP pledge from their own node, through Kidgarten's node, to the association.<br>
+    [At the end] The app counts only what arrived: 20 of 1,000. Two percent, one contribution. The other 990 are promises. They are shown apart, never as progress.<br>
+    It is progress, not escrow. Nobody holds the money.
+  </aside>
+</section>
+
+<section class="slide scene" data-scene="chain" data-module>
+  <h2><span class="tag">S3</span> The chain <small>the teacher's wallet forwards 50.00 USD to the kindergarten</small></h2>
+  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live · part B; part A (two parents paying the teacher) ran just before it</p>
+  <div class="play">
+    <div class="phone"><video src="../evidence/demo-v2/chain-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">A: 25.00 + 25.00 USD into the teacher's wallet (d9) · B: d9 → d5 → d6, 50.00 USD, up to $55.55 · totals A 50.00 / B 50.00</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (module S3, 15 Dec 2026), from part B; part A's totals are already applied. The app does not link A and B: the forwarded amount is typed in. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <aside class="notes">
+    [MODULE 2 of 3. SKIP SECOND. Play only if the clock is at 4:55 or earlier, otherwise press S.]<br>
+    Two parents paid the teacher 25 dollars each. One paid from XRP. Now the teacher's own wallet pays the kindergarten the 50 dollar deposit.<br>
+    To the network, those are two ordinary payments. The teacher's wallet collects in one and pays in the other.<br>
+    [Totals] 50 in, 50 out. But the app does not link them. The 50 is typed in, and nothing checks it against what was collected.<br>
+    And a person who collects and forwards other people's money is an open custody question. We do not answer it.
+  </aside>
+</section>
+
+<section class="slide scene" data-scene="f2" data-module>
+  <h2><span class="tag">D9</span> Kidgarten's node stops mid-payment <small>d5 is killed while Parent 3 pays, then started again</small></h2>
+  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live · with two labelled cuts</p>
+  <div class="play">
+    <div class="phone"><video src="../evidence/demo-v2/f2-phone.mp4" muted playsinline preload="auto"></video></div>
+    <div class="nv-host"></div>
+    <div class="cut-card" hidden><b>Cut · explanation, not an observation</b><span class="cut-text"></span></div>
+  </div>
+  <div class="bar">
+    <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
+    <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
+    <span class="clock"></span>
+    <span class="facts">f03, 25.00 USD from XRP · d5 down 4 min · stuck, not failed · finished at exactly 25.00 USD · 1 of 20 paid</span>
+  </div>
+  <p class="note-hop">Replay of a recorded run (module D9/F2, 15 Dec 2026). The stall is cut: the video jumps, the clock shows the jump, and the view applies the skipped events in their order. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <aside class="notes">
+    [MODULE 3 of 3. SKIP LAST. Play only if the clock is at 5:55 or earlier, otherwise press S.]<br>
+    What if Kidgarten's own node fails in the middle of a payment? We kill it eight seconds in.<br>
+    [First cut card] The payment is stuck, not failed. Part has arrived, about 8 of the 25 dollars. The family is not counted as paid. The rest is still in the parent's node. We leave out about three minutes here.<br>
+    [Second card] We restart the node by hand. It rejoins its peers.<br>
+    [End] The payment finishes by itself, at exactly 25 dollars, once.<br>
+    Honest note: the parent's screen only says it is waiting. It does not say why. And new payments are refused while that node is down.
+  </aside>
+</section>
+
+<section class="slide" id="close">
+  <h2>What the network does, and what the app simulates</h2>
+  <div class="two">
+    <div class="col ok"><h3>The network performs</h3><ul class="points">
+      <li>STREAM payments over ILP, packet by packet</li><li>routing through Kidgarten's node</li><li>converting XRP to dollars</li><li>settling over hubs on the (fake) XRP Ledger</li><li>signing every Open Payments answer</li></ul></div>
+    <div class="col"><h3>The app simulates</h3><ul class="points">
+      <li>the collection, the families, amounts owed and due dates</li><li>totals, computed from what the receiver reports</li><li>reminders: recorded, <b>not delivered</b></li></ul></div>
+  </div>
+  <p class="fine">Never claimed: real money, a public network, a harmless front door, that a node restored from its phrase can pay again.</p>
+  <aside class="notes">
+    [Start by 7:20.] The network routed, converted, settled and signed. The app kept the list and totals, and simulated reminders: recorded, never sent.<br>
+    We do not claim real money, a public network, or a harmless front door. A node restored from its backup words was not shown paying through old peers.
+  </aside>
+</section>
+
+<section class="slide">
+  <h2>The five criteria</h2>
+  <ul class="criteria">
+    <li><b>Usefulness</b> a school collection, a split, a fundraiser, a direct payment, every participant on their own node; and a handoff for the team that will build payments into a community app.</li>
+    <li><b>Working demo</b> what you saw are recordings of runs on this laptop, and the front-door checks ran live; the core ran end to end twice from clean networks before today.</li>
+    <li><b>AI craft</b> about thirty Claude sessions, the model picked by where a mistake would be silent; every phase ended with an AI review and an adversarial gate, and every session wrote down what the AI got wrong.</li>
+    <li><b>Reusability</b> the adapter contract and its JSON Schema, the money rules with property tests, fixtures, the signature verifier, the network view, the demo scenario patch, upstream issues: Apache-2.0.</li>
+    <li><b>Cost awareness</b> spend recorded every session: about US$27 of usage credits by 14 December; the report says what the tool does not report.</li>
+  </ul>
+  <p class="big end">And it's built on Dassie.</p>
+  <aside class="notes">
+    Useful: a collection, a fundraiser, a chain, and a handoff for the team building the app.<br>
+    Working demo: recordings of real runs; the script ran twice from clean.<br>
+    AI craft: about thirty Claude sessions, each phase with an AI review and a gate.<br>
+    Reusable: Apache-2.0. Cost: spend recorded every session.<br>
+    And it is built on Dassie.
+  </aside>
+</section>
+
+</main>
+<footer><span>Dassie Flow · V3 · test money, synthetic families</span><span id="page"></span><span class="keys">← → · Space · 1 2 4 speed · S skip module · C close · N notes · F full screen</span></footer>
+<script type="module" src="deck.js"></script>
+</body>
+</html>
