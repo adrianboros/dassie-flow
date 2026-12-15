@@ -101,6 +101,10 @@ The parents' wallet phrases are synthetic, from Dassie's public dev table; print
 - [ ] **Tab: d10's wallet**, `https://localhost:29010/`, the same way. Log in **now**, not during
       step 2 of the script: typing into a page still loading lost a run 1 min 50 s.
 - [ ] For the optional third payer, **Tab: d8's wallet**, `https://localhost:29008/`, the same way.
+- [ ] Before *Reconnect*, scroll to the word list and check it says **"20 of 20 words"**. On
+      15 Dec the page took about 10 s to process a typed phrase and kept only "advi"; select all,
+      delete, type again, wait, check. The newest tab is the **last** in the tab switcher; a wallet
+      tab left from an earlier network refuses the phrase.
 - [ ] **A wallet's login belongs to its tab:** a new tab on the same wallet asks for the phrase
       again. Switch to the logged-in tab; never open the wallet from a link into a new tab.
 - [ ] **Tab: the app**, `https://localhost:4443/` last, left on its home: four collections, the
@@ -120,6 +124,14 @@ The parents' wallet phrases are synthetic, from Dassie's public dev table; print
   that is what brings the approval back to the app. Approving in the wallet alone left a payment
   waiting until the Back link was tapped.
 - The waiting page moves on by itself in Safari; if not, use the wallet's *Back to localhost:4443*.
+- In the D10 fundraiser only **o-d10-01** (d10) can be paid; the other pledges have no payer node.
+- The view's catch-up was checked on 15 Dec (`evidence/s15dec-tests.md`): a reload or a reopened
+  tab during a payment is safe to do on stage. To check a page yourself, paste
+  `evidence/s15dec-capture/catchup-check.js` in its console.
+- **D9/F2 (d5 stopped) is optional**, not in the main script: it passed twice on 15 Dec but stalls
+  a payment for about 5 minutes and needs a hand-typed restart (`harness/s6-1-recovery/respawn.ts`
+  with d5's saved `ps -E -ww` line, minus its `PID TTY TIME` prefix). Save that line before the
+  talk if it will be shown.
 - Expected on the day (both rehearsal runs): f02 quote 25.252525253 USD, paid in about 18 s;
   f03 quote 50.509192259 XRP, paid in about 27 s, about a quarter of a percent over the test rate.
   Never a cross-asset payment above 25 USD.
