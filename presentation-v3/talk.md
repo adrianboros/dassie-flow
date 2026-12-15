@@ -69,8 +69,8 @@ D2 run logged it. [notes/adapter-contract.md §5.1, §6.1–6.4; evidence/s4-3-d
   on the way. Quote 50.509 XRP; sent about 50.12–50.13 XRP, a quarter of a percent over the test
   rate. [evidence/s7-2-run-through.md; evidence/s5-1-d4-balanced.md]
 - *D7, the front door:* every answer through the real door verified against the parent's node key;
-  a stand-in dishonest door was refused by our verifier four ways, and the plain Open Payments
-  client accepted the forgeries. [evidence/s5-3-d7.md]
+  a stand-in dishonest door was refused by our verifier four ways, and the Elixir Open Payments
+  SDK (the only client run) accepted the forgeries. [evidence/s5-3-d7.md]
 - *D10, the fundraiser:* 20.00 of 1,000.00 XRP, 2 %, one contribution, 990.00 XRP pledged and not
   paid, shown apart. Progress, not escrow. [evidence/demo-v2-recordings.md; report.md §2]
 - *The chain:* two parents pay the teacher's wallet 25 USD each (one from XRP), then the teacher's
@@ -160,8 +160,9 @@ A parent's address. A front door is a relay for nodes with no public address; it
 each one an address under its own domain, and passes requests through.
 
 Every answer is signed by the parent's own node. So a door that rewrites an answer is caught, if the
-client checks. We built a dishonest door. Our checker refused every forged answer. A plain Open
-Payments client accepted them.
+client checks. We built a dishonest door. Our checker refused every forged answer. The Elixir Open
+Payments SDK, the one client we ran, accepted them. Others should too, since the signature is
+Dassie's own addition, but we did not run them.
 
 The door has no key and cannot approve anything. But it is not harmless: it sees every incoming
 payment's secret. Dassie's own design says an operator on the payment's path could keep payments
@@ -266,8 +267,8 @@ each request, including an incoming payment's secret. [notes/front-doors.md; evi
 **9. Why is the front door not harmless?**
 It holds no key and cannot approve anything, but it reads the secret of every incoming payment. A
 door whose operator also runs a node on the payment's path could, by Dassie's own design text, keep
-payments from clients that do not check the node's signature. We showed that a plain client accepts
-forged answers and our verifier refuses them. We did not run the keeping. [report.md §4;
+payments from clients that do not check the node's signature. We showed that the Elixir SDK, the one client we
+ran, accepts forged answers and our verifier refuses them; other clients were not run. We did not run the keeping. [report.md §4;
 evidence/s5-3-d7.md; notes/front-doors.md]
 
 **10. What if a parent loses their node?**

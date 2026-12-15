@@ -47,7 +47,7 @@ self-owned nodes that route, convert and settle with each other. Status after th
 | Cross-currency payments | **shown in demo, with a size limit**: 25 USD pays; a single 50 USD payment fails | [`evidence/s5-1-d4-balanced.md`](evidence/s5-1-d4-balanced.md), `s5-4-gate.md` | |
 | Settlement hubs | **shown in demo** on the fake XRP Ledger: settlement requests, hub operations, deposits, withdrawals, one ledger transaction per move | `s5-2-d6.md`, `s5-4-gate.md` | the escrow's guarantees and a stopped validator: source only |
 | Liquidity and market making | **seen running** for a node refilling its hub and for a drained node | `s5-1-d4-balanced.md`, [`evidence/s5-1-f5.md`](evidence/s5-1-f5.md) | no swap and no market maker ran |
-| Front doors and names | **shown in demo** for node-ID addresses and signatures | `s5-3-d7.md`, `s5-4-gate.md` | names (`<name>.<domain>`); a plain Open Payments client checks no signature |
+| Front doors and names | **shown in demo** for node-ID addresses and signatures | `s5-3-d7.md`, `s5-4-gate.md` | names (`<name>.<domain>`); the Elixir SDK, the one client run, checks no signature (*inference:* neither does any plain Open Payments client) |
 | Open Payments | **shown in demo** | `evidence/s4-3-*.md`, `evidence/s5-2-*.md`, [`evidence/s2-3-sdk-on-dassie.md`](evidence/s2-3-sdk-on-dassie.md) | a grant made before a partial payment cannot pay the remainder |
 | Packetised payments (STREAM) | **shown in demo** for the largest packet: 506 packets for 25 USD; the in-flight cap seen in part | [`evidence/s5-4-logs/A/d4-25.txt`](evidence/s5-4-logs/A/d4-25.txt), `notes/node-economics.md` | the cap's exact size |
 
@@ -65,7 +65,7 @@ All *runtime observation*.
 | D4 | Cross-asset contribution | passed at 25 USD (XRP → the school's DSUSD); **a single 50 USD payment fails** | first runs, then twice from clean | `s5-1-d4-balanced.md`, `s5-4-gate.md` |
 | D5 | Routing and fees | passed: 1 % fee, 0.010101010 USD booked, route d8 → d5 → d6 | first run, then twice from clean | `s5-1-d5.md`, `s5-4-gate.md` |
 | D6 | Settlement over hubs | passed on the fake ledger | first run, then twice from clean, once more with the ledger side | `s5-2-d6.md`, `s5-4-gate.md` |
-| D7 | Parents' addresses under the front door | passed: five addresses resolved, every answer verified against the node's key, four forgeries refused by the verifier (a plain client accepts them) | first run, then twice from clean | `s5-3-d7.md`, `s5-4-gate.md` |
+| D7 | Parents' addresses under the front door | passed: five addresses resolved, every answer verified against the node's key, four forgeries refused by the verifier (the Elixir SDK, the only client run, accepts them) | first run, then twice from clean | `s5-3-d7.md`, `s5-4-gate.md` |
 | D8 | Independence (app replaced, domain moved) | ran: money stayed where it landed and a fresh app found it, **but as unmatched receipts matched by hand from a shell**; after the domain change only new addresses resolved | once | `s6-1-d8.md` |
 | D9 | The Kidgarten node down | ran: with one uplink every payment is lost while it is down; *inference:* a second uplink saves only payments that do not need that node | once per configuration | [`evidence/s6-1-d9-f2.md`](evidence/s6-1-d9-f2.md) |
 | D10 | Fundraiser with a target | passed: 20.00 of 1,000.00 XRP; progress, not escrow | once | [`evidence/s4-3-d10.md`](evidence/s4-3-d10.md) |

@@ -32,8 +32,8 @@ the Open Payments Elixir SDK `open_payments_elixir` 1.0.1 · a local network wit
 5. **Consent happens in the payer's own wallet, outside your app.** Plan the screen for it: two
    tabs on a phone when the payer's node sits behind a front door (*runtime observation*,
    [`evidence/s4-3-d1.md`](evidence/s4-3-d1.md)).
-6. **Verify node signatures if a front door is in the path.** A plain Open Payments client
-   accepted forged answers that a signature check refused (*runtime observation*, [`evidence/s5-3-d7.md`](evidence/s5-3-d7.md)).
+6. **Verify node signatures if a front door is in the path.** The Elixir SDK (the only client run)
+   accepted forged answers that a signature check refused; other plain clients were not run, and the signature is Dassie's own addition (*inference*) (*runtime observation*, [`evidence/s5-3-d7.md`](evidence/s5-3-d7.md)).
 7. **Keep cross-asset payments small, and show the quote.** At the demo's converter inventory 25 USD
    paid and a single 50 USD payment failed; the wallet's consent shows only a total (*runtime
    observation*, [`evidence/s5-4-gate.md`](evidence/s5-4-gate.md), [`evidence/s5-1-d4.md`](evidence/s5-1-d4.md)).

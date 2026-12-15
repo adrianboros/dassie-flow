@@ -144,8 +144,8 @@
     </div>
     <div class="col bad">
       <h3>Through a dishonest door that rewrites the answer</h3>
-      <ul><li>the same three answers: <b>refused</b>, “content-digest does not match the body”</li><li>a plain Open Payments client (the Elixir SDK) <b>accepts</b> <code>authServer: https://attacker.example/gnap</code></li></ul>
-      <p>A door that changes an answer is caught, if the client checks.</p>
+      <ul><li>the same three answers: <b>refused</b>, “content-digest does not match the body”</li><li>the Elixir Open Payments SDK, which does not check Dassie's signature, <b>accepts</b> <code>authServer: https://attacker.example/gnap</code></li></ul>
+      <p>A door that changes an answer is caught, if the client checks. Only this SDK was run; other plain clients are expected to behave the same, because the signature is Dassie's own addition (<em>inference</em>).</p>
     </div>
   </div>
   <p class="sub">The front door holds no key and cannot approve a grant: approval happens in the parent's own wallet, on <code>localhost</code>.
@@ -153,7 +153,7 @@
   <p class="fine">Runtime observation, run 2 of the run-through, 14 Dec 2026 (evidence/s7-2-capture/19-d7-terminal.txt; evidence/s5-3-d7.md).</p>
   <aside class="notes">
     A parent's address. A front door is a relay for nodes with no public address; it holds no key and no funds. The parents' nodes run at home with no public name. Kidgarten's front door gives each one an address under its own domain, and passes requests through.<br>
-    Every answer is signed by the parent's own node. So a door that rewrites an answer is caught, if the client checks. We built a dishonest door. Our checker refused every forged answer. A plain Open Payments client accepted them.<br>
+    Every answer is signed by the parent's own node. So a door that rewrites an answer is caught, if the client checks. We built a dishonest door. Our checker refused every forged answer. The Elixir Open Payments SDK, the one client we ran, accepted them. Others should too, since the signature is Dassie's own addition, but we did not run them.<br>
     The door has no key and cannot approve anything. But it is not harmless: it sees every incoming payment's secret. Dassie's own design says an operator on the payment's path could keep payments from clients that do not check. We did not run that. So the app should check signatures, and say what Kidgarten can see.<br>
     [The slide shows the 14 December run-through. If the terminal is open, type the probes live; otherwise say it is recorded output. Short on time: the last paragraph.]
   </aside>

@@ -102,7 +102,7 @@ Core alone (no module): **4:30**. Recorded-scene lengths are *runtime observatio
 
 > "The parents' nodes have no public name; Kidgarten's front door gives each an address under its
 > domain. Every answer through it is signed by the parent's node, so a door that rewrites an answer
-> is caught, if the client checks. A plain Open Payments client did not check. The door holds no key
+> is caught, if the client checks. The Elixir Open Payments SDK, the one client we ran, did not check. The door holds no key
 > and cannot approve anything, but it sees every incoming payment's secret: Dassie's own design text
 > says an operator also on the payment's path could keep payments from clients that don't check. So
 > the app should check signatures, and say what Kidgarten can see."
@@ -279,7 +279,7 @@ Evidence: [`evidence/s5-1-d4-balanced.md`](evidence/s5-1-d4-balanced.md), [`evid
 |---|---|---|
 | 6:45 | Phone: f03's page, the wallet address `https://uq3bwexk….kidgarten.localhost/pay/xrp` | "The parents' nodes run at home, without a public name. Kidgarten's front door gives each one an address under its domain and passes requests through." |
 | 7:05 | Terminal: `node probe.ts …` through the real front door: each answer **verified** against the node's key | "Every answer is signed by the parent's own node. The node ID is in the address, so anyone can check it." |
-| 7:35 | Terminal: the same probe through the stand-in **dishonest door** (`body` mode): **refused** by the verifier. Then `elixir resolve.exs` through it: the plain client accepts `authServer: https://attacker.example/gnap` | "A door that changes an answer is caught, if the client checks. A plain Open Payments client doesn't check." |
+| 7:35 | Terminal: the same probe through the stand-in **dishonest door** (`body` mode): **refused** by the verifier. Then `elixir resolve.exs` through it: the SDK accepts `authServer: https://attacker.example/gnap` | "A door that changes an answer is caught, if the client checks. The Elixir SDK, the one client we ran, doesn't check." |
 | 8:15 | Phone: back on tab 2 for a second: approvals happen on `localhost`, never through the door | "The front door has no key of any node and cannot approve a grant: approval happens in the parent's own wallet." |
 | 8:35 | | "But it is not harmless. It sees the secret of every incoming payment, and Dassie's own design says that an operator who also sits on the payment's path, as Kidgarten's node does here, could keep incoming payments from clients that don't check signatures. We didn't run that; it's Dassie's own text. So Kidgarten's app should check signatures, and say what it can see." |
 

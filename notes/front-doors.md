@@ -52,7 +52,7 @@ Read with: [network.md](network.md) (periphery nodes, relays), [peer-protocol.md
 - **Who is a checking client.** *Source:* Dassie's own node checks answers only at hosts under
   `dassiepay.net`; at any other front door's domain "answers are taken as they come"
   (`spec/areas/payments.md#signed-responses`, `crates/dassie-node/src/open_payments/client.rs`).
-  Plain Open Payments clients do not check at all. So under a front door of one's own, the node's
+  *Inference:* plain Open Payments clients do not check at all (only the Elixir SDK was run). So under a front door of one's own, the node's
   signature protects only clients that implement the check themselves. *Inference, untested:* such a
   front door could answer for a node to other Dassie nodes, for example with a key set of its own
   when a receiving node fetches a payer's keys there. *(Added after D7; the note said only what a
