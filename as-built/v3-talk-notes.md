@@ -13,7 +13,7 @@ Date: 2026-12-16 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
   in parentheses (IP incoming payment, OP outgoing payment); they are cues, not spoken, and the
   word counts below exclude them. Nothing else in the file changed.
 - `presentation-v3/talk.md`: a primer ("know this before you speak"), the 8-minute talk as one
-  continuous narrative with the slot times of `demo-script.md`, and twelve questions a judge may
+  continuous narrative with the slot times of `demo-script.md`, and thirteen questions a judge may
   ask, each with an answer and the source files in brackets.
 
 ## Found
@@ -48,7 +48,7 @@ Date: 2026-12-16 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
 ## AI use
 - Model and task: Claude Sonnet 5.5, asked to rewrite the 11 speaker notes of the V3 deck as
   natural spoken script for a presenter who is not a Dassie expert, to write `talk.md` (primer,
-  timed narrative, twelve judge questions with sources) and this record.
+  timed narrative, thirteen judge questions with sources) and this record.
 - Corrections: the call lists come from `notes/adapter-contract.md` and the D2 run's log lines in
   `evidence/s4-3-d2.md`; the wallet-address GETs are inferred from the SDK flow, not read from a
   log. The first draft ran 1,010 words and overran three slots (title, question and

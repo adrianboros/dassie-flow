@@ -117,7 +117,11 @@ currency, and a family's address. One laptop, test money, made-up families.
 
 Three parents run their own nodes at home. They reach everyone through Kidgarten's node, which
 passes money on to the school. Two hubs, shared account books on a test ledger, let the nodes settle
-up.
+up. Every box here runs Dassie; only the app, which you will see on the phone, is ours. The front door is how a parent with no public address can be paid by an ordinary wallet. It only relays; it holds nothing.
+
+**About 10 seconds · What is real, and what is simulated** (the slide now comes right after the network; D2 starts at about 0:55, and the module skip times below stay as they are, which keeps a small margin)
+
+One thing before we start, so you know what you are looking at. The network does the real work: it routes, converts, settles and signs. The app only keeps the list and the totals, and pretends to send reminders. We claim no real money and no public network. And later I will show why the front door is not harmless.
 
 **0:45 – 2:05 · D2, the collection** [press 2, then Space]
 
@@ -152,7 +156,7 @@ quote allows. So 25 is the safe size, and the app keeps them there.
 
 **3:00 – 3:50 · D7, the front door**
 
-A parent's address. The parents' nodes run at home with no public name. Kidgarten's front door gives
+A parent's address. A front door is a relay for nodes with no public address; it holds no key and no funds. The parents' nodes run at home with no public name. Kidgarten's front door gives
 each one an address under its own domain, and passes requests through.
 
 Every answer is signed by the parent's own node. So a door that rewrites an answer is caught, if the
@@ -182,28 +186,30 @@ collects and forwards other people's money is an open custody question. We do no
 
 **5:55 – 7:20 · Module 3, D9/F2** (skip last; latest start 5:55)
 
-What if Kidgarten's own node fails in the middle of a payment? We kill it eight seconds in. [First
+What if Kidgarten's own node fails in the middle of a payment? We kill it eight seconds into the payment. [First
 cut card.] The payment is stuck, not failed. Part has arrived, about 8 of the 25 dollars. The family
 is not counted as paid. The rest is still in the parent's node. We leave out about three minutes
 here. [Second card.] We restart the node by hand. It rejoins its peers. [End.] The payment finishes
 by itself, at exactly 25 dollars, once. Honest note: the parent's screen only says it is waiting. It
 does not say why. And new payments are refused while that node is down.
 
-**7:20 – 8:00 · What the network does, then the five criteria**
+**7:20 – 8:00 · The result, then the criteria**
 
-The network routed, converted, settled and signed. The app kept the list and totals, and simulated
-reminders: recorded, never sent. We do not claim real money, a public network, or a harmless front
-door. A node restored from its backup words cannot pay through its old peers. We reproduced that.
+Did it work? Yes, with limits. A school app can collect across nodes the families own, and never
+touch their money. What went wrong is on the page: a fifty dollar payment across currencies failed,
+home nodes needed a patch, and Kidgarten's node is a single point of failure. The problems we hit are
+part of the result: three issues filed on Dassie, a fourth ready. [About 25 seconds. Slide: the
+result, with what went well, what went wrong, and the issues found. Sources: report.md sections 2, 3,
+13 and "The answer in short".]
 
-Useful: a collection, a fundraiser, a chain, and a handoff for the team building the app. Working
-demo: recordings of real runs; the script ran twice from clean. AI craft: nearly forty Claude
-sessions, each phase with an AI review and a gate. Reusable: Apache-2.0. Cost: the tool reports no
-cost per session, so we tracked context size where it gave one, and the account's spend. And it is built on Dassie.
+The last slide (five criteria) stays up for questions: where to look to check anything said. A
+school app can collect without holding the money. The repository shows how, and where it still
+breaks. [report.md section 9]
 
 Spoken words, about 900, which is about six minutes at 150 words a minute; the recordings fill the
 rest of the slots.
 
-## Twelve questions a judge may ask
+## Thirteen questions a judge may ask
 
 **1. Why not just use Open Payments alone?**
 Open Payments is how a payer asks for a payment and approves it; every Dassie node serves it. It
@@ -249,14 +255,22 @@ a single point of failure; make the app check signatures; find out what keeps a 
 paying (we have a draft upstream issue, not yet filed); and put it in front of real users, which
 this project could not do. [report.md §3, §13, §14]
 
-**8. Why is the front door not harmless?**
+**8. What is the front door, and why have one?**
+A parent's node runs at home and has no public address, so an ordinary wallet cannot reach it. The
+front door is a relay Kidgarten runs: it gives each parent an address under Kidgarten's domain and
+passes Open Payments requests through to the parent's node. It is a Dassie mode of its own, not a
+node: no ledger, no wallet, no key. The parent's node still signs every answer, and the node ID is in
+the address, so a client that checks can tell if the door changed one. What it costs: the door reads
+each request, including an incoming payment's secret. [notes/front-doors.md; evidence/s5-3-d7.md]
+
+**9. Why is the front door not harmless?**
 It holds no key and cannot approve anything, but it reads the secret of every incoming payment. A
 door whose operator also runs a node on the payment's path could, by Dassie's own design text, keep
 payments from clients that do not check the node's signature. We showed that a plain client accepts
 forged answers and our verifier refuses them. We did not run the keeping. [report.md §4;
 evidence/s5-3-d7.md; notes/front-doors.md]
 
-**9. What if a parent loses their node?**
+**10. What if a parent loses their node?**
 We tried one restore, once. From its 20-word phrase alone, the node got its identity and balances
 back, but its grants and payments were gone and it made no payment in 13 minutes through its old
 peer; the peer's settlement was refused 90 times. A hub withdrawal worked at once. A restore from a
@@ -264,19 +278,19 @@ copy of the data made at stop brought everything back within a minute. So say: t
 lost, and the node can withdraw it, but it cannot pay through its old peers. [report.md "Restoring a node from its phrase";
 evidence/s15dec-issue4-proof.md]
 
-**10. What does a conversion cost?**
+**11. What does a conversion cost?**
 About a quarter of a percent over the test rate when Kidgarten's node is balanced, with default
 charges: 50.130 XRP for 25 dollars. From an unbalanced start it was about 11 to 12 percent, which is
 not what a conversion costs in general, it is what that bad start cost. And past 25 dollars the
 price moves faster than the quote allows. [report.md §5; evidence/s5-4-gate.md]
 
-**11. How much of this is live, and how often did it run?**
+**12. How much of this is live, and how often did it run?**
 Say it plainly: the scenes on the deck are recordings of real runs on this laptop; the front-door
 checks are the one thing that can be typed live. The demo script ran end to end twice from clean on
 14 December. D3 to D7 were repeated from clean networks; most others ran once. The reminders in the
 app are recorded and never sent. [demo-script.md; report.md §3; evidence/s7-2-run-through.md]
 
-**12. How was AI used, and what did it cost?**
+**13. How was AI used, and what did it cost?**
 Nearly forty Claude Code sessions wrote the code and notes; the owner set the questions and ran the
 screens. The model was chosen by where a mistake would be silent. Each phase ended with an AI code
 review and an adversarial gate, and the gates caught more than the sessions did. Spend: about
