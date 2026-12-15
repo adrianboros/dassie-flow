@@ -1,0 +1,2 @@
+2026-12-15T11:43:06.230Z pid 39123: target/debug/dassie daemon --http-port 28005 --https-port 29005 --listen 127.0.0.1 --feed-listen 127.0.0.1:30005
+  DASSIE_RELAY=
