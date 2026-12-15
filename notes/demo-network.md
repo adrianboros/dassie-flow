@@ -97,9 +97,10 @@ Open Payments wallet addresses, one per asset, at `/pay/<asset>` (**source:**
   which reaches nothing of ours in a dev run (**runtime observation**; see
   `../evidence/s2-1-periphery.md`). Use the `kidgarten.localhost` name.
 - `/pay/dsusd` on d8 answers through the front door, signed by d8 (**runtime observation**, two
-  runs, `../evidence/s7-2-run-through.md`). **Untested** on d9 directly; **inference:** yes, as on
-  d8, which runs the same schemes (d9's quotes and payments through the front door passed in the
-  same runs).
+  runs, `../evidence/s7-2-run-through.md`). **Runtime observation (15 Dec probe,
+  `../evidence/s15dec-periphery-collector.md`):** the same address resolves on d9, and both d9's and
+  d8's `/pay/dsusd` accepted an incoming payment from an outside client and received 1 USD from
+  the other parent; d10's `/pay/xrp` received 1.999950973 XRP for 1 USD sent from d9.
 
 ## The front door, and how it is wired
 

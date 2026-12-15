@@ -1,0 +1,4 @@
+08:49:17.445322000
+destination <destination redacted>
+sent 1000000000 of 1000000000 delivered undefined
+08:49:18.133806000

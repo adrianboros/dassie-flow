@@ -56,11 +56,11 @@ address's host to appear in that note.
 | `w-assoc-xrp` | `https://d7.localhost:26007/pay/xrp` | runtime observation |
 | `w-p1-xrp` | Parent 1 (d8) `/pay/xrp` under `kidgarten.localhost` | runtime observation |
 | `w-p3-xrp` | Parent 3 (d10) `/pay/xrp` under `kidgarten.localhost` | runtime observation |
-| `w-p1-dsusd` | Parent 1 (d8) `/pay/dsusd` | **untested** (inference: it answers as the school's does) |
-| `w-p2-dsusd` | Parent 2 (d9) `/pay/dsusd` | **untested** (same inference; only `/.well-known/pay` was tried on d9) |
+| `w-p1-dsusd` | Parent 1 (d8) `/pay/dsusd` | runtime observation (resolved, received 1 USD from d9: `../evidence/s15dec-periphery-collector.md`) |
+| `w-p2-dsusd` | Parent 2 (d9) `/pay/dsusd` | runtime observation (resolved, received 1 USD from d8: same evidence) |
 
-The two untested addresses are the payer wallets of the two DSUSD parents; a first run should
-check them, and if one answers differently, `directory.json` is the one place to change.
+The two DSUSD parents' addresses were untested until the 15 Dec probe, which resolved both and paid
+both; `directory.json` is the one place to change if one answers differently later.
 
 ## Collectors
 
@@ -69,7 +69,7 @@ parent (*owner decision*, as `money-rules.md` §1 records it). The demo network 
 an association node and three parent nodes, and no teacher node. So (*design choice*):
 
 - the **school** is `d6`'s DSUSD address (and its XRP address, for the split);
-- the **teacher** is a second role for Parent 2's node (`d9`, DSUSD, untested address);
+- the **teacher** is a second role for Parent 2's node (`d9`, DSUSD; the address received 1 USD in the 15 Dec probe);
 - the **parent** is a second role for Parent 1's node (`d8`, XRP, the observed address).
 
 Where one node plays two roles, no family pays itself: in `collector-variants.json` the live

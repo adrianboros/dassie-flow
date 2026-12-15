@@ -1,0 +1,24 @@
+{
+  "$typeName": "dassie.owner.v1.ListIncomingPaymentsResponse",
+  "payments": [
+    {
+      "$typeName": "dassie.owner.v1.IncomingPayment",
+      "id": "9c9f67e4-b45a-431e-a44f-08ae15e4b4fb",
+      "url": "https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost/incoming-payments/9c9f67e4-b45a-431e-a44f-08ae15e4b4fb",
+      "walletAddress": "https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost/pay/dsusd",
+      "ledger": "hub-xrpl-testnet-dsusd+usd",
+      "assetCode": "USD",
+      "assetScale": 9,
+      "receivedAmount": "1000000000",
+      "client": "https://localhost:37401/client",
+      "metadataJson": "",
+      "createdAtUnixMs": "1797324536586",
+      "expiresAtUnixMs": "1797410936586",
+      "destinationAccount": "<destination redacted>",
+      
+      "paidInFull": true,
+      "incomingAmount": "1000000000",
+      "completedAtUnixMs": "1797324558114"
+    }
+  ]
+}

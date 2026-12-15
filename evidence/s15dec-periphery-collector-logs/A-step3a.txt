@@ -1,0 +1,10 @@
+### 3a: d9 -> d8 (dsusd)
+
+{"at":"2026-12-15T08:49:52.136158Z","result":{"ok":true,"value":{"access_token_present":true}},"step":"grant.request(incoming)"}
+{"at":"2026-12-15T08:49:52.143990Z","result":{"ok":true,"value":{"id":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/incoming-payments/ff560908-de9d-47c2-9933-0d41a756a6f6","methods":[["type","ilp_address","shared_secret"]],"incoming_amount":"%OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"USD\", asset_scale: 9, extensions: %{}}","received_amount":"%OpenPayments.Types.Amount{value: \"0\", asset_code: \"USD\", asset_scale: 9, extensions: %{}}","completed":false,"expires_at":"\"2026-12-16T08:49:52.139Z\""}},"step":"incoming_payment.create"}
+
+credentials written to ~/dassie-dev/probe-scratch/out/d8-state.bin.json
+destination <destination redacted>
+sent 1000000000 of 1000000000 delivered undefined
+
+{"at":"2026-12-15T08:49:53.537945Z","result":{"ok":true,"value":{"id":"https://w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost/incoming-payments/ff560908-de9d-47c2-9933-0d41a756a6f6","incoming_amount":"%OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"USD\", asset_scale: 9, extensions: %{}}","received_amount":"%OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"USD\", asset_scale: 9, extensions: %{}}","completed":true}},"step":"incoming_payment.get"}

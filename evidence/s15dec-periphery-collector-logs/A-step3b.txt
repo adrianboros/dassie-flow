@@ -1,0 +1,10 @@
+### 3b: d9 (USD) -> d10 xrp address, 1 USD sent
+
+{"at":"2026-12-15T08:49:54.069854Z","result":{"ok":true,"value":{"access_token_present":true}},"step":"grant.request(incoming)"}
+{"at":"2026-12-15T08:49:54.077353Z","result":{"ok":true,"value":{"id":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/incoming-payments/9d625da4-93be-4f95-9a11-1b6032a0ff26","methods":[["type","ilp_address","shared_secret"]],"incoming_amount":"%OpenPayments.Types.Amount{value: \"10000000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}","received_amount":"%OpenPayments.Types.Amount{value: \"0\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}","completed":false,"expires_at":"\"2026-12-16T08:49:54.073Z\""}},"step":"incoming_payment.create"}
+
+credentials written to ~/dassie-dev/probe-scratch/out/d10-state.bin.json
+destination <destination redacted>
+sent 1000000000 of 1000000000 delivered undefined
+
+{"at":"2026-12-15T08:49:55.882685Z","result":{"ok":true,"value":{"id":"https://uq3bwexkvghmmwsvwi5rc72cdf62hw3zczt5fmi.kidgarten.localhost/incoming-payments/9d625da4-93be-4f95-9a11-1b6032a0ff26","incoming_amount":"%OpenPayments.Types.Amount{value: \"10000000000\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}","received_amount":"%OpenPayments.Types.Amount{value: \"1999950973\", asset_code: \"XRP\", asset_scale: 9, extensions: %{}}","completed":false}},"step":"incoming_payment.get"}

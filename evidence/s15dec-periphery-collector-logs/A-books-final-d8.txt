@@ -1,0 +1,17 @@
+== d8 accounts (credits-debits posted; pending d/c)
+  xrpl-testnet-xrp+xrp:assets/settlement                           net    -998799980000  (d 999000000000 c 200020000)
+  xrpl-testnet-xrp+xrp:equity/owner                                net     999000000000  (d 0 c 999000000000)
+  xrpl-testnet-xrp+xrp:equity/suspense                             net       -200000000  (d 200000000 c 0)
+  xrpl-testnet-xrp+xrp:expenses/fees                               net           -20000  (d 20000 c 0)
+  xrpl-testnet-dsusd+usd:assets/settlement                         net                0  (d 100000000000 c 100000000000)
+  xrpl-testnet-dsusd+usd:equity/owner                              net                0  (d 100000000000 c 100000000000)
+  hub-xrpl-testnet-dsusd+usd:assets/settlement                     net     -96851157000  (d 99272546000 c 2421389000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner                          net      99000000000  (d 0 c 99000000000)
+  hub-xrpl-testnet-dsusd+usd:equity/suspense                       net       -200000000  (d 200000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:expenses/fees                         net           -70000  (d 70000 c 0)
+  hub-xrpl-testnet-dsusd+usd:equity/owner/local/pay                net      -1000000000  (d 1000000000 c 0)
+  hub-xrpl-testnet-dsusd+usd:assets/interledger/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net        272546000  (d 5221319000 c 5493865000)
+  hub-xrpl-testnet-dsusd+usd:contra/trust/5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa net       -221319000  (d 2221319000 c 2000000000)
+  hub-xrpl-testnet-dsusd+usd:equity/owner/btp/1                    net      -1000000000  (d 1000000000 c 0)
+== d8 hub hub-xrpl-testnet-dsusd acct 7 conn 1 balance 96578611000 reserve 2000000000 floor 90000000000 ceiling 110000000000 deposited 100000000000 withdrawn 0 automatic true paying [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:221319000] taking [5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa:272546000]
+== d8 peer settings fee 0 ppm, spread 0 ppm, k 50000 ppm, offerSwaps true, swapping true

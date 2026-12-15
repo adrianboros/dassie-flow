@@ -1,0 +1,4 @@
+2026-12-15T08:48:21.683Z forwarder on 443 -> 127.0.0.1:37300 for *.kidgarten.localhost, loopback clients only
+2026-12-15T08:50:06.163Z pass sni=zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost from=::ffff:127.0.0.1:52408
+2026-12-15T08:50:06.180Z pass sni=w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq.kidgarten.localhost from=::ffff:127.0.0.1:52410
+2026-12-15T08:50:35.280Z stopping

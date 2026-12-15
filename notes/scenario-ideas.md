@@ -1,7 +1,9 @@
 # Scenario ideas: collections and chains that mirror real life
 
-Written 15 December 2026, three days before the demo, as a brainstorm. **Nothing here has run.**
-Every scenario below is a proposal; the status of each of its parts is labelled. Dassie revision
+Written 15 December 2026, three days before the demo, as a brainstorm. **Nothing here has run**
+except the periphery-receiver probe, added the same day (it passed; see "The topology and what has
+actually been exercised"). Every scenario below is a proposal, and statements about d8 and d9 as
+receivers marked *untested* predate the probe; the status of each part is labelled. Dassie revision
 `610efe75602a6b7e6ecbf0b3de6605c39c51a8c5` with the three patches in `../patches/`; the local
 `kidgarten-demo` network and test assets only. All people and organisations are invented.
 
@@ -40,17 +42,19 @@ a wallet each: the teacher is "a second role for Parent 2's node (d9)", USD, `/p
 | A **core** node (d6 school, d7 association) as **collector** | **runtime observation** | D1, D2, D3, D10 (`s4-3-d1.md`, `s4-3-d2.md`, `s5-2-d3.md`, `s4-3-d10.md`) |
 | A **periphery** node (d8, d9, d10) as **payer** through the harness, consent in its own wallet | **runtime observation**, needs the dev patch and the port-443 forwarder | D2 with d8, d9, D4 with d10 (`s7-2-run-through.md`, `s4-2b-periphery-names.md`) |
 | Cross-asset payment, XRP payer to USD payee, **25 USD** | **runtime observation** (50 USD fails) | `s5-1-d4-balanced.md`, `s5-4-gate.md` |
-| A **periphery** node as **collector** (an incoming payment created at d8 or d9 by the harness, a payer's money arriving there) | **no run found** in `../evidence/`; the teacher and parent collectors appear only in tests against a mock (`collector-variants.json`, `test/orchestrator/properties/collections_test.exs`) | *untested*; the one thing every parent- or teacher-collects scenario below depends on |
+| A **periphery** node as **collector** (an incoming payment created at d8, d9 or d10 by an outside Open Payments client through the front door, a payer's money arriving there) | **runtime observation, 15 Dec: pass.** d9 and d8 `/pay/dsusd` and d10 `/pay/xrp` resolved, accepted an incoming payment and received 1 USD (d10: 1.999950973 XRP), reported completed; also paid over Open Payments by d8's own node. The *orchestrator's* collector role at a periphery node (consent in a wallet, the report) was not run | `../evidence/s15dec-periphery-collector.md` |
 | A **core** node other than d5 as **payer** through the harness | not run; `demo.ex` says a periphery wallet cannot pay without port 443 and offers d5 as a stand-in, so core payers were the planned easy case | *inference*, *untested* |
-| A payment to d9 or d8's `/pay/dsusd` | the fixtures mark both `untested` (`directory.json`, `w-p1-dsusd`, `w-p2-dsusd`) | *untested* |
+| A payment to d9 or d8's `/pay/dsusd` | **runtime observation, 15 Dec: pass** (d8 → d9, d9 → d8); the fixtures' two `untested` marks are now `runtime observation` | `../evidence/s15dec-periphery-collector.md` |
 | d8's `/pay/xrp` while d8 runs only DSUSD schemes | answers 200 (*runtime observation*, `demo-network.md`); *inference* from the school's case: d8 would convert DSUSD→XRP on arrival, "about 2 % more" than a direct XRP address (`directory.json`, `w-school-xrp` note; `s5-4-gate.md` Q16) | *untested* for d8 |
 
 Two things follow (*inference*). **First**, every scenario in which a teacher or a parent
-*receives* money has one open technical question: does a periphery node work as an Open Payments
-receiver in this network? A 1 USD probe into d9 answers it (about 1–2 hours with the network
-started; see the recommendation). **Second**, the association d7 and the school d6 are the only
-receivers shown to work, so each scenario below has a *fallback* that moves the receiving role to
-one of them.
+*receives* money had one open technical question: does a periphery node work as an Open Payments
+receiver in this network? **The 15 Dec probe answered it: yes** (*runtime observation*,
+`../evidence/s15dec-periphery-collector.md`; recommendation step 1 below is done). What it did not
+run is the harness in the collector role at a periphery node. **Second**, the association d7 and the school d6 were the only
+receivers shown to work when this was written, so each scenario below has a *fallback* that moves
+the receiving role to one of them; after the probe the fallbacks matter for the orchestrator's
+role at a periphery node, and for S5, which needs d7 as a **payer** (*untested*).
 
 ## The scenarios
 
@@ -383,7 +387,7 @@ Money rules (new), custody questions Q9, Q10 (who is the owner of an organisatio
 **Build one, in the smallest form: S3, with S5 as its fallback, and only if the probe passes.**
 Order of work (all before Thursday evening, none touching the ten-minute script):
 
-1. **Probe, 1–2 h, first:** with the network started as for a rehearsal, one 1 USD payment from d8
+1. **Probe, 1–2 h, first** (*done 15 Dec, passed; see the topology section*): with the network started as for a rehearsal, one 1 USD payment from d8
    into d9's `/pay/dsusd` through the harness (or `stream_pay.ts`), to settle whether a
    periphery node receives. *If it fails:* S3 and S1, S2, S6 are all off; do S5 (association as
    treasurer) or nothing.

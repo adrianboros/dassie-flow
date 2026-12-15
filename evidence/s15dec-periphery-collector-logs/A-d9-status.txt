@@ -1,0 +1,6 @@
+  Address      https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost/ (Open Payments only)
+               https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.dassiepay.net/ (Open Payments only)
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa at https://d5.localhost:32005, connected
+  Relay        zmo7zjteituxxste5uyxhqchfy6zyrtknh4d6sy at https://localhost:37300, connected
+  Peers        5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa: hub-xrpl-testnet-dsusd, credit 0.834905 USD, owes the node 0.218209 USD

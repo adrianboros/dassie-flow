@@ -1,0 +1,3 @@
+
+10:49:18.579 [info] Running P15.ClientServer with Bandit 1.16.0 at 127.0.0.1:37401 (https)
+{"at":"2026-12-15T08:49:18.653812Z","result":{"ok":true,"value":{"id":"https://zlaagg2u2mhmngotmg6z5ojl7c2mkxzcxu7to2a.kidgarten.localhost/incoming-payments/9c9f67e4-b45a-431e-a44f-08ae15e4b4fb","incoming_amount":"%OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"USD\", asset_scale: 9, extensions: %{}}","received_amount":"%OpenPayments.Types.Amount{value: \"1000000000\", asset_code: \"USD\", asset_scale: 9, extensions: %{}}","completed":true}},"step":"incoming_payment.get"}

@@ -68,9 +68,9 @@
       "node": "d8",
       "assetCode": "USD",
       "assetScale": 9,
-      "label": "untested",
-      "evidence": "notes/demo-network.md#wallet-addresses",
-      "note": "Parent 1 pays DSUSD. Inference: this address answers as the school's does, since the node runs the same schemes; only /pay/xrp was tried on d8."
+      "label": "runtime observation",
+      "evidence": "evidence/s15dec-periphery-collector.md",
+      "note": "Parent 1 pays DSUSD. Resolved through the front door, an incoming payment created there and paid 1 USD from d9 (15 Dec 2026 probe); also paid over Open Payments from d8 to d9's address."
     },
     {
       "id": "w-p2-dsusd",
@@ -78,9 +78,9 @@
       "node": "d9",
       "assetCode": "USD",
       "assetScale": 9,
-      "label": "untested",
-      "evidence": "notes/demo-network.md#wallet-addresses",
-      "note": "Parent 2 pays DSUSD. Only /.well-known/pay was tried on d9; /pay/dsusd is an inference."
+      "label": "runtime observation",
+      "evidence": "evidence/s15dec-periphery-collector.md",
+      "note": "Parent 2 pays DSUSD. Resolved through the front door, an incoming payment created there and paid 1 USD from d8 over STREAM and over Open Payments (15 Dec 2026 probe)."
     },
     {
       "id": "w-p3-xrp",
