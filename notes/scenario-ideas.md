@@ -282,25 +282,39 @@ a person. A good *variation on a slide*, a weak reason to rehearse anything new.
 
 ---
 
-### S7. Term fees in instalments (the schedule case)
+### S7. Summer camp fees in instalments (the schedule case)
 
-**Story.** A family pays the after-school club's 90 USD in three monthly 30 USD instalments; the
-first falls due on signing, the second is waived by the organiser for a sibling discount.
+**Story.** A family signs up for a summer or scout camp in July and pays its 90 USD in three 30 USD
+instalments on dates fixed in advance; the first falls due on signing. A sibling discount is
+recorded as a waiver of 30 USD.
 
-**Who is who.** Collector d6 (school), payer d8.
+**Who is who.** Collector d6 (school, or a camp operator in the school's role), payer d8.
 
 **Already handled.** Instalment schedules, "starts with a payment at signup", waivers taken off
-the latest amounts first, oldest-due-first (P10, P13, P18; `schedules.json` has the `camp` case;
-*runtime observation* only in property tests, not on the network).
+the **latest** scheduled amounts first (so the 30 USD waiver removes the third instalment and what
+is already due stays due), payments filling the oldest due amount first, a due date that blocks
+nothing (P8, P10, P13, P18; `money-rules.md` §2, §3; `schedules.json` has `camp` cases,
+`o-camp-on-a`, `o-camp-off-a`). *Runtime observation* only in property and fixture-replay tests
+(`fixtures_test.exs`), **not on the network**.
 
-**Needs new code:** a fixture and a screen showing due-now next to the schedule (the screens show
-due dates and overdue, *source* `demo-script.md`; whether they show a schedule per obligation was
+**Needs new code:** a fixture and a screen showing the schedule and due-now per obligation (the
+screens show due dates and overdue, *source* `demo-script.md`; whether they show the schedule was
 not checked here, *untested*). **Rule change:** none.
 
 **Nearest demo scenario.** D2.
 
-**Effort.** 3–4 h with the screen check. **Risks.** None new. **What it adds.** Nothing a Dassie
-judge cares about: it shows the application's bookkeeping, not the network. **Story only.**
+**Effort.** 3–4 h with the screen check. **Risks.** None new.
+
+**What it adds on its own.** Nothing a Dassie judge cares about: it shows the application's
+bookkeeping, not the network. **Standalone: story only.**
+
+**As a wrapper (the better use).** Instalments make S2 or S3 more realistic without a separate
+run. In S3 the teacher collects camp fees in two instalments and pays the camp operator the
+deposit after the first one lands: the first instalment funds the deposit, the second the balance.
+That is two forwarding payments from the same wallet, and the second is a real-life reason for
+the chain's "forwarded vs collected" link (Q-A). Added hours: about 2 (a schedule on the first
+collection; *inference*). It adds a third use of d9's wallet, so keep one collection on it at a
+time (Q8, gap 4).
 
 ---
 
@@ -382,8 +396,9 @@ Order of work (all before Thursday evening, none touching the ten-minute script)
 
 **Leave as a story on a slide:** S1 (birthday kitty), S2 (supply fund) and S6 (a split with a
 teacher): each is S3's receiver question with a different fixture, so one successful probe
-supports all three as "the same engine, with a person as collector", labelled untested. S7 (term
-instalments): the rules and tests cover it, the network does not matter.
+supports all three as "the same engine, with a person as collector", labelled untested. S7 (camp
+instalments): the rules and tests cover it and the network does not matter; as a wrapper around S3
+it is an optional extra, not a rehearsal of its own.
 
 **Reject for now:** S8 (refunds): it is a rule change and an outgoing-payment feature, both the
 owner's decisions, and it cannot be shown without them. Also reject adding any scenario to the
