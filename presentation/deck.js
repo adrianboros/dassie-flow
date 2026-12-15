@@ -183,7 +183,7 @@ addEventListener("keydown", (e) => {
     case "s": skipModule(); break;
     case "c": show(slides.indexOf(document.getElementById("close"))); break;
     case "1": case "2": case "4": player?.setRate(Number(e.key)); break;
-    case "n": document.body.classList.toggle("notes"); break;
+    case "n": document.body.classList.toggle("show-notes"); break;
     case "f": document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
     default: return;
   }
