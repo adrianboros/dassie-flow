@@ -363,6 +363,22 @@ Money rules (new), custody questions Q9, Q10 (who is the owner of an organisatio
    clean, the others once" (`demo-script.md`, close). A scenario added now would have at most
    one rehearsal before Friday and must be described as such.
 
+## Owner's answers, 15 Dec 2026
+
+Decided after the note was written; the questions below stay as asked.
+
+- **Q-A:** no link between collections. A forwarded amount stays a separate collection; the app does
+  not show "collected versus forwarded".
+- **Q-B:** one wallet may be the collector of one collection and the payer of another.
+- **Q-C:** no refunds in the rules for now.
+- **Q-D:** the forwarding payer bears the conversion cost, as today. The owner's note: inside an
+  organisation a teacher and a kindergarten usually use the same currency, so a forwarding chain
+  rarely converts; S4's two conversions stay a slide.
+- **Q-E:** progress only: the target is progress, not escrow, and the app says nothing more about a
+  missed target.
+- **Q-F:** one asset per collection, as today.
+- **N1:** added as an open question, Q18 in `custody-questions.md`.
+
 ## Questions for the owner (not decided here)
 
 - **Q-A.** Should a collection be able to record that it *forwards* what another collected (a link,

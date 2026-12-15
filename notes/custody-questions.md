@@ -78,6 +78,12 @@ with its label.
   only remedy is a new node and moving the funds. Who may decide that for a hosted organisation's
   node, and who pays the ledger and hub fees of moving? *Not found* (rotation); *inference* (§2).
 
+- **Q18.** When a person (a parent, a teacher) receives others' contributions on a node they own and
+  forwards them, are they holding funds for others in any sense that matters, and does the answer
+  depend on the amount, the time held, or who asked them to collect? Q1 to Q17 concern hosts and
+  hubs, not a person who is both a payer and a collector on one wallet. *Inference* (no run
+  or source answers it); added 15 Dec 2026 from the scenario note's N1, as an open question only.
+
 ## Real money
 
 - **Q17.** Everything above is about the test realm, which runs test XRP and a test stablecoin.
