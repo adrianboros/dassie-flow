@@ -4,7 +4,7 @@ Drafts of issues to file in Dassie's repository, from the findings in
 [`../evidence/s4-2b-periphery-names.md`](../evidence/s4-2b-periphery-names.md). They are written to
 stand alone, for a reader who has only Dassie, and follow the shape of the issues already open there
 (what happens, how it showed, expected, cause with paths and spec citations, how to reproduce,
-version seen). Issue 1 is filed as [justmoon/dassie#870](https://github.com/justmoon/dassie/issues/870), with its fix as pull request [justmoon/dassie#871](https://github.com/justmoon/dassie/pull/871). Issues 2 and 3 are ready and are to be filed after the demo. Issue 4, from [`../evidence/s6-1-f6.md`](../evidence/s6-1-f6.md), is a draft for review.
+version seen). Issue 1 is filed as [justmoon/dassie#870](https://github.com/justmoon/dassie/issues/870), with its fix as pull request [justmoon/dassie#871](https://github.com/justmoon/dassie/pull/871). Issues 2 and 3 were filed before the demo, on 15 Dec 2026, with the owner's approval: [justmoon/dassie#872](https://github.com/justmoon/dassie/issues/872) and [justmoon/dassie#873](https://github.com/justmoon/dassie/issues/873), with issue 3's fix as pull request [justmoon/dassie#874](https://github.com/justmoon/dassie/pull/874). Issue 4, from [`../evidence/s6-1-f6.md`](../evidence/s6-1-f6.md), is a draft for review.
 
 Labels: **source** (Dassie `610efe75`, version 0.4.5, paths relative to its repository), **runtime
 observation** (this project's evidence), **inference**.
@@ -77,7 +77,7 @@ Seen on 0.4.5 (`610efe75`).
 
 ## 2. A node behind a front door other than `dassiepay.net` cannot pay as an Open Payments client
 
-**Status: ready for the owner's review; to file after the demo.** Checked on Dassie `610efe75`, which was still upstream `main`: no duplicate, every citation exists. **Issue only, no pull request:** under Dassie's rules (`AGENTS.md`, `spec/README.md`) a choice between real alternatives is a decision in `spec/decisions/` before the code, and the choice is the maintainers'. The issue proposes that decision in their decisions' shape, and points at the line of `spec/decisions/default-relay.md` that our runs contradict. It also carries the S4.3 gate's finding that a chosen main name must keep the signed-answer check. Not needed for the demo, which runs with [`../patches/periphery-main-name.patch`](../patches/periphery-main-name.patch) (debug builds only).
+**Status: filed on 15 Dec 2026, with the owner's approval, as [justmoon/dassie#872](https://github.com/justmoon/dassie/issues/872).** Checked on Dassie `610efe75`, which was still upstream `main`: no duplicate, every citation exists. **Issue only, no pull request:** under Dassie's rules (`AGENTS.md`, `spec/README.md`) a choice between real alternatives is a decision in `spec/decisions/` before the code, and the choice is the maintainers'. The issue proposes that decision in their decisions' shape, and points at the line of `spec/decisions/default-relay.md` that our runs contradict. It also carries the S4.3 gate's finding that a chosen main name must keep the signed-answer check. Not needed for the demo, which runs with [`../patches/periphery-main-name.patch`](../patches/periphery-main-name.patch) (debug builds only).
 
 Title: *A node behind a front door other than dassiepay.net cannot pay as an Open Payments client*
 
@@ -134,7 +134,7 @@ Seen on 0.4.5 (`610efe75`).
 
 ## 3. "The other wallet refused, with 401" hides why
 
-**Status: ready for the owner's review; to file after the demo, after issue 2,** whose number replaces "issue 2". **With a pull request,** as issue 1: [`../patches/client-refusal-reason.patch`](../patches/client-refusal-reason.patch), applies alone on `610efe75`. Code, its test and the spec change go together, as Dassie's rules ask. Dassie's checks pass in its dev shell: fmt, workspace clippy with `-D warnings`, all `dassie-node` tests, and the spec, docs and map tests. `node --run check` passes on macOS.
+**Status: filed on 15 Dec 2026, with the owner's approval, as [justmoon/dassie#873](https://github.com/justmoon/dassie/issues/873), with its fix as pull request [justmoon/dassie#874](https://github.com/justmoon/dassie/pull/874).** **With a pull request,** as issue 1: [`../patches/client-refusal-reason.patch`](../patches/client-refusal-reason.patch), applies alone on `610efe75`. Code, its test and the spec change go together, as Dassie's rules ask. Dassie's checks pass in its dev shell: fmt, workspace clippy with `-D warnings`, all `dassie-node` tests, and the spec, docs and map tests. `node --run check` passes on macOS.
 
 Title: *'The other wallet refused, with 401' drops the other wallet's reason*
 
@@ -204,7 +204,7 @@ And `node --run build:wasm && node --run check` (on macOS, outside the dev shell
 
 ## 4. A node set up again from its phrase cannot settle with a peer it settled with before
 
-**Status: drafted on 14 Dec 2026 from [`../evidence/s6-1-f6.md`](../evidence/s6-1-f6.md); for the owner's review, to file after issues 2 and 3.** Not checked against upstream `main` after `610efe75` and not searched for duplicates there (no network was used in drafting); do both before filing. **Issue only, no pull request:** what should happen is a choice between real alternatives (below), so it is the maintainers'. Seen once, with one node; the cause is an inference from the spec, which the refusals do not confirm.
+**Status: drafted on 14 Dec 2026 from [`../evidence/s6-1-f6.md`](../evidence/s6-1-f6.md), then checked on 15 Dec 2026 in [`../evidence/s15dec-issue4-proof.md`](../evidence/s15dec-issue4-proof.md): upstream `main` is still `610efe75` and no issue or pull request covers it. The proof reproduces the refusals at the unpatched pin but does not show this draft's cause, and refutes "cannot pay at all"; file the corrected text in that file's last section, not the text below. Not filed.** **Issue only, no pull request:** what should happen is a choice between real alternatives (below), so it is the maintainers'. Seen once, with one node; the cause is an inference from the spec, which the refusals do not confirm.
 
 Title: *A node set up again from its phrase cannot settle with a peer it settled with before*
 

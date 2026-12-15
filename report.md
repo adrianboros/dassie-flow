@@ -96,10 +96,10 @@ gate), and the network view with its recorder and feed ([`network-view/`](networ
   answers 401 (*runtime observation*, [`evidence/s4-2b-periphery-names.md`](evidence/s4-2b-periphery-names.md)).
   The demo runs with a dev-only patch ([`patches/periphery-main-name.patch`](patches/periphery-main-name.patch))
   and a loopback port-443 forwarder ([`harness/dev-443-forwarder/`](harness/dev-443-forwarder/)).
-  Upstream issue 2 is drafted.
+  Filed upstream as [justmoon/dassie#872](https://github.com/justmoon/dassie/issues/872), a design question for Dassie's maintainers.
 - **The front door's consent page never moved on in Safari** at the pin, because of its content
   security policy (*runtime observation*, `s4-2b-periphery-names.md`). Fixed in a patch, filed
-  upstream as issue 1 ([`notes/dassie-issue-drafts.md`](notes/dassie-issue-drafts.md)).
+  upstream as [justmoon/dassie#870](https://github.com/justmoon/dassie/issues/870), with the fix as pull request [justmoon/dassie#871](https://github.com/justmoon/dassie/pull/871) ([`notes/dassie-issue-drafts.md`](notes/dassie-issue-drafts.md)).
 - **A grant approved for the whole amount cannot pay the remainder after a partial payment**: the
   quote is refused, "the receiver does not accept that much" (*runtime observation*, `s5-2-f3.md`).
   The harness asks the wallet again for the rest; whether to quote the remainder instead is open
@@ -214,8 +214,8 @@ every stored URL while everything on the nodes survives (`s6-1-d8.md`).
   contract and its schema, the money rules with their property tests, and
   [`occ-handoff.md`](occ-handoff.md), which says what a payment-provider interface needs when the
   provider is a network of self-owned nodes.
-- **Dassie's maintainers:** three upstream issues with evidence (one filed with its fix, two ready,
-  one more drafted here), the first runs of a front door with periphery payers paying over Open
+- **Dassie's maintainers:** four upstream issues with evidence (three filed, two of them with their fix as a pull request,
+  and one more drafted here), the first runs of a front door with periphery payers paying over Open
   Payments, and a demo scenario patch.
 - **Anyone integrating with Dassie in another language:** the signature verifier
   ([`harness/s5-3-front-door/verify.ts`](harness/s5-3-front-door/verify.ts), Node's crypto only),
@@ -331,10 +331,13 @@ Everything in this repository was written in the hackathon: its first commit is 
 ## 13. Issues for Dassie
 
 In [`notes/dassie-issue-drafts.md`](notes/dassie-issue-drafts.md): issue 1 (the consent page in
-Safari) is filed with its fix; issues 2 (a node behind another front door cannot pay as a client)
-and 3 (a 401 that hides the other wallet's reason, with a pull request) are ready; issue 4 (a node
-restored from its phrase cannot settle with a former peer) is drafted by this session. The project's
-owner files them after the demo. The feed's hop-naming problem (CR1) was this project's own, fixed
+Safari) is filed as [justmoon/dassie#870](https://github.com/justmoon/dassie/issues/870) with its fix,
+[#871](https://github.com/justmoon/dassie/pull/871); issue 2 (a node behind another front door cannot pay
+as a client) as [#872](https://github.com/justmoon/dassie/issues/872); issue 3 (a 401 that hides the
+other wallet's reason) as [#873](https://github.com/justmoon/dassie/issues/873) with its fix,
+[#874](https://github.com/justmoon/dassie/pull/874). Issues 2 and 3 were filed on 15 Dec 2026 with the owner's approval. Issue 4 (a node
+restored from its phrase cannot settle with a former peer) is drafted by this session and checked in
+[`evidence/s15dec-issue4-proof.md`](evidence/s15dec-issue4-proof.md) (upstream `main` still the pin, no duplicate; the cause in the draft is not shown); it is not filed, and the corrected text in that file is what to file after the demo. The feed's hop-naming problem (CR1) was this project's own, fixed
 in [`harness/network-view-feed/`](harness/network-view-feed/) ([`evidence/s6-cr1-hop-naming.md`](evidence/s6-cr1-hop-naming.md)).
 
 ## 14. Not run, not met, not checked
