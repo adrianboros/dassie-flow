@@ -1,0 +1,362 @@
+[d6]  INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=NotPeered by_us=false
+[d6]  INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7]  INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=NotPeered by_us=false
+[d7]  INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(409)
+[d6] DEBUG dassie::peer: peering failed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason="no peering info"
+[d7] DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(409)
+[d7] DEBUG dassie::peer: peering failed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason="no peering info"
+[d6]  INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=true
+[d6] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6]  INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+[d7] DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::peer: peer request kind=PeeringRequest to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::peer: peering failed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason="refused"
+[d6]  INFO dassie::settlement: settling node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa amount=576153000 id=9b8c383a37740a1b24432a5d7c69983d
+[d7]  INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=true
+[d7] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7]  INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7]  INFO dassie::settlement: settling node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa amount=475000000 id=e1f84dee066ad658a66b8dc768320be2
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa.dassiepay.net)
+[d7] DEBUG hyper_util::client::legacy::pool: pooling idle connection for ("https", 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa.dassiepay.net)
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d3] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d1] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d2] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d4] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d8] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6]  INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom by_us=false
+[d6]  INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7]  INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom by_us=false
+[d7]  INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6]  INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=true
+[d6] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6]  INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+[d7] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7]  INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=true
+[d7] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7]  INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+[d7] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6]  INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom by_us=false
+[d6]  INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7]  INFO dassie::peer: ending a peering peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa reason=ShortOfRoom by_us=false
+[d7]  INFO dassie::peer: peering ended peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7] DEBUG dassie::peer: node removed node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d6] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8 status=400
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(400)
+[d7] ERROR dassie::settlement: the peer refused our settlement; it is kept and sent again later peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2 status=400
+[d6] DEBUG dassie::peer: peer request kind=PeeringTermination to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::peer: peer request kind=PeeringTermination to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: checking a node's URL over HTTPS peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 registration=true
+[d7] DEBUG dassie::peer: checking a node's URL over HTTPS peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 registration=true
+[d7] DEBUG dassie::peer: checked a node's URL over HTTPS node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 answered=Some(true)
+[d6] DEBUG dassie::peer: checked a node's URL over HTTPS node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 answered=Some(true)
+[d7] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7] DEBUG dassie::peer: registration node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: registration node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d4] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d3] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d1] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d2] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::settlement: the peer has our settlement peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=8
+[d8] DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7] DEBUG dassie::peer: peer request kind=Settlement to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7] DEBUG dassie::settlement: the peer has our settlement peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa sequence=2
+[d6]  INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=true
+[d6] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6]  INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+[d6] DEBUG dassie::peer: advertised peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa on=true
+[d7]  INFO dassie::peer: peered node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp inbound=true
+[d7] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d7]  INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa scheme=hub-xrpl-testnet-xrp
+[d7] DEBUG dassie::peer: advertised peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa on=true
+[d7] DEBUG dassie::peer: peer request kind=MethodOffer to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: registration node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7] DEBUG dassie::peer: registration node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d7] DEBUG dassie::peer: checking a node's URL over HTTPS peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 registration=false
+[d6] DEBUG dassie::peer: checking a node's URL over HTTPS peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 registration=false
+[d7] DEBUG dassie::peer: checked a node's URL over HTTPS node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 answered=Some(true)
+[d6] DEBUG dassie::peer: checked a node's URL over HTTPS node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa url=https://d5.localhost:45005 answered=Some(true)
+[d7] DEBUG dassie::peer: registration node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: registration node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=462549929 bytes=88
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: peer request kind=HubReject to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=462549934 bytes=88
+[d6] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=462549935 bytes=88
+[d6] DEBUG dassie::peer: peer request kind=InterledgerPacket to=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa status=Ok(200)
+[d6] DEBUG dassie::peer: the peer's reply to our Fulfill carries a claim peer=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa request_id=462549936 bytes=88

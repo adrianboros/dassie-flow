@@ -1,0 +1,62 @@
+stop restored d5 pid 85092 2026-12-15T13:44:50Z
+exited 2026-12-15T13:44:51Z
+copy made at the stop put back 2026-12-15T13:44:51Z
+2026-12-15T13:44:52.039Z pid 96636: target/debug/dassie daemon --http-port 44005 --https-port 45005 --listen 127.0.0.1 --feed-listen 127.0.0.1:46005
+== 60 s later 2026-12-15T13:45:52Z
+-- d5 channels
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "2",
+      "settledOut": "1",
+      "sending": false,
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "8",
+      "settledOut": "7",
+      "sending": false,
+-- d6 channels
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "7",
+      "settledOut": "8",
+      "sending": false,
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+-- d7 channels
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "1",
+      "settledOut": "2",
+      "sending": false,
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+  Address      https://d5.localhost:45005/
+  Certificate  installed by hand, valid until 2029-03-15 13:31 UTC; the node does not renew it
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, the node owes 0.475 XRP
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.37965 XRP, the node owes 0.373846 XRP
+  Balances     1000.99943 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 903.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 93.59944 XRP, in sync
+--
+               settlements 0 delivered, 2 applied, 0 again, 0 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+  Paying       0.475 XRP to 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6), its share 1.1 XRP
+               0.37965 XRP to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5), its share 1.1 XRP
+  Taking       0.853496 XRP from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5)
+               0.95 XRP from 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6)
+== d5 from copy -> d6, 0.1 XRP, STREAM, 2026-12-15T13:46:00Z
+sent 100000000 of 100000000 delivered undefined
+incoming payment hub-xrpl-testnet-xrp+xrp received 100000000n XRP scale 9
+end 2026-12-15T13:46:00Z
+== d5 from copy -> d6 owner RPC 2026-12-15T13:46:00Z
+"state":"completed"

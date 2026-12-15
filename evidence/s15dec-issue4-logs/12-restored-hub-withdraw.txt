@@ -1,0 +1,22 @@
+== hub withdraw 5 XRP from restored d5, 2026-12-15T13:42:33Z
+Settlement hub hub-xrpl-testnet-xrp
+  ID           a856009958ce895c0e8659b70b3baf74589c64db54b29de398849a5fa0b8cdd5
+  Account      account 7, 97.64514 XRP, in sync; 4 of 4 validators answering
+  Balance      97.64514 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node's own moves wait until 2026-12-15 14:42 UTC
+  Moving       a withdrawal of 5 XRP, yours
+  Pool         97.64514 XRP covers its 2 peerings at a largest packet each, and more; takes new peers
+  Paying       no holds
+  Taking       no holds
+exit 0
+== after 45 s, 2026-12-15T13:43:18Z
+  Balances     999.64478 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 903.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 92.64479 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 92.64479 XRP, in sync; 4 of 4 validators answering
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+  Account      account 7, 92.64479 XRP, in sync; 4 of 4 validators answering
+  Balance      92.64479 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 5.00034 XRP withdrawn, 0 XRP came back

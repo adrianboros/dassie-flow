@@ -1,0 +1,701 @@
+36:DEBUG dassie::peer: node added node=5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+37:DEBUG dassie::peer: node added node=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+38:DEBUG dassie::peer: node added node=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+46:DEBUG dassie::peer: peer request kind=NodeListRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+47:DEBUG dassie::peer: peer request kind=NameListRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+48:DEBUG dassie::peer: peer request kind=NameListRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+49:DEBUG dassie::peer: peer request kind=NodeListRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+50:DEBUG dassie::peer: node added node=2qxsr6l3n4amomoghf3fvv5tlxp3fuid5xeyjby
+51:DEBUG dassie::peer: node added node=4lhg2yuwje6ai2ly6suw42foizfxpkbrigaowiy
+52:DEBUG dassie::peer: node added node=flk53ojegpu3gomxs7iuakthij45fwlowlswjcy
+53:DEBUG dassie::peer: node added node=tq3yod5kmtjrjm7fhvmaxax2iusvzswescizfkq
+54:DEBUG dassie::peer: node added node=w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq
+71:DEBUG dassie::peer: peer request kind=PeeringTermination to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+72:DEBUG dassie::peer: peer request kind=PeeringTermination to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+105: INFO dassie::settlement: connected to the ledger asset=xrpl-testnet-account/0 url=ws://127.0.0.1:50200
+109:DEBUG dassie::settlement: fetched asset=xrpl-testnet-account/0 url=https://localhost:50201/vl fetched=true
+138:DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+139:DEBUG dassie::peer: peer request kind=PeeringRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+140: INFO dassie::peer: peered node=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by scheme=hub-xrpl-testnet-xrp inbound=false
+141: INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by scheme=hub-xrpl-testnet-xrp
+143:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+145:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+146:DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+152:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+153:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+154:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+155:DEBUG dassie::peer: peer request kind=PeeringRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+156: INFO dassie::peer: peered node=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y scheme=hub-xrpl-testnet-xrp inbound=false
+157: INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y scheme=hub-xrpl-testnet-xrp
+160:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+162:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+163:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+164:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+169:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+171:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+172:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+173:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+179:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+180:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+186:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+187:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+193:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+194:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+197:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+200:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+202:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+203:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+208:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+210:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+211:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+212:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+218:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+219:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+222:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+223:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+229:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+230:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+236:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+237:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+240:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+244:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+245:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+246:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+250:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+253:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+254:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+255:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+259:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+261:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+263:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+269:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+270:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+276:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+277:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+280:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+284:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+285:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+286:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+289:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+293:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+294:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+295:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+301:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+302:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+305:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+306:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+312:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+313:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+321:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+322:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+327:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+329:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+330:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+331:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+333:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+338:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+339:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+340:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+346:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+347:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+353:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+354:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+360:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+361:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+363:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+367:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+368:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+370:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+376:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+377:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+378:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+379:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+385:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+386:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+392:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+393:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+399:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+400:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+403:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+407:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+408:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+409:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+415:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+416:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+417:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+418:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+421:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+425:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+428:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+429:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+435:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+436:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+442:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+443:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+446:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+450:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+451:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+452:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+456:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+459:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+460:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+461:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+466:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+467:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+469:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+476:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+477:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+481:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+484:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+487:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+491:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+492:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+493:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+499:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+500:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+501:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+502:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+509:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+510:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+513:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+514:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+520:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+521:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+524:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+528:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+530:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+535:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+536:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+537:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+542:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+544:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+545:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+546:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+552:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+553:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+559:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+560:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+566:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+567:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+570:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+574:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+575:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+576:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+585:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+586:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+587:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+590:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+592:DEBUG dassie::rpc: call failed call_id=1 code=InvalidArgument the other wallet refused, with 401
+603:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+604:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+606:DEBUG dassie::rpc: call failed call_id=1 code=InvalidArgument the other wallet refused, with 401
+612:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+613:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+619:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+620:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+621:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+625:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+626:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+629:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+632:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+634:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+635:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+638:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+644:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+645:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+651:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+652:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+655:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+656:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+673:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+674:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+676:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+679:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+680:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+683:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+684:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+687:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+691:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+692:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+693:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+694:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+700:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+701:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+702:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+708:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+709:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+712:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+713:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+719:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+720:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+726:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+727:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+728:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+729:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+735:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+736:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+737:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+738:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+744:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+745:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+751:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+752:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+758:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+759:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+760: INFO dassie::peer: withdrawn: its room stayed short of a packet peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+765:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+767:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+769:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+770:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+774:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+777: INFO dassie::peer: withdrawn: its room stayed short of a packet peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+779:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+780:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+781:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+784:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+788:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+791:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+792:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+798:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+799:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+805:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+806:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+810:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+811:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+814:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+815:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+818:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+822:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+823:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+824:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+830:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+831:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+837:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+838:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+841:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62662 error=tls handshake eof
+842:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62664 error=tls handshake eof
+843:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62666 error=tls handshake eof
+849:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+850:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+851:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62668 error=tls handshake eof
+854:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+856:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+857:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+860:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+861:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62670 error=tls handshake eof
+863:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+868:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+869:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+870:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+876:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+877:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+878:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62672 error=tls handshake eof
+884:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+885:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+891:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+892:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+895:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+896:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+899:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+901:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+902:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+905:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+910:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+912:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+913:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+914:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+920:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+921:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+922:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62674 error=tls handshake eof
+928:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+929:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+935:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+936:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+940:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+941:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+942:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+945:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+946:DEBUG dassie::peer: peer request kind=NodeListRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+947:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+952:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+954:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+955:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+956:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+962:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+963:DEBUG dassie::peer: peer request kind=NodeListRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+964:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+965:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62679 error=tls handshake eof
+971:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+972:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+979:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+980:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+985:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+987:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+988:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+989:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+990:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+996:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+997:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+998:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1004:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1005:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1006:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62681 error=tls handshake eof
+1010:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1013:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1016:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1020:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1024:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1027:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+1028:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1029:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1032:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1036:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+1037:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1038:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1044:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1045:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1046:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62683 error=tls handshake eof
+1049:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1050:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1053:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1057:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1063:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1064:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1069:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1071:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+1072:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1073:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1077:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1080:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+1081:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1082:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1085:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1089:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1090:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62687 error=tls handshake eof
+1093:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1094:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1100:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1101:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1107:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1108:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1111:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1115:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+1116:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1117:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1122:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1124:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+1125:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1126:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1132:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1133:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1134:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62691 error=tls handshake eof
+1138:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1141:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1147:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1148:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1154:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1155:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+1156:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1157:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1162:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1164:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+1165:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1166:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1172:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1173:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1174:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62693 error=tls handshake eof
+1180:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1181:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1199:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1200:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1204:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1206: INFO dassie::peer: ending a peering: collecting first, before the peer is told peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by reason=ShortOfRoom
+1208:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1209:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1210:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+1211:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+1212:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1213:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+1216:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1219: INFO dassie::peer: ending a peering: collecting first, before the peer is told peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y reason=ShortOfRoom
+1221:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+1222:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1223:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1224:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1225:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+1229:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1232:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1233:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62711 error=tls handshake eof
+1239:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1240:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1243:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1244:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1250:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1251:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1255:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1258:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1264:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1265:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1271:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1272:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1273:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62718 error=tls handshake eof
+1279:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1280:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1286:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1287:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1293:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1294:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1301:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1302:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1308:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1309:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1310:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62724 error=tls handshake eof
+1316:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1317:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1323:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1324:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1330:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1331:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1334:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1335:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1341:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1342:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1346:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1349:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1350:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62730 error=tls handshake eof
+1357:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1358:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1364:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1365:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1366: INFO dassie::peer: ending a peering peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by reason=ShortOfRoom by_us=true
+1367:DEBUG dassie::peer: peer request kind=PeeringTermination to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+1368: INFO dassie::peer: peering ended peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+1374:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1375: INFO dassie::peer: ending a peering peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y reason=ShortOfRoom by_us=true
+1376:DEBUG dassie::peer: peer request kind=PeeringTermination to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+1377: INFO dassie::peer: peering ended peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+1388:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62734 error=tls handshake eof
+1414:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62739 error=tls handshake eof
+1440:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62743 error=tls handshake eof
+1466:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62746 error=tls handshake eof
+1492:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62749 error=tls handshake eof
+1518:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62751 error=tls handshake eof
+1544:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62762 error=tls handshake eof
+1570:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62771 error=tls handshake eof
+1597:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+1608:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62778 error=tls handshake eof
+1634:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62782 error=tls handshake eof
+1660:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62787 error=tls handshake eof
+1686:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62790 error=tls handshake eof
+1712:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62793 error=tls handshake eof
+1738:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62800 error=tls handshake eof
+1764:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62802 error=tls handshake eof
+1791:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62805 error=tls handshake eof
+1817:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62817 error=tls handshake eof
+1843:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62824 error=tls handshake eof
+1869:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62829 error=tls handshake eof
+1895:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62835 error=tls handshake eof
+1927:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+1933:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62839 error=tls handshake eof
+1959:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62842 error=tls handshake eof
+1985:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62846 error=tls handshake eof
+2011:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62853 error=tls handshake eof
+2037:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62855 error=tls handshake eof
+2043: INFO dassie::peer: settlement channel closed peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+2044: INFO dassie::peer: settlement channel closed peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+2065:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62857 error=tls handshake eof
+2091:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62868 error=tls handshake eof
+2117:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62880 error=tls handshake eof
+2143:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62884 error=tls handshake eof
+2169:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62886 error=tls handshake eof
+2190:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62888 error=tls handshake eof
+2216:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62892 error=tls handshake eof
+2253:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+2254:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62901 error=tls handshake eof
+2280:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62903 error=tls handshake eof
+2306:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62907 error=tls handshake eof
+2332:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62912 error=tls handshake eof
+2358:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62921 error=tls handshake eof
+2384:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62930 error=tls handshake eof
+2410:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62934 error=tls handshake eof
+2436:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62936 error=tls handshake eof
+2462:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62938 error=tls handshake eof
+2488:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62941 error=tls handshake eof
+2514:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62946 error=tls handshake eof
+2540:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62951 error=tls handshake eof
+2577:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+2578:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62956 error=tls handshake eof
+2604:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62958 error=tls handshake eof
+2630:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62972 error=tls handshake eof
+2656:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62982 error=tls handshake eof
+2682:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62986 error=tls handshake eof
+2708:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62990 error=tls handshake eof
+2734:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62992 error=tls handshake eof
+2760:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62994 error=tls handshake eof
+2786:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62996 error=tls handshake eof
+2812:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:62998 error=tls handshake eof
+2838:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63000 error=tls handshake eof
+2864:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63006 error=tls handshake eof
+2901:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+2902:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63017 error=tls handshake eof
+2928:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63027 error=tls handshake eof
+2954:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63034 error=tls handshake eof
+2980:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63042 error=tls handshake eof
+3000:DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3002:DEBUG dassie::peer: peer request kind=PeeringRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3003: INFO dassie::peer: peered node=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by scheme=hub-xrpl-testnet-xrp inbound=false
+3004: INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by scheme=hub-xrpl-testnet-xrp
+3006:DEBUG dassie::peer: peer request kind=MethodOffer to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3008:DEBUG dassie::peer: peer request kind=PeeringInfoRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3014:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3015:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3016:DEBUG dassie::peer: peer request kind=PeeringRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3017: INFO dassie::peer: peered node=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y scheme=hub-xrpl-testnet-xrp inbound=false
+3018: INFO dassie::peer: settlement method confirmed: the peer has seen our offer of it peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y scheme=hub-xrpl-testnet-xrp
+3022:DEBUG dassie::peer: peer request kind=MethodOffer to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3023:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63045 error=tls handshake eof
+3026:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3028:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3050:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3052:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3053:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63049 error=tls handshake eof
+3054:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3060:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3081:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3082:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3083:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63051 error=tls handshake eof
+3089:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3090:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3109:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3112:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3115:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63055 error=tls handshake eof
+3120:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3122:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3140:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3142:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3145:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63061 error=tls handshake eof
+3149:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3152:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3171:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3174:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3175:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63063 error=tls handshake eof
+3178:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3179:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3201:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3204:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3207:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63073 error=tls handshake eof
+3213:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3214:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3232:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3233:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3237:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63080 error=tls handshake eof
+3240:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3244:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3278:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3279:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3280:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63085 error=tls handshake eof
+3281:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+3286:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3288:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3307:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3312:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3313:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63092 error=tls handshake eof
+3318:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3320:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3337:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3338:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3343:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63098 error=tls handshake eof
+3349:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3350:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3373:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3375:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3376:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63102 error=tls handshake eof
+3381:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3383:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3404:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3407:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3408:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63105 error=tls handshake eof
+3412:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3415:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3432:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3434:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3438:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63112 error=tls handshake eof
+3440:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3445:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3462: INFO dassie::peer: withdrawn: its room stayed short of a packet peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+3465:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3469:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3470:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63115 error=tls handshake eof
+3472: INFO dassie::peer: withdrawn: its room stayed short of a packet peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+3476:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3479:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3498:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3501:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3504:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63117 error=tls handshake eof
+3508:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3511:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3529:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3533:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3534:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63129 error=tls handshake eof
+3537:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3541:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3559:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3560:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3566:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63137 error=tls handshake eof
+3570:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3573:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3592:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3595:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3596:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63141 error=tls handshake eof
+3600:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3603:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3622:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3623:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3626:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63144 error=tls handshake eof
+3630:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3633:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3666:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3670:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3671:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63151 error=tls handshake eof
+3677:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3678:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3679:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+3700:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3701:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3702:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63153 error=tls handshake eof
+3705:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3709:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3731:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3733:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3734:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63159 error=tls handshake eof
+3739:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3741:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3757:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3758:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3764:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63162 error=tls handshake eof
+3770:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3771:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3774:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63164 error=tls handshake eof
+3775:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63166 error=tls handshake eof
+3781:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63168 error=tls handshake eof
+3782:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63170 error=tls handshake eof
+3788:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63172 error=tls handshake eof
+3799: INFO dassie::peer: ending a peering: collecting first, before the peer is told peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by reason=ShortOfRoom
+3803:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3804:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3805:DEBUG dassie::peer: peer request kind=SettlementRequest to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3806:DEBUG dassie::settlement: the peer answered our request to settle peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by settling=576153000
+3807:DEBUG dassie::http: TLS handshake failed peer=127.0.0.1:63176 error=tls handshake eof
+3808: INFO dassie::peer: ending a peering: collecting first, before the peer is told peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y reason=ShortOfRoom
+3812:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3814:DEBUG dassie::peer: peer request kind=SettlementRequest to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3816:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3817:DEBUG dassie::settlement: the peer answered our request to settle peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y settling=475000000
+3912: INFO dassie::peer: ending a peering peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by reason=ShortOfRoom by_us=true
+3913:DEBUG dassie::peer: peer request kind=PeeringTermination to=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by status=Ok(200)
+3914: INFO dassie::peer: peering ended peer=eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by
+3920: INFO dassie::peer: ending a peering peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y reason=ShortOfRoom by_us=true
+3921:DEBUG dassie::peer: peer request kind=PeeringTermination to=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y status=Ok(200)
+3922: INFO dassie::peer: peering ended peer=2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y
+3948:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })
+4041:DEBUG hyper_util::client::legacy::client: client connection error: hyper::Error(Io, Custom { kind: UnexpectedEof, error: "peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof" })

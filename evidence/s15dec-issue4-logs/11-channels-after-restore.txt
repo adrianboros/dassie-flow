@@ -1,0 +1,64 @@
+2026-12-15T13:42:23Z
+== d5
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "0",
+      "settledOut": "0",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "0",
+      "settledOut": "0",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+== d6
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "7",
+      "settledOut": "8",
+      "sending": true,
+      "sendingAmount": "576153000",
+      "sendingAttempts": 52
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+== d7
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "1",
+      "settledOut": "2",
+      "sending": true,
+      "sendingAmount": "475000000",
+      "sendingAttempts": 51
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+  Uplinks      2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y at https://d7.localhost:45007, connected
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by at https://d6.localhost:45006, connected
+  Relay        none (DASSIE_RELAY names none), so Open Payments clients cannot reach the node
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed
+  Balances     999.64513 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+--
+  Protocol     sent 2920 requests, 0 failed, 0 dropped; refused 107 inbound
+               link states 17 accepted, 0 dropped
+               4 peerings begun, 2 ended; 0 answers dropped
+               settlements 0 delivered, 0 applied, 0 again, 70 requested; 2 channels closed

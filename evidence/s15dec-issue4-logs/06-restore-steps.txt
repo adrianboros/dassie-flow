@@ -1,0 +1,15 @@
+stop d5 pid 78237 2026-12-15T13:33:52Z
+d5 exited 2026-12-15T13:33:53Z
+data copied (control 1) 2026-12-15T13:33:53Z
+data moved aside, empty dir made 2026-12-15T13:33:53Z
+2026-12-15T13:33:53.824Z pid 85092: target/debug/dassie daemon --http-port 44005 --https-port 45005 --listen 127.0.0.1 --feed-listen 127.0.0.1:46005
+  DASSIE_LOG=debug
+  DASSIE_RELAY=
+  DASSIE_DEV_WALLET_DIR=~/dassie-dev/wt-s15-issue4/apps/wallet/dist-dev
+  DASSIE_BOOTSTRAP_NODES=[{"id":"eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by","url":"https://d6.localhost:45006","publicKey":"1JCdbn1veFpHFoSd-65g0Rg
+  DASSIE_DEV_CORE_NODES=4lhg2yuwje6ai2ly6suw42foizfxpkbrigaowiy,flk53ojegpu3gomxs7iuakthij45fwlowlswjcy,2qxsr6l3n4amomoghf3fvv5tlxp3fuid5xeyjby,
+  DASSIE_STATE_DIRECTORY=~/dassie-dev/s15-issue4-1797341468/data/d5/state
+  DASSIE_IPC_SOCKET_PATH=/tmp/dassie-dev-a125a165f572/d5.sock
+  DASSIE_EXTRA_CA_FILE=~/Library/Application Support/mkcert/rootCA.pem
+  DASSIE_PEER_ALLOW_PRIVATE=1
+  DASSIE_DEV_TIMINGS=1

@@ -1,0 +1,37 @@
+== 1. start two-hubs 2026-12-15T13:48:14Z
+ready 2026-12-15T13:48:49Z
+== 2. payments d6 -> d5 x4 and d5 -> d6 x3, 1 XRP each 2026-12-15T13:48:49Z
+"state":"completed"
+"state":"completed"
+"state":"completed"
+"state":"completed"
+"state":"completed"
+"state":"completed"
+"state":"completed"
+== 4. stop d5, copy its data, empty data directory, start it again 2026-12-15T13:49:13Z
+2026-12-15T13:49:14.268Z pid 859: target/debug/dassie daemon --http-port 44005 --https-port 45005 --listen 127.0.0.1 --feed-listen 127.0.0.1:46005
+The passphrase in <out>/.d5.phrase is node 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa, of the test realm.
+Set the node up as 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa, in the test realm.
+The node's engine is running.
+The passphrase in <out>/.d5.phrase is node 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa, of the test realm.
+The node is set up already as 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa.
+The node's engine is running.
+Set the config of xrpl-testnet-account/0.
+Added the settlement scheme xrpl-testnet-xrp.
+Added the settlement scheme hub-xrpl-testnet-xrp.
+The settlement scheme hub-xrpl-testnet-xrp is active already.
+== 5. watch 3 minutes 2026-12-15T13:49:21Z
+restored d5 -> d6, STREAM: no answer in 60 s
+restored d5 hub withdraw 5 XRP:   Moving       a withdrawal of 5 XRP, yours
+  Account      account 7, 92.525579 XRP, in sync; 4 of 4 validators answering
+  Moved        100 XRP deposited, 5.00034 XRP withdrawn, 0 XRP came back
+== 6. control 1: put the copy back 2026-12-15T13:54:07Z
+2026-12-15T13:54:08.679Z pid 2484: target/debug/dassie daemon --http-port 44005 --https-port 45005 --listen 127.0.0.1 --feed-listen 127.0.0.1:46005
+d5 from copy -> d6, STREAM: incoming payment hub-xrpl-testnet-xrp+xrp received 100000000n XRP scale 9
+== 7. summary 2026-12-15T13:55:10Z
+  31 [d6] sequence=8 status=400
+  31 [d7] sequence=2 status=400
+   1 [d6] reason=ShortOfRoom by_us=false
+   1 [d7] reason=ShortOfRoom by_us=false
+== stop 2026-12-15T13:55:10Z
+nothing of this run left

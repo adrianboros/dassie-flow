@@ -1,0 +1,90 @@
+== d5
+{
+  "$typeName": "dassie.owner.v1.ListSettlementChannelsResponse",
+  "channels": [
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    },
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    }
+  ]
+}
+== d6
+{
+  "$typeName": "dassie.owner.v1.ListSettlementChannelsResponse",
+  "channels": [
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    },
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    },
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    }
+  ]
+}
+== d7
+{
+  "$typeName": "dassie.owner.v1.ListSettlementChannelsResponse",
+  "channels": [
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    },
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    },
+    {
+      "$typeName": "dassie.owner.v1.SettlementChannel",
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAmount": "0",
+      "sendingAttempts": 0
+    }
+  ]
+}

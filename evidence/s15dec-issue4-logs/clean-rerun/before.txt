@@ -1,0 +1,76 @@
+== 3. before the stop 2026-12-15T13:49:12Z
+-- d5
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAttempts": 0
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "7",
+      "settledOut": "6",
+      "sending": false,
+      "sendingAttempts": 0
+-- d6
+      "node": "2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "sendingAttempts": 0
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "6",
+      "settledOut": "7",
+      "sending": false,
+      "sendingAttempts": 0
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAttempts": 0
+-- d7
+      "node": "5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAttempts": 0
+      "node": "eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by",
+      "settledIn": "2",
+      "settledOut": "2",
+      "sending": false,
+      "sendingAttempts": 0
+      "node": "w6rppvwe3kugbrfl5elr4slxxev2jwktcr7dgxq",
+      "settledIn": "1",
+      "settledOut": "1",
+      "sending": false,
+      "sendingAttempts": 0
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-15 13:48 UTC).
+  Address      https://d5.localhost:45005/
+  Certificate  installed by hand, valid until 2029-03-15 13:48 UTC; the node does not renew it
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.698851 XRP, owes the node 0.162133 XRP
+  Balances     1000.99977 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 98.59978 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 97.525929 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:46005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 122 Prepares: 104 forwarded, 18 answered at once
+               77 fulfilled, 21 rejected, 6 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 446 requests, 0 failed, 0 dropped; refused 0 inbound
+               link states 30 accepted, 0 dropped
+               2 peerings begun, 0 ended; 0 answers dropped
+               settlements 7 delivered, 8 applied, 0 again, 8 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+Settlement hub hub-xrpl-testnet-xrp
+  ID           9abc47aef274f910000ae6a93aa3d54477edceb0ae5316798504bf44510fcc8f
+  Account      account 7, 97.525929 XRP, in sync; 4 of 4 validators answering
+  Balance      97.525929 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         98.69978 XRP covers its 2 peerings at a largest packet each, and more; takes new peers
+  Paying       0.698851 XRP to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5), its share 1.1 XRP
+               0.475 XRP to 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6), its share 1.1 XRP
+  Taking       0.475 XRP from 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6)
+               0.436718 XRP from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5)

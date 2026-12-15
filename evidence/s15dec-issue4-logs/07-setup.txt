@@ -1,0 +1,24 @@
+2026-12-15T13:34:05Z
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-15 13:33 UTC).
+  Address      none yet: a periphery node is named once it is set up
+  Certificate  a temporary one the node made, which browsers warn about; a periphery node needs no other
+  Setup        not done yet: `sudo dassie setup-url` prints the link to open in a browser
+  Updates      this binary was not installed by the installer, so it is not updated
+--- setup from phrase 2026-12-15T13:34:05Z
+The passphrase in <scratch>/d5.phrase is node 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa, of the test realm.
+Set the node up as 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa, in the test realm.
+The node's engine is running.
+exit 0
+--- rejoin 2026-12-15T13:34:09Z
+dassie: --passphrase-file is required
+[the CLI's usage text, left out]
+exit 1
+--- rejoin, with the phrase 2026-12-15T13:34:15Z
+The passphrase in <scratch>/d5.phrase is node 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa, of the test realm.
+The node is set up already as 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa.
+The node's engine is running.
+Set the config of xrpl-testnet-account/0.
+Added the settlement scheme xrpl-testnet-xrp.
+Added the settlement scheme hub-xrpl-testnet-xrp.
+The settlement scheme hub-xrpl-testnet-xrp is active already.
+exit 0

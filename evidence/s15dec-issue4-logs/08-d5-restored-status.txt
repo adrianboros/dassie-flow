@@ -1,0 +1,32 @@
+2026-12-15T13:34:35Z
+Dassie 0.4.5 is running, for less than a minute (since 2026-12-15 13:33 UTC).
+  Address      https://5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa.dassiepay.net/ (Open Payments only)
+  Certificate  a temporary one the node made, which browsers warn about; a periphery node needs no other
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a periphery node: it registers with no bootstrap node, and reaches the network through its uplinks
+  Uplinks      2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y at https://d7.localhost:45007, connected
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by at https://d6.localhost:45006, connected
+  Relay        none (DASSIE_RELAY names none), so Open Payments clients cannot reach the node
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0 XRP, nothing owed
+  Balances     999.64513 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 97.64514 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 97.64514 XRP, in sync; 4 of 4 validators answering
+  Packets      took 0 Prepares: 0 forwarded, 0 answered at once
+               0 fulfilled, 0 rejected, 0 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 224 requests, 0 failed, 0 dropped; refused 14 inbound
+               link states 13 accepted, 0 dropped
+               2 peerings begun, 0 ended; 0 answers dropped
+               settlements 0 delivered, 0 applied, 0 again, 8 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+Settlement hub hub-xrpl-testnet-xrp
+  ID           a856009958ce895c0e8659b70b3baf74589c64db54b29de398849a5fa0b8cdd5
+  Account      account 7, 97.64514 XRP, in sync; 4 of 4 validators answering
+  Balance      97.64514 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         97.64514 XRP covers its 2 peerings at a largest packet each, and more; takes new peers
+  Paying       no holds
+  Taking       no holds

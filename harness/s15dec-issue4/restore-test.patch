@@ -1,0 +1,371 @@
+From 0546edff69ebeb05748e90142ba63a7007c31a9f Mon Sep 17 00:00:00 2001
+From: Adrian Boros <adrian@interledger.foundation>
+Date: Tue, 15 Dec 2026 15:47:00 +0200
+Subject: [PATCH] test(peer): a node restored on empty data against its former
+ peers' channels
+
+---
+ crates/dassie-peer/src/sim/mod.rs   |  21 ++
+ crates/dassie-peer/tests/restore.rs | 318 ++++++++++++++++++++++++++++
+ 2 files changed, 339 insertions(+)
+ create mode 100644 crates/dassie-peer/tests/restore.rs
+
+diff --git a/crates/dassie-peer/src/sim/mod.rs b/crates/dassie-peer/src/sim/mod.rs
+index 3267f6a4..76d1338e 100644
+--- a/crates/dassie-peer/src/sim/mod.rs
++++ b/crates/dassie-peer/src/sim/mod.rs
+@@ -946,6 +946,27 @@ impl Network {
+         self.trace.push(format!("{} crash {index}", self.now));
+     }
+ 
++    /// Makes node `index`, while down, lose everything it persisted, as a
++    /// node set up again from its owner's phrase on an empty data
++    /// directory: it keeps only its key.
++    pub fn lose_data(&mut self, index: usize) {
++        assert!(self.nodes[index].node.is_none(), "the node is down");
++        let sim = &mut self.nodes[index];
++        sim.stored = Stored::default();
++        sim.stored_nodes.clear();
++        sim.stored_channels.clear();
++        sim.stored_bans.clear();
++        sim.stored_commitments.clear();
++        sim.stored_names.clear();
++        sim.stored_holders.clear();
++        sim.stored_registrations.clear();
++        sim.seen_holders.clear();
++        sim.hooks.closed.clear();
++        sim.hooks.pairs.clear();
++        self.trace
++            .push(format!("{} {index} loses its data", self.now));
++    }
++
+     /// Whether node `index` is running.
+     pub fn is_up(&self, index: usize) -> bool {
+         self.nodes[index].node.is_some()
+diff --git a/crates/dassie-peer/tests/restore.rs b/crates/dassie-peer/tests/restore.rs
+new file mode 100644
+index 00000000..fc26ff92
+--- /dev/null
++++ b/crates/dassie-peer/tests/restore.rs
+@@ -0,0 +1,318 @@
++//! A node set up again from its owner's phrase on an empty data directory
++//! (apps/website/docs/node/backup/: "the phrase alone brings the node back
++//! with empty books"), against the settlement channels its former peers
++//! kept (spec/areas/settlement.md#settlement-channels). Not part of Dassie:
++//! a reproduction kept by the Dassie Flow project, on two or three
++//! simulated nodes with the stub scheme, whose messages book what they
++//! state.
++
++#![allow(
++    clippy::unwrap_used,
++    clippy::expect_used,
++    clippy::indexing_slicing,
++    clippy::panic
++)]
++
++use dassie_identity::NodeId;
++use dassie_peer::sim::Network;
++use dassie_peer::wire::TerminationReason;
++use dassie_peer::{Config, Event};
++
++fn settle(network: &mut Network, ms: u64) {
++    let until = network.now + ms;
++    network.run_until(until);
++}
++
++fn id(network: &Network, index: usize) -> NodeId {
++    *network.node(index).own()
++}
++
++/// Waits until nodes `x` and `y` peer each other, up to 90 s.
++fn wait_peered(network: &mut Network, x: usize, y: usize) -> bool {
++    let (a, b) = (id(network, x), id(network, y));
++    for _ in 0..30 {
++        if network.node(x).peering_of(&b).is_some() && network.node(y).peering_of(&a).is_some() {
++            return true;
++        }
++        settle(network, 3_000);
++    }
++    false
++}
++
++/// Node `from` settles 1, 2, …, `count` with node `to`, each delivered.
++fn settle_n(network: &mut Network, from: usize, to: usize, count: u64) {
++    let peer = id(network, to);
++    for amount in 1..=count {
++        assert!(network.settle(from, peer, amount), "settles #{amount}");
++        settle(network, 30_000);
++        assert!(!network.node(from).settling(&peer), "#{amount} delivered");
++    }
++}
++
++fn sequences(network: &Network, index: usize, with: usize) -> Option<(u64, u64, Option<u64>)> {
++    let peer = id(network, with);
++    network.node(index).channel(&peer).map(|channel| {
++        (
++            channel.settled_in,
++            channel.settled_out,
++            channel.outbox.as_ref().map(|outbox| outbox.sequence),
++        )
++    })
++}
++
++fn refused(network: &Network, index: usize, peer: &NodeId) -> Vec<(u64, u16)> {
++    network
++        .events
++        .iter()
++        .filter_map(|(at, event)| match event {
++            Event::SettlementRefused {
++                peer: p,
++                sequence,
++                status,
++            } if *at == index && p == peer => Some((*sequence, *status)),
++            _ => None,
++        })
++        .collect()
++}
++
++fn applied_from(network: &Network, to: usize, from: &NodeId) -> Vec<(u64, u64)> {
++    network
++        .applied
++        .iter()
++        .filter(|applied| applied.to == to && applied.from == *from)
++        .map(|applied| (applied.sequence, applied.amount))
++        .collect()
++}
++
++fn ended(network: &Network, index: usize, peer: &NodeId) -> usize {
++    network
++        .events
++        .iter()
++        .filter(|(at, event)| {
++            *at == index && matches!(event, Event::PeeringEnded { peer: p } if p == peer)
++        })
++        .count()
++}
++
++/// Two nodes peered; node 0 settles three times with node 1, and node 1
++/// twice with node 0.
++fn settled_pair(seed: u64) -> Network {
++    let mut network = Network::new(seed, 2, 1, Config::DEV);
++    assert!(wait_peered(&mut network, 0, 1));
++    settle_n(&mut network, 0, 1, 3);
++    settle_n(&mut network, 1, 0, 2);
++    assert_eq!(sequences(&network, 0, 1), Some((2, 3, None)));
++    assert_eq!(sequences(&network, 1, 0), Some((3, 2, None)));
++    network
++}
++
++// The claim: the former peer's next settlement carries the channel's next
++// sequence (4), the restored node expects 1 and refuses it, and the former
++// peer sends it again for ever, so nothing more settles that way.
++#[test]
++fn a_restored_node_refuses_its_former_peers_next_settlement_for_ever() {
++    let mut network = settled_pair(91);
++    let (a, b) = (id(&network, 0), id(&network, 1));
++    network.crash(1);
++    network.lose_data(1);
++    network.start(1);
++    eprintln!(
++        "restored: node 1's channel with node 0: {:?}",
++        sequences(&network, 1, 0)
++    );
++    let repeered = wait_peered(&mut network, 0, 1);
++    eprintln!(
++        "re-peered: {repeered}; node 1's channel: {:?}; node 0's: {:?}",
++        sequences(&network, 1, 0),
++        sequences(&network, 0, 1)
++    );
++    assert!(repeered, "the pair peers again");
++    assert_eq!(
++        sequences(&network, 1, 0),
++        Some((0, 0, None)),
++        "a new channel"
++    );
++    assert!(network.settle(0, b, 4), "node 0 settles");
++    assert_eq!(sequences(&network, 0, 1), Some((2, 4, Some(4))), "as #4");
++    // Two hours of the node's own retries.
++    settle(&mut network, 2 * 3_600_000);
++    let refusals = refused(&network, 0, &b);
++    eprintln!(
++        "after 2 h: {} refusals, first {:?}; node 0 still settling: {}; node 1's channel {:?}; applied by node 1 from node 0: {:?}; peerings ended by node 0: {}, by node 1: {}; node 0 bans node 1: {}",
++        refusals.len(),
++        refusals.first(),
++        network.node(0).settling(&b),
++        sequences(&network, 1, 0),
++        applied_from(&network, 1, &a),
++        ended(&network, 0, &b),
++        ended(&network, 1, &a),
++        network.node(0).is_banned(&b),
++    );
++    assert!(refusals.len() > 100, "refused again and again");
++    assert!(
++        refusals.iter().all(|&r| r == (4, 400)),
++        "always #4, always 400"
++    );
++    assert!(network.node(0).settling(&b), "never dropped");
++    assert_eq!(
++        sequences(&network, 1, 0).map(|s| s.0),
++        Some(0),
++        "never applied"
++    );
++    assert_eq!(
++        applied_from(&network, 1, &a),
++        vec![(1, 1), (2, 2), (3, 3)],
++        "only what came before the loss"
++    );
++}
++
++// The other way: the restored node starts its own sequence again at 1,
++// which the former peer reads as a copy of one it applied: acknowledged,
++// not applied. With the stub, whose message books its amount, those
++// settlements are lost to the former peer's books.
++#[test]
++fn a_restored_nodes_own_settlements_read_as_copies() {
++    let mut network = settled_pair(92);
++    let b = id(&network, 1);
++    let a = id(&network, 0);
++    network.crash(1);
++    network.lose_data(1);
++    network.start(1);
++    assert!(wait_peered(&mut network, 0, 1));
++    settle_n(&mut network, 1, 0, 3);
++    eprintln!(
++        "node 1 settled 1, 2, 3 again: node 0's channel {:?}; applied by node 0 from node 1: {:?}; duplicates at node 0: {}",
++        sequences(&network, 0, 1),
++        applied_from(&network, 0, &b),
++        network.node(0).stats().settlements_duplicate,
++    );
++    // Before the loss node 0 applied #1 and #2 (amounts 1, 2). After it,
++    // #1 and #2 are taken as copies, and #3 is applied.
++    assert_eq!(applied_from(&network, 0, &b), vec![(1, 1), (2, 2), (3, 3)]);
++    assert_eq!(sequences(&network, 0, 1).map(|s| s.0), Some(3));
++    let _ = a;
++}
++
++// Control 1: the same node started again on its own data, as from a copy
++// of its data directory made when it stopped, takes #4.
++#[test]
++fn started_on_its_data_the_node_takes_the_next_settlement() {
++    let mut network = settled_pair(93);
++    let (a, b) = (id(&network, 0), id(&network, 1));
++    network.crash(1);
++    network.start(1);
++    assert!(wait_peered(&mut network, 0, 1));
++    assert_eq!(sequences(&network, 1, 0), Some((3, 2, None)));
++    assert!(network.settle(0, b, 4));
++    settle(&mut network, 60_000);
++    assert!(!network.node(0).settling(&b));
++    assert!(refused(&network, 0, &b).is_empty());
++    assert_eq!(
++        applied_from(&network, 1, &a),
++        vec![(1, 1), (2, 2), (3, 3), (4, 4)]
++    );
++}
++
++// Control 1b: a copy made before the last settlement, put back: the node
++// forgets #3, so the former peer's #4 is out of order for it too.
++#[test]
++fn started_on_an_older_copy_the_node_refuses_what_skips_a_sequence() {
++    let mut network = Network::new(94, 2, 1, Config::DEV);
++    assert!(wait_peered(&mut network, 0, 1));
++    let (a, b) = (id(&network, 0), id(&network, 1));
++    settle_n(&mut network, 0, 1, 2);
++    let copy = network.nodes[1].stored_channels.clone();
++    settle_n(&mut network, 0, 1, 1);
++    network.crash(1);
++    network.nodes[1].stored_channels = copy;
++    network.start(1);
++    assert!(wait_peered(&mut network, 0, 1));
++    assert!(network.settle(0, b, 4));
++    settle(&mut network, 600_000);
++    let refusals = refused(&network, 0, &b);
++    eprintln!(
++        "older copy: node 1's channel {:?}; refusals {} {:?}",
++        sequences(&network, 1, 0),
++        refusals.len(),
++        refusals.first()
++    );
++    assert!(network.node(0).settling(&b));
++    assert!(refusals.iter().all(|&r| r == (4, 400)) && !refusals.is_empty());
++    let _ = a;
++}
++
++// Control 2: a node the restored node never settled with settles with it
++// as with any new peer.
++#[test]
++fn a_peer_it_never_settled_with_is_unaffected() {
++    let mut network = Network::new(95, 3, 1, Config::DEV);
++    assert!(wait_peered(&mut network, 0, 1));
++    assert!(wait_peered(&mut network, 2, 1));
++    let (a, b, c) = (id(&network, 0), id(&network, 1), id(&network, 2));
++    settle_n(&mut network, 0, 1, 3);
++    assert_eq!(
++        sequences(&network, 2, 1).map(|s| s.1),
++        Some(0),
++        "never settled"
++    );
++    network.crash(1);
++    network.lose_data(1);
++    network.start(1);
++    assert!(wait_peered(&mut network, 0, 1));
++    assert!(wait_peered(&mut network, 2, 1));
++    assert!(network.settle(2, b, 7));
++    assert!(network.settle(0, b, 4));
++    settle(&mut network, 600_000);
++    eprintln!(
++        "node 2 → restored node 1: applied {:?}; node 0 → node 1: refusals {}, still settling {}",
++        applied_from(&network, 1, &c),
++        refused(&network, 0, &b).len(),
++        network.node(0).settling(&b)
++    );
++    assert_eq!(applied_from(&network, 1, &c), vec![(1, 7)]);
++    assert!(!network.node(2).settling(&b));
++    assert!(network.node(0).settling(&b));
++    let _ = a;
++}
++
++// Control 3: what the former peer's operator can do (owner RPC:
++// TerminatePeering, BanNode, UnbanNode; none forgets a channel). None of
++// them takes the stuck settlement out: the channel outlives the peering
++// and the ban.
++#[test]
++fn ending_banning_and_unbanning_leave_the_settlement_stuck() {
++    let mut network = settled_pair(96);
++    let b = id(&network, 1);
++    network.crash(1);
++    network.lose_data(1);
++    network.start(1);
++    assert!(wait_peered(&mut network, 0, 1));
++    assert!(network.settle(0, b, 4));
++    settle(&mut network, 120_000);
++    network.act(0, |node, now| {
++        node.terminate(now, &b, TerminationReason::Owner);
++    });
++    settle(&mut network, 120_000);
++    eprintln!(
++        "after terminate: node 0's channel {:?}",
++        sequences(&network, 0, 1)
++    );
++    network.act(0, |node, now| {
++        let _ = node.ban(now, b);
++    });
++    settle(&mut network, 60_000);
++    network.act(0, |node, now| {
++        let _ = node.unban(now, &b);
++    });
++    let peered_again = wait_peered(&mut network, 0, 1);
++    settle(&mut network, 600_000);
++    let refusals = refused(&network, 0, &b);
++    eprintln!(
++        "after ban and unban: peered again {peered_again}; node 0's channel {:?}; node 1's {:?}; refusals {}",
++        sequences(&network, 0, 1),
++        sequences(&network, 1, 0),
++        refusals.len()
++    );
++    assert!(network.node(0).settling(&b), "still on its way");
++    assert_eq!(sequences(&network, 0, 1).and_then(|s| s.2), Some(4));
++}
+-- 
+2.54.0 (Apple Git-157)
+

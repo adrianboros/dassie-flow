@@ -1,0 +1,33 @@
+Tue Dec 15 13:33:24 UTC 2026
+Dassie 0.4.5 is running, for 2 minutes (since 2026-12-15 13:31 UTC).
+  Address      https://d5.localhost:45005/
+  Certificate  installed by hand, valid until 2029-03-15 13:31 UTC; the node does not renew it
+  Setup        done; the node ID is 5pn3dttbieq2rzacyytbyw5wjvapmli7bq3elfa
+  Network      a member of the network, in its core, listed by 2 of 2 bootstrap nodes; peers: 2
+  Peers        2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y: hub-xrpl-testnet-xrp, credit 0.475 XRP, nothing owed
+               eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by: hub-xrpl-testnet-xrp, credit 0.37965 XRP, owes the node 0.202307 XRP
+  Balances     1000.99978 XRP
+  Ledgers      xrpl-testnet-xrp+xrp: 898.99999 XRP, in sync
+               hub-xrpl-testnet-xrp+xrp: 98.59979 XRP, in sync
+  Hub          hub-xrpl-testnet-xrp: account 7, 97.64514 XRP, in sync; 4 of 4 validators answering
+  Rate feed    answering at 127.0.0.1:46005
+               took 0 datagrams: answered 0, 0 over the budget, 0 ignored; 0 sends failed
+  Packets      took 122 Prepares: 104 forwarded, 18 answered at once
+               77 fulfilled, 21 rejected, 6 expired
+               0 wrong fulfillments, 0 unexpected responses, 0 duplicate request IDs
+  Protocol     sent 828 requests, 2 failed, 0 dropped; refused 0 inbound
+               link states 33 accepted, 0 dropped
+               2 peerings begun, 0 ended; 0 answers dropped
+               settlements 8 delivered, 8 applied, 0 again, 8 requested; 0 channels closed
+  Updates      this binary was not installed by the installer, so it is not updated
+Settlement hub hub-xrpl-testnet-xrp
+  ID           a856009958ce895c0e8659b70b3baf74589c64db54b29de398849a5fa0b8cdd5
+  Account      account 7, 97.64514 XRP, in sync; 4 of 4 validators answering
+  Balance      97.64514 XRP spendable, 2 XRP reserve
+  Moved        100 XRP deposited, 0 XRP withdrawn, 0 XRP came back
+  Keeps        near 100 XRP, the default (`dassie hub target hub-xrpl-testnet-xrp <amount>` sets yours): between 90 XRP and 110 XRP, what is beyond going to your own account; the node moves funds by itself
+  Pool         98.49979 XRP covers its 2 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 XRP to 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6), its share 1.1 XRP
+               0.37965 XRP to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5), its share 1.1 XRP
+  Taking       0.277343 XRP from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5)
+               0.475 XRP from 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6)

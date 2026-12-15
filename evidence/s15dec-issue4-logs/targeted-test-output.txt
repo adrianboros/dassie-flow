@@ -1,0 +1,22 @@
+   Compiling dassie-peer v0.4.5 (~/dassie-dev/wt-s15-issue4/crates/dassie-peer)
+    Finished `test` profile [optimized + debuginfo] target(s) in 3.97s
+     Running tests/restore.rs (target/debug/deps/restore-1752f747351f392e)
+
+running 6 tests
+test a_peer_it_never_settled_with_is_unaffected ... node 2 → restored node 1: applied [(1, 7)]; node 0 → node 1: refusals 63, still settling true
+ok
+test a_restored_node_refuses_its_former_peers_next_settlement_for_ever ... restored: node 1's channel with node 0: None
+re-peered: true; node 1's channel: Some((0, 0, None)); node 0's: Some((2, 3, None))
+after 2 h: 719 refusals, first Some((4, 400)); node 0 still settling: true; node 1's channel Some((0, 0, None)); applied by node 1 from node 0: [(1, 1), (2, 2), (3, 3)]; peerings ended by node 0: 0, by node 1: 0; node 0 bans node 1: false
+ok
+test a_restored_nodes_own_settlements_read_as_copies ... node 1 settled 1, 2, 3 again: node 0's channel Some((3, 3, None)); applied by node 0 from node 1: [(1, 1), (2, 2), (3, 3)]; duplicates at node 0: 2
+ok
+test ending_banning_and_unbanning_leave_the_settlement_stuck ... after terminate: node 0's channel Some((2, 4, Some(4)))
+after ban and unban: peered again false; node 0's channel Some((2, 4, Some(4))); node 1's Some((0, 0, None)); refusals 101
+ok
+test started_on_an_older_copy_the_node_refuses_what_skips_a_sequence ... older copy: node 1's channel Some((2, 0, None)); refusals 63 Some((4, 400))
+ok
+test started_on_its_data_the_node_takes_the_next_settlement ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

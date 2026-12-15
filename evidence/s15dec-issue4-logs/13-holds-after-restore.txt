@@ -1,0 +1,35 @@
+2026-12-15T13:44:33Z
+== d5 hub status
+Settlement hub hub-xrpl-testnet-xrp
+  Account      account 7, 92.64479 XRP, in sync; 4 of 4 validators answering
+  Pool         92.64479 XRP covers its 0 peerings at a largest packet each, and more; takes new peers
+  Paying       no holds
+  Taking       no holds
+== d6 hub status
+Settlement hub hub-xrpl-testnet-xrp
+  Account      account 5, 95.371284 XRP, in sync; 4 of 4 validators answering
+  Pool         96.69978 XRP covers its 1 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 XRP to 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6), its share 1.1 XRP
+               0.853496 XRP to account 7
+  Taking       0.475 XRP from 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 6)
+               0.37965 XRP from account 7
+Settlement hub hub-xrpl-testnet-dsusd
+  Account      account 6, 96.64997 DSUSD, in sync; 4 of 4 validators answering
+  Pool         97.59997 DSUSD covers its 2 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 DSUSD to 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 7), its share 1.1 DSUSD
+  Taking       0.475 DSUSD from 2wubso2ncw5at2mf5ps73sbz5mqhri2ho3phm3y (account 7)
+== d7 hub status
+Settlement hub hub-xrpl-testnet-xrp
+  Account      account 6, 96.17496 XRP, in sync; 4 of 4 validators answering
+  Pool         97.59996 XRP covers its 1 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 XRP to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5), its share 1.1 XRP
+               0.95 XRP to account 7
+  Taking       0.475 XRP from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 5)
+               0.475 XRP from account 7
+Settlement hub hub-xrpl-testnet-dsusd
+  Account      account 7, 96.64997 DSUSD, in sync; 4 of 4 validators answering
+  Pool         97.59997 DSUSD covers its 2 peerings at a largest packet each, and more; takes new peers
+  Paying       0.475 DSUSD to eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6), its share 1.1 DSUSD
+  Taking       0.475 DSUSD from eudgrduecmzhgkttqlivgnvsswtdkiyjsmhx3by (account 6)
+== d6 peers line for d5
+== d7 peers line for d5
