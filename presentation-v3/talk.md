@@ -73,8 +73,9 @@ D2 run logged it. [notes/adapter-contract.md §5.1, §6.1–6.4; evidence/s4-3-d
   SDK (the only client run) accepted the forgeries. [evidence/s5-3-d7.md]
 - *D10, the fundraiser:* 20.00 of 1,000.00 XRP, 2 %, one contribution, 990.00 XRP pledged and not
   paid, shown apart. Progress, not escrow. [evidence/demo-v2-recordings.md; report.md §2]
-- *The chain:* two parents pay the teacher's wallet 25 USD each (one from XRP), then the teacher's
-  wallet pays the kindergarten 50 USD, with an approval "up to $55.55". Totals 50.00 and 50.00. The
+- *The chain:* the teacher's own node is d9, drawn as Parent 2. Parent 1 (d8, dollars) and
+  Parent 3 (d10, XRP) pay it 25 USD each at its front-door address, then the teacher's wallet pays
+  the kindergarten (d6) 50 USD, with an approval "up to $55.55". Totals 50.00 and 50.00. The
   app does not link the two. [evidence/demo-v2-recordings.md]
 - *D9/F2, Kidgarten's node stops:* killed eight seconds into a payment and down 4 min 1 s; the
   payment was stuck at 7.89 of 25.00 USD, then finished at exactly 25.00 USD, once.
@@ -96,8 +97,9 @@ D2 run logged it. [notes/adapter-contract.md §5.1, §6.1–6.4; evidence/s4-3-d
   [report.md §7]
 - *Most scenarios ran once.* Only D3 to D7 were repeated from clean networks. The demo script ran
   end to end twice from clean on 14 December. [report.md §3; demo-script.md]
-- *The 50 dollar payment across currencies fails.* 25 USD is the safe size at the demo's
-  inventory. Never type a larger one. [evidence/s5-4-gate.md]
+- *One payment across currencies stops at about 49 dollars.* Each payment moves Kidgarten's
+  price, and the quote leaves 1 % of room. The demo pays 25; never type more than 40. Several
+  payments in a row are fine. [evidence/s18dec-cross-asset-size.md]
 
 ## The talk, with times (the 8-minute path)
 
@@ -111,12 +113,12 @@ question: can a school app collect money for a trip, and never hold it?
 
 A school asks each family for 25 dollars. The app, Kidgarten, keeps the list. But each family pays
 from its own node, and approves in its own wallet. We tried paying in dollars, paying from another
-currency, and a family's address. One laptop, test money, made-up families.
+currency, and giving a family's home node an address others can pay. One laptop, test money, made-up families.
 
 **0:35 – 0:45 · The network**
 
-Three parents run their own nodes at home. They reach everyone through Kidgarten's node, which
-passes money on to the school. Two hubs, shared account books on a test ledger, let the nodes settle
+Three parents run their own nodes at home. They reach everyone, each other included, through
+Kidgarten's node, which passes money on to the school. Two hubs, shared account books on a test ledger, let the nodes settle
 up. Every box here runs Dassie; only the app, which you will see on the phone, is ours. The front door is how a parent with no public address can be paid by an ordinary wallet. It only relays; it holds nothing.
 
 **About 10 seconds · What is real, and what is simulated** (the slide now comes right after the network; D2 starts at about 0:55, and the module skip times below stay as they are, which keeps a small margin)
@@ -151,8 +153,9 @@ hubs move, one for XRP, one for dollars. It cost about a quarter of a percent ov
 with Kidgarten's node balanced. Open Payments is how you ask and approve. Underneath, Dassie nodes
 route, convert and settle. This is that part.
 
-What does not work: one 50 dollar payment across currencies failed. The price moves faster than the
-quote allows. So 25 is the safe size, and the app keeps them there.
+What does not work: one 50 dollar payment across currencies failed. Each payment moves Kidgarten's
+price, and past about 49 dollars it leaves the quote's room. Smaller payments, even many in a row,
+go through.
 
 **3:00 – 3:50 · D7, the front door**
 
@@ -179,7 +182,8 @@ It is progress, not escrow. The money went straight to the association's node. T
 
 **4:55 – 5:55 · Module 2, the chain** (skip second; latest start 4:55)
 
-Two parents paid the teacher 25 dollars each. One paid from XRP. Now the teacher's own wallet pays
+Here the teacher has a node: the one marked Parent 2. First Parent 1 pays the teacher 25 dollars,
+then Parent 3 pays 25 from XRP, each approving in their own wallet. Then the teacher's wallet pays
 the kindergarten the 50 dollar deposit. To the network, those are two ordinary payments. The
 teacher's wallet collects in one and pays in the other. 50 in, 50 out. But the app does not link
 them. The 50 is typed in, and nothing checks it against what was collected. And a person who
@@ -197,7 +201,7 @@ does not say why. And new payments are refused while that node is down.
 **7:20 – 8:00 · The result, then the criteria**
 
 Did it work? Yes, with limits. A school app can collect across nodes the families own, and never
-touch their money. What went wrong is on the page: a fifty dollar payment across currencies failed,
+touch their money. What went wrong is on the page: one payment across currencies stops at about 49 dollars,
 home nodes needed a patch, and Kidgarten's node is a single point of failure. The problems we hit are
 part of the result: three issues filed on Dassie, a fourth ready. [About 25 seconds. Slide: the
 result, with what went well, what went wrong, and the issues found. Sources: report.md sections 2, 3,
@@ -244,7 +248,8 @@ No. Test XRP and a test dollar on Dassie's fake XRP Ledger, made-up families, on
 on a public testnet. [report.md header and §14]
 
 **6. What did you find that is not working?**
-A single 50 dollar payment across currencies fails; 25 is the safe size. A parent's node could not
+A single payment across currencies stops at about 49 dollars: it moves Kidgarten's price further
+than the quote allows. Smaller ones pass, several in a row too. A parent's node could not
 pay as an Open Payments client at the pin; the demo uses a dev-only patch and a local forwarder, and
 it is filed upstream. The front door's consent page never moved on in Safari; fixed in a patch and
 filed upstream. A grant for the whole amount cannot pay the remainder after a partial payment. And a
@@ -282,8 +287,9 @@ evidence/s15dec-issue4-proof.md]
 **11. What does a conversion cost?**
 About a quarter of a percent over the test rate when Kidgarten's node is balanced, with default
 charges: 50.130 XRP for 25 dollars. From an unbalanced start it was about 11 to 12 percent, which is
-not what a conversion costs in general, it is what that bad start cost. And past 25 dollars the
-price moves faster than the quote allows. [report.md §5; evidence/s5-4-gate.md]
+not what a conversion costs in general, it is what that bad start cost. Payments in a row cost a
+little more each time, and one payment stops at about 49 dollars, where it has moved Kidgarten's price
+past the quote's 1 % of room. [report.md §5; evidence/s18dec-cross-asset-size.md]
 
 **12. How much of this is live, and how often did it run?**
 Say it plainly: the scenes on the deck are recordings of real runs on this laptop; the front-door

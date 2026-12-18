@@ -27,7 +27,7 @@ clock. The view's banner says "REPLAY OF A RECORDED RUN · not live".
 |---|---|---|---|
 | D2, D4 | run 2 of the run-through, 14 Dec 2026 ([`../evidence/s7-2-run-through.md`](../evidence/s7-2-run-through.md)) | video 0–123 s and 123–211 s | 1× (press 2 for the 8-minute path) |
 | D10 (module) | 15 Dec 2026 ([`../evidence/demo-v2-recordings.md`](../evidence/demo-v2-recordings.md)) | video 6–130 s: 62 s at 2× | 2× |
-| Chain (module) | 15 Dec 2026, part B of the chain | video 165–270 s: 52.5 s at 2× | 2× |
+| Chain (module) | 15 Dec 2026, parts A and B of the chain | video 0–270 s: 67.5 s at 4× (V3; the original deck plays part B, 165–270 s, at 2×) | 4× |
 | D9/F2 (module) | 15 Dec 2026 | video 9–402 s with two labelled cuts: 81 s at 2× | 2× |
 
 Each module slide carries a yellow badge: "Module · 15 Dec 2026 · played at 2×". In V3 the view's

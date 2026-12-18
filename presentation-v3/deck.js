@@ -206,7 +206,8 @@ document.body.append(notesPanel);
 
 function showNotes() {
   const aside = slides[current]?.querySelector(".notes");
-  if (aside) notesPanel.innerHTML = aside.innerHTML.trim(); // our own markup: keeps the line breaks
+  // Our own markup: each <br>-separated line of the note becomes a paragraph of its own.
+  if (aside) notesPanel.innerHTML = aside.innerHTML.split(/<br\s*\/?>/i).map((l) => l.trim()).filter(Boolean).map((l) => `<p>${l}</p>`).join("");
   else notesPanel.textContent = "No notes for this slide.";
   notesPanel.scrollTop = 0;
 }

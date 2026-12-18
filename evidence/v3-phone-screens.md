@@ -25,6 +25,21 @@ rest on. Labels: **source**, **inference**, **runtime observation**.
 4. **The app's detail (inference, by eye).** "organiser's view" and "payment page" were read from the
    stills and 4-second sheets; they are good to about 2 s. The kinds in step 2 are exact to the second.
 
+## Changed on 18 Dec 2026: the chain from part A
+
+The chain scene now plays the whole video, 0 to 270 s (parts A and B), at 4× by default, instead of
+part B alone (165 to 270 s at 2×). Part A's screens were read the same way (*runtime observation*,
+header colours per second, checked against 1-second stills): Parent 1's payment page from 5 s, the
+approval page 22 to 24 s, the tab switcher 25 to 29 s, d8's wallet 30 to 45 s, the tab switcher 46 to
+50 s, Parent 1's payment page to 74 s, the organiser's view 75 to 81 s, Parent 3's payment page 82 to
+99 s, the approval page 100 to 101 s, the tab switcher 102 to 107 s, d10's wallet 108 to 124 s, the tab
+switcher 125 to 129 s, Parent 3's payment page to 158 s, then the organiser's view. Two more colours
+show up in the tab switcher here (Y about 118 and 162, U about 114 to 118, V 141 to 150), and a darker
+cream (Y 191) in d10's wallet as it loads. The wallets are d8's and d10's (*inference*: the log's
+`payer` field, and the wallet's own text, "Up to $ 27.77" and "Up to XRP 55.56"). The scene's digest is
+now `437314e4` (3,870 events, no unplaced hop), from `check-scenes.mjs` and in the browser pane after
+seeking to the end, back to 60 s and to the end again.
+
 ## What the overlay is
 
 An **explanation** drawn over the replay (the deck says so under each scene): a coloured frame and

@@ -74,6 +74,7 @@ b, strong { color: #fff; }
 #notes-panel { display: none; position: fixed; left: 12px; right: 12px; bottom: 34px; overflow: auto; background: #fff8e6;
   color: #2b2210; border-radius: 12px; padding: 12px 18px; font-size: 18px; line-height: 1.45; z-index: 20; }
 body.show-notes #notes-panel { display: block; }
+#notes-panel p { margin: 0 0 12px; } #notes-panel p:last-child { margin-bottom: 0; }
 
 footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 8px 18px;
   font-size: 13px; color: var(--mute); }

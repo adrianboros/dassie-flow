@@ -43,7 +43,7 @@
   </div>
   <aside class="notes">
     A school asks each family for 25 dollars. The app, Kidgarten, keeps the list. But each family pays from its own node, and approves in its own wallet.<br>
-    We tried paying in dollars, paying from another currency, and a family's address. One laptop, test money, made-up families.<br>
+    We tried paying in dollars, paying from another currency, and giving a family's home node an address others can pay. One laptop, test money, made-up families.<br>
     [Short on time: the first sentence.]
   </aside>
 </section>
@@ -62,7 +62,7 @@
     </ul>
   </div>
   <aside class="notes">
-    Three parents run their own nodes at home. They reach everyone through Kidgarten's node, which passes money on to the school.<br>
+    Three parents run their own nodes at home. They reach everyone, each other included, through Kidgarten's node, which passes money on to the school.<br>
     Two hubs, shared account books on a test ledger, let the nodes settle up. Every box here runs Dassie; only the app, which you will see on the phone, is ours.<br>
     The front door is how a parent with no public address can be paid by an ordinary wallet. It only relays; it holds nothing.<br>
     [Nothing moves yet. Press 2 at the start of D2.]
@@ -127,7 +127,7 @@
     [Quote] Before approving, the app shows the price: about 50.5 XRP for 25 dollars. (Same calls as D2: IP at the school, quote at the parent's node. The quote debit is in XRP: 50.509192259 XRP for 25.00 USD received. The grant's debit limit is that plus 10 %.)<br>
     [Packets] The parent's node pays in XRP. Kidgarten's node converts it to dollars as the packets cross. Two hubs move, one for XRP, one for dollars. It cost about a quarter of a percent over the test rate, with Kidgarten's node balanced. (OP sent 50.13 XRP. The app still credits only from GET IP at the school.)<br>
     Open Payments is how you ask and approve. Underneath, Dassie nodes route, convert and settle. This is that part.<br>
-    [Honest line] What does not work: one 50 dollar payment across currencies failed. The price moves faster than the quote allows. So 25 is the safe size, and the app keeps them there.<br>
+    [Honest line] What does not work: one 50 dollar payment across currencies failed. Each payment moves Kidgarten's price, and past about 49 dollars it leaves the quote's room. Smaller payments, even many in a row, go through.<br>
     [Short on time: the first sentence and the honest line.]
   </aside>
 </section>
@@ -184,8 +184,8 @@
 </section>
 
 <section class="slide scene" data-scene="chain" data-module>
-  <h2><span class="tag">S3</span> The chain <small>the teacher's wallet forwards 50.00 USD to the kindergarten</small></h2>
-  <p class="rec-badge">Module · 15 Dec 2026 · played at 2× · part B; part A (two parents paying the teacher) ran just before it</p>
+  <h2><span class="tag">S3</span> The chain <small>two parents pay the teacher (d9), who forwards 50.00 USD to the kindergarten (d6)</small></h2>
+  <p class="rec-badge">Module · 15 Dec 2026 · played at 4× · part A: Parent 1 (d8) and Parent 3 (d10) pay the teacher · part B: the teacher pays the kindergarten</p>
   <div class="play">
     <div class="phone"><video src="../evidence/demo-v2/chain-phone.mp4" muted playsinline preload="auto"></video></div>
     <div class="nv-host"></div>
@@ -194,12 +194,12 @@
     <button data-act="play">▶ Play</button><button data-act="restart">↺ Restart</button>
     <span class="rates"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></span>
     <span class="clock"></span>
-    <span class="facts">A: 25.00 + 25.00 USD into the teacher's wallet (d9) · B: d9 → d5 → d6, 50.00 USD, up to $55.55 · totals A 50.00 / B 50.00</span>
+    <span class="facts">A: d8, d10 (XRP) → d9, 25.00 USD each · B: d9 → d5 → d6, 50.00 USD · A 50.00 / B 50.00</span>
   </div>
-  <p class="note-hop">Starts at part B; part A's totals are already applied. The app does not link A and B: the forwarded amount is typed in.</p>
+  <p class="note-hop">In this module the teacher's own node is d9, the node drawn as Parent 2; the parents pay it at its front-door address. The app does not link A and B: the forwarded amount is typed in.</p>
   <aside class="notes">
-    [MODULE 2 of 3. SKIP SECOND. Play only if the clock is at 4:55 or earlier, otherwise press S.]<br>
-    Two parents paid the teacher 25 dollars each. One paid from XRP. Now the teacher's own wallet pays the kindergarten the 50 dollar deposit.<br>
+    [MODULE 2 of 3. SKIP SECOND. Play only if the clock is at 4:55 or earlier, otherwise press S. About 68 s at 4×.]<br>
+    Here the teacher has a node: the one marked Parent 2. [Part A] First Parent 1 pays the teacher 25 dollars, then Parent 3 pays 25 from XRP, each approving in their own wallet. [Part B] Then the teacher's wallet pays the kindergarten the 50 dollar deposit.<br>
     To the network, those are two ordinary payments. The teacher's wallet collects in one and pays in the other.<br>
     (A: an IP at the teacher's wallet for each parent's 25. B: the teacher's node is the payer: IP at the school's node for 50.00 USD, quote at the teacher's node, grant up to $55.55, OP.) [Totals] 50 in, 50 out. But the app does not link them. The 50 is typed in, and nothing checks it against what was collected.<br>
     And a person who collects and forwards other people's money is an open custody question. We do not answer it.
@@ -241,7 +241,7 @@
       <li>XRP in, dollars out at 25 USD: about a quarter of a percent over spot</li>
       <li>Kidgarten's node killed mid-payment: stuck, not lost, finished at exactly 25.00 USD</li></ul></div>
     <div class="col bad"><h3>What went wrong</h3><ul class="points">
-      <li>One 50 USD cross-currency payment failed; 25 USD is the safe size</li>
+      <li>One cross-currency payment stops at about 49 USD; smaller ones pass, in a row too</li>
       <li>A parent on a home node could not pay as a client at first; the demo needs a dev patch</li>
       <li>Replacing the app lost the link from money to families; matched by hand</li>
       <li>Kidgarten's node is a single point of failure; reminders are recorded, not sent</li></ul></div>
@@ -254,7 +254,7 @@
   <p class="fine">Test money, a local network, synthetic families. Most scenarios ran once; the split, routing, settlement and front door ran again from clean networks.</p>
   <aside class="notes">
     [About 25 seconds.] Did it work? Yes, with limits. A school app can collect across nodes the families own, and never touch their money.<br>
-    What went wrong is on the page: a fifty dollar payment across currencies failed, home nodes needed a patch, and Kidgarten's node is a single point of failure.<br>
+    What went wrong is on the page: one payment across currencies stops at about 49 dollars, home nodes needed a patch, and Kidgarten's node is a single point of failure.<br>
     The problems we hit are part of the result: three issues filed on Dassie, a fourth ready.
   </aside>
 </section>

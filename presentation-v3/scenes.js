@@ -35,7 +35,15 @@ export const SCREENS = {
     [83, 102, "app", null, "parent's payment page"], [102, 135, "app", null, "organiser's view"],
   ],
   chain: [
-    [0, 167, "app", null, "organiser's view"], [167, 187, "app", null, "teacher's payment page"],
+    // Part A: Parent 1 (d8) and Parent 3 (d10) pay the teacher's node d9 (header colours to the
+    // second; the app's detail from 1-second stills).
+    [0, 5, "app", null, "organiser's view"], [5, 22, "app", null, "Parent 1's payment page"],
+    [22, 25, "door", "fd"], [25, 30, "tabs"], [30, 46, "wallet", "d8"], [46, 51, "tabs"],
+    [51, 75, "app", null, "Parent 1's payment page"], [75, 82, "app", null, "organiser's view"],
+    [82, 100, "app", null, "Parent 3's payment page"], [100, 102, "door", "fd"], [102, 108, "tabs"],
+    [108, 125, "wallet", "d10"], [125, 130, "tabs"], [130, 159, "app", null, "Parent 3's payment page"],
+    // Part B: the teacher's node d9 pays the kindergarten d6.
+    [159, 167, "app", null, "organiser's view"], [167, 187, "app", null, "teacher's payment page"],
     [187, 192, "door", "fd"], [192, 200, "tabs"], [200, 215, "wallet", "d9"],
     [215, 248, "app", null, "teacher's payment page"], [248, 275, "app", null, "organiser's view"],
   ],
@@ -51,12 +59,12 @@ export const SCREENS = {
 // events are applied (the scene opens with what happened before it, without its packets).
 // A cut pauses the video at `at`, shows its card for `holdMs` (wall time, whatever the speed), then
 // jumps the video to `to`; the view then applies every event of the skipped part, in `seq` order.
-// Core scenes keep their 1x default; module scenes default to 2x.
+// Core scenes keep their 1x default; module scenes default to 2x, the chain (parts A and B) to 4x.
 export const SCENES = {
   d2: { run: "s72", from: 0, to: 123, seqFrom: 4, seqTo: 868, rate: 1 },
   d4: { run: "s72", from: 123, to: 211, seqFrom: 869, seqTo: Infinity, rate: 1 },
   d10: { run: "d10", from: 6, to: 130, seqFrom: 1, seqTo: Infinity, rate: 2, module: true },
-  chain: { run: "chain", from: 165, to: 270, seqFrom: 2191, seqTo: Infinity, rate: 2, module: true },
+  chain: { run: "chain", from: 0, to: 270, seqFrom: 1, seqTo: Infinity, rate: 4, module: true },
   f2: {
     run: "f2", from: 9, to: 402, seqFrom: 1, seqTo: Infinity, rate: 2, module: true,
     cuts: [

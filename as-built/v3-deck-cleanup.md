@@ -22,7 +22,19 @@ Date: 2026-12-18 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
   `/presentation-v3/`.
 - `presentation-v3/README.md`: the run and check commands and the URL point to `presentation-v3/`.
   The badge text is V3's, and a new sentence says the banner is the scene's only recording notice.
-- Speaker notes, `talk.md`, `scenes.js` and `deck.css` are unchanged.
+- **Notes panel in paragraphs** (`deck.js` `showNotes`, `deck.css`): each `<br>`-separated line of a
+  slide's notes becomes its own paragraph, with space between paragraphs. Before, the lines broke but
+  had no gap, so the panel read as one block. The notes' text is unchanged.
+- **Wording, later the same day:** slide 3's note says parents reach each other through Kidgarten's
+  node too (seen in the chain run: d8 → d5 → d9, d10 → d5 → d9). Slide 2's note says the third
+  scenario gives a family's home node an address others can pay. Slide 9 (the chain) names who is
+  who: the teacher's node is d9, drawn as Parent 2, at its front-door address, and Parent 1 (d8)
+  and Parent 3 (d10) paid it in part A. `talk.md` has the same changes.
+- **Slide 9 plays parts A and B** (`scenes.js`, `index.html`, `talk.md`, `README.md`): the chain scene
+  now runs the whole video from 0 s at 4× (67.5 s), so the parents' payments into the teacher's node
+  d9 are seen before d9 pays the kindergarten. Part A's phone-screen timeline was added to `SCREENS`.
+  The title, badge, footnote, speaker note and the talk now say what happens in each part. The
+  timeline's basis and the new digest (`437314e4`) are in `evidence/v3-phone-screens.md`.
 
 ## Found
 
