@@ -33,8 +33,10 @@ Date: 2026-12-18 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
 
 ## Left
 
-- The three real broken anchors (`report.md`, `evidence/s5-1-f5.md`, `notes/network.md`) are
-  one-line fixes in those files, not done here.
+- The three real broken anchors were fixed afterwards, at the owner's request: `report.md` now links
+  `#4-roles-…`, `evidence/s5-1-f5.md` links `s5-1-d4.md#harness-findings`, and `notes/network.md`
+  links `connector.md#how-a-route-and-a-next-hop-are-chosen`. A second crawl (208 pages) found no
+  other problems outside the quoted spec text in `evidence/s6-2a-claims.md`.
 - No full-text search: the filter matches paths only.
 
 ## AI use

@@ -134,7 +134,7 @@ says so. *source: `spec/decisions/promotion-to-core.md`*
   route key, so no node can grind its ID to be kept by everyone. *source:
   `spec/areas/network.md#routing`, `crates/dassie-peer/src/routing.rs`*
 - **The packet-level choice** among those first hops (a weighted random draw by fees earned) is
-  the connector's: see [connector.md#routing](connector.md#routing).
+  the connector's: see [connector.md, "How a route and a next hop are chosen"](connector.md#how-a-route-and-a-next-hop-are-chosen).
 - A periphery node routes through its advertised uplinks, whatever they list. *source:
   `spec/areas/network.md#routing`*
 

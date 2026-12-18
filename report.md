@@ -27,7 +27,7 @@ repository unless they start with `spec/`, `crates/` or `apps/`, which are Dassi
 - **As a front door operator, it holds no funds and no node key, but it is not harmless**:
   combined with the core node every parent's payment crosses, it is in a position to keep incoming
   payments for payers whose client checks no signature (*source*, Dassie's own design text; not run;
-  [roles](#roles-custody-key-control-security-and-regulatory-questions)).
+  [roles](#4-roles-custody-key-control-security-and-regulatory-questions)).
 - **As a host of someone else's node, no**: that is full custody in practice, whoever holds the
   passphrase (*inference* from source; no hosted node was run).
 
