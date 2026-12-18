@@ -9,7 +9,10 @@ Date: 2026-12-19 · Dassie revision: `610efe75` (the pin; nothing in Dassie was 
   is for, the answer in short, and a "Start here" table (report, docs server, recorded demo,
   running the network, AI use). The rest of the README is unchanged.
 - The repository gets a remote, `origin` → `git@github.com:adrianboros/dassie-flow.git`, at the
-  owner's direction. Nothing was pushed.
+  owner's direction.
+- Afterwards, at the owner's direction: the status line says the project is finished and kept as a
+  record (the hackathon ended on 19 December 2026), and the GitHub repository got a description
+  and topics.
 
 ## Found
 

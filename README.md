@@ -8,8 +8,9 @@ payments across nodes that other people control, without taking custody of its u
 The worked example is Kidgarten, a made-up app that collects payments from parents for a
 kindergarten. The full answer, with its evidence, is in [`report.md`](report.md).
 
-**Status:** finished research, not maintained software. The work ran from 7 to 14 December 2026
-as an entry in the Interledger hackathon, with checks and follow-up tests until 18 December. It is
+**Status:** finished, kept as a record of the work. It was an entry in the Interledger hackathon,
+which ended on 19 December 2026: the work ran from 7 to 14 December, with checks and follow-up
+tests until 18 December. It is not maintained software and no further changes are planned. It is
 pinned to one Dassie commit (below); patches and harness may not apply to later revisions.
 Everything ran on one laptop, on Dassie's fake XRP Ledger, with test assets and synthetic
 participants only: nothing real, no real money.
