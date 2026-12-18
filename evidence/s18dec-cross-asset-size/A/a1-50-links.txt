@@ -1,0 +1,10 @@
+d5: d7 hub-xrpl-testnet-xrp+xrp -> - -
+    packets 6, fulfilled with money 0, largest fulfilled in 0 out 0, peak in flight out 0, rejects {"F02":6}
+d5: d7 hub-xrpl-testnet-xrp+xrp -> d6 hub-xrpl-testnet-dsusd+usd
+    packets 1477, fulfilled with money 993, largest fulfilled in 100000000 out 49995480, peak in flight out 99989453, rejects {"F99":460,"T04":18}
+d6: d5 hub-xrpl-testnet-dsusd+usd -> local:6 hub-xrpl-testnet-dsusd+usd
+    packets 1459, fulfilled with money 993, largest fulfilled in 49995480 out 49995480, peak in flight out 0, rejects {"F99":460}
+d7: local:4 hub-xrpl-testnet-xrp+xrp -> - -
+    packets 520, fulfilled with money 0, largest fulfilled in 0 out 0, peak in flight out 0, rejects {"F08":26,"T05":494}
+d7: local:4 hub-xrpl-testnet-xrp+xrp -> d5 hub-xrpl-testnet-xrp+xrp
+    packets 1823, fulfilled with money 993, largest fulfilled in 100000000 out 100000000, peak in flight out 400000000, rejects {"F02":6,"F99":460,"T04":358}

@@ -44,7 +44,7 @@ self-owned nodes that route, convert and settle with each other. Status after th
 | Core and periphery roles | **shown in demo**: parents' periphery nodes pay through an uplink and forward nothing | `s5-4-gate.md`, [`evidence/s3-2-gate.md`](evidence/s3-2-gate.md) | promotion to core (dev networks name core nodes) |
 | Multi-hop routing | **shown in demo**: payer → Kidgarten node → payee; fee weighting **source only** | [`evidence/s5-1-d5.md`](evidence/s5-1-d5.md), `s5-4-gate.md` | one path per destination, so no choice to weigh |
 | Fees and spread | **shown in demo**: a 1 % fee booked 0.010101010 USD on `revenue/fees` | `s5-1-d5.md`, `s5-4-gate.md` | the spread is never booked apart from the curve |
-| Cross-currency payments | **shown in demo, with a size limit**: 25 USD pays; a single 50 USD payment fails | [`evidence/s5-1-d4-balanced.md`](evidence/s5-1-d4-balanced.md), `s5-4-gate.md` | |
+| Cross-currency payments | **shown in demo, with a per-payment limit**: one payment stops at about 49 USD (50 and 75 USD fail); payments below it pass, several in a row too | [`evidence/s5-1-d4-balanced.md`](evidence/s5-1-d4-balanced.md), `s5-4-gate.md`, [`evidence/s18dec-cross-asset-size.md`](evidence/s18dec-cross-asset-size.md) | the limit is set by the converter's inventory, not by Open Payments |
 | Settlement hubs | **shown in demo** on the fake XRP Ledger: settlement requests, hub operations, deposits, withdrawals, one ledger transaction per move | `s5-2-d6.md`, `s5-4-gate.md` | the escrow's guarantees and a stopped validator: source only |
 | Liquidity and market making | **seen running** for a node refilling its hub and for a drained node | `s5-1-d4-balanced.md`, [`evidence/s5-1-f5.md`](evidence/s5-1-f5.md) | no swap and no market maker ran |
 | Front doors and names | **shown in demo** for node-ID addresses and signatures | `s5-3-d7.md`, `s5-4-gate.md` | names (`<name>.<domain>`); the Elixir SDK, the one client run, checks no signature (*inference:* neither does any plain Open Payments client) |
@@ -62,7 +62,7 @@ All *runtime observation*.
 | D1 | Direct payment | passed: 10.00 XRP from a parent's periphery node to the association, consent in the parent's wallet | once | [`evidence/s4-3-d1.md`](evidence/s4-3-d1.md) |
 | D2 | Group collection (school trip) | passed: 45.00 USD, 1 of 20 families; reminders recorded, not delivered. A second family's 25.00 USD recorded for the network view; three families paid 95.00 USD in the D8 run | once, plus one payment | [`evidence/s4-3-d2.md`](evidence/s4-3-d2.md), [`evidence/s5-6-runs.md`](evidence/s5-6-runs.md), [`evidence/s6-1-d8.md`](evidence/s6-1-d8.md) |
 | D3 | Split payment, one leg failed | passed: gift leg expired on purpose, school leg stood, replacement paid, 30.00 of 30.00 | first run, then twice from clean | [`evidence/s5-2-d3.md`](evidence/s5-2-d3.md), `s5-4-gate.md` |
-| D4 | Cross-asset contribution | passed at 25 USD (XRP → the school's DSUSD); **a single 50 USD payment fails** | first runs, then twice from clean | `s5-1-d4-balanced.md`, `s5-4-gate.md` |
+| D4 | Cross-asset contribution | passed at 25 USD (XRP → the school's DSUSD); **a single payment stops at about 49 USD**; 40, 25, 25 and 40 in a row passed (18 Dec) | first runs, then twice from clean; the limit on four more networks | `s5-1-d4-balanced.md`, `s5-4-gate.md`, `s18dec-cross-asset-size.md` |
 | D5 | Routing and fees | passed: 1 % fee, 0.010101010 USD booked, route d8 → d5 → d6 | first run, then twice from clean | `s5-1-d5.md`, `s5-4-gate.md` |
 | D6 | Settlement over hubs | passed on the fake ledger | first run, then twice from clean, once more with the ledger side | `s5-2-d6.md`, `s5-4-gate.md` |
 | D7 | Parents' addresses under the front door | passed: five addresses resolved, every answer verified against the node's key, four forgeries refused by the verifier (the Elixir SDK, the only client run, accepts them) | first run, then twice from clean | `s5-3-d7.md`, `s5-4-gate.md` |
@@ -86,11 +86,18 @@ gate), and the network view with its recorder and feed ([`network-view/`](networ
 
 ## 3. What did not work, or was not shown
 
-- **A single cross-asset payment of 50 USD fails** on the demo network: 48.31 and 49.40 USD
-  delivered, then the payer's node ended it at its 10-minute deadline, as the later packets'
-  rate fell short of the quote (*runtime observation*, [`evidence/s5-4-gate.md`](evidence/s5-4-gate.md)).
-  *Inference:* the quote does not price the payment's own effect on the converter's curve. **25 USD
-  per payment is the safe size** at the demo's inventory (two in a row passed; more were not tried).
+- **A single cross-asset payment stops at about 49 USD** on the demo network. A 50 USD payment
+  delivered 48.31 and 49.40 USD, then the payer's node ended it at its 10-minute deadline, as the
+  later packets' rate fell short of the quote (*runtime observation*, [`evidence/s5-4-gate.md`](evidence/s5-4-gate.md)).
+  Tested again on 18 Dec 2026 on four fresh networks, with the association's node d7 paying
+  through d5, as port 443 was taken and a parent's node could not quote
+  ([`evidence/s18dec-cross-asset-size.md`](evidence/s18dec-cross-asset-size.md)). 50 and 75 USD
+  both stopped at 99.3 XRP sent and 49.398 USD delivered. With d5's rebalancing factor `k` set to
+  0, 50, 75 and 100 USD completed at spot. With `k` at its default 5 %, 40, 25, 25 and 40 USD
+  completed in a row, each a little dearer (*runtime observation*). *Inference:* each payment moves
+  d5's pricing curve, and the quote, linear in the amount with 1 % of room, does not price that.
+  At `k` = 5 % the room is used up after about 5 % of the converter's value, about $49 for d5's
+  $1,000. **The limit is per payment and scales with Kidgarten's inventory**; the demo pays 25 USD.
 - **A parent on a periphery node could not pay as an Open Payments client at the pin**: it signs
   under `<node ID>.dassiepay.net`, so the receiver looks for its keys on the public internet and
   answers 401 (*runtime observation*, [`evidence/s4-2b-periphery-names.md`](evidence/s4-2b-periphery-names.md)).
@@ -170,7 +177,7 @@ All against Dassie's dev spot rate of 2 XRP per USD (*source:* `apps/dev/src/rat
 | Same, with a 1 % fee and 0.5 % spread set on d5 | +1.78 % (50.892 XRP); includes the fee and the spread | runtime observation, `s5-1-d4-balanced.md` |
 | **Same, from the unbalanced start** (d5 holding about five times more XRP than DSUSD in value) | **about 11–12 % over spot**, fee and spread 0 | runtime observation, [`evidence/s2-2-two-hubs.md`](evidence/s2-2-two-hubs.md), `s3-2-gate.md`, [`evidence/s5-1-d4.md`](evidence/s5-1-d4.md) |
 | After the converter was drained (F5) | quoted at 5.03 × spot; failed | runtime observation, `s5-1-f5.md` |
-| Largest safe cross-asset payment at the demo's inventory | **25 USD**; 50 USD fails | runtime observation and inference, `s5-4-gate.md` |
+| Largest single cross-asset payment at the demo's inventory | **about 49 USD**: 50 and 75 USD stop there, 40 passes; payments in a row pass, each a little dearer (2.008 to 2.047 XRP a dollar over four) | runtime observation and inference, `s5-4-gate.md`, `s18dec-cross-asset-size.md` |
 | A 1 % forwarding fee | 0.010101010 USD booked on 1.0101 USD forwarded | runtime observation, `s5-1-d5.md` |
 | Hub operation and XRP Ledger fees | 0.00001 of the asset per operation; 10 drops per ledger transaction; four orders of magnitude below the curve's effect | source and runtime observation, `notes/node-economics.md` |
 | Capital in each hub | about 1,000 largest packets (100 XRP or $100), floor 900, ceiling 1,100 | runtime observation, `notes/node-economics.md` |

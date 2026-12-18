@@ -1,0 +1,12 @@
+{
+  "$typeName": "dassie.owner.v1.SetPeerSettingsResponse",
+  "settings": {
+    "$typeName": "dassie.owner.v1.PeerSettings",
+    "connectorFeePpm": 0,
+    "fxSpreadPpm": 0,
+    "rebalancePpm": 0,
+    "offerSwaps": true,
+    "swapping": true,
+    "swapTargets": []
+  }
+}
