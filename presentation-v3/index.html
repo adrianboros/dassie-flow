@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="deck.css">
 </head>
 <body>
-<!-- The demo deck. Serve the repository with `node presentation/serve.ts` and open
-     http://localhost:8765/presentation/ . Keys: ← → slides, Space play/pause, R restart, 1/2/4 speed, S skip a module, C the close, N notes, F full screen. -->
+<!-- The demo deck. Serve the repository with `node presentation-v3/serve.ts` and open
+     http://localhost:8765/presentation-v3/ . Keys: ← → slides, Space play/pause, R restart, 1/2/4 speed, S skip a module, C the result, N notes, F full screen. -->
 <main class="stage">
 
 <section class="slide title-slide">
@@ -96,7 +96,7 @@
     <span class="clock"></span>
     <span class="facts">quote 25.252525253 USD · paid in 17 s of packets · d9 → d5 → d6 · 1 of 20 families paid</span>
   </div>
-  <p class="note-hop">Replay of a recorded run (run 2 of the run-through, 14 Dec 2026), the view following the phone video's clock. A dot is a packet the nodes reported between two peers; it carries no amount, so none is drawn. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <p class="note-hop">Run 2 of the run-through, 14 Dec 2026. A dot is a packet the nodes reported between two peers; it carries no amount, so none is drawn. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
   <aside class="notes">
     We are about to watch family f02 pay their 25 dollars from their own node. This is a recording of a real run. [Press 2, then Space.]<br>
     The school asked for 25 dollars. The list lives in the app.<br>
@@ -121,7 +121,7 @@
     <span class="clock"></span>
     <span class="facts">quote 50.509 XRP · sent 50.117 XRP for 25.00 USD · d10 → d5 → d6, both hubs · 2 of 20 paid</span>
   </div>
-  <p class="note-hop">Replay of a recorded run (run 2 of the run-through, 14 Dec 2026), the view following the phone video's clock. A dot is a packet the nodes reported between two peers; it carries no amount, so none is drawn. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <p class="note-hop">Run 2 of the run-through, 14 Dec 2026.</p>
   <aside class="notes">
     Another family. They hold XRP, but the school takes dollars. This is a recording too. [Press 2, then Space.]<br>
     [Quote] Before approving, the app shows the price: about 50.5 XRP for 25 dollars. (Same calls as D2: IP at the school, quote at the parent's node. The quote debit is in XRP: 50.509192259 XRP for 25.00 USD received. The grant's debit limit is that plus 10 %.)<br>
@@ -134,7 +134,7 @@
 
 <section class="slide">
   <h2><span class="tag">D7</span> A parent's address under the front door</h2>
-  <p class="sub">A front door is a relay in front of nodes that have no public address: it holds no key and no funds. The parent's node runs at home without a public name. Kidgarten's front door gives it
+  <p class="sub">The parent's node runs at home without a public name. Kidgarten's front door gives it
     <code>https://uq3bwexk….kidgarten.localhost/pay/xrp</code> and passes requests through.</p>
   <div class="d7">
     <div class="col ok">
@@ -159,10 +159,10 @@
   </aside>
 </section>
 
-<!-- The three modules: recordings of earlier runs, skippable (S skips one, C jumps to the close). -->
+<!-- The three modules: recordings of earlier runs, skippable (S skips one, C jumps to the result). -->
 <section class="slide scene" data-scene="d10" data-module>
   <h2><span class="tag">D10</span> A fundraiser with a target <small>Parent 3 pays a 20.00 XRP pledge towards 1,000.00 XRP</small></h2>
-  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live</p>
+  <p class="rec-badge">Module · 15 Dec 2026 · played at 2×</p>
   <div class="play">
     <div class="phone"><video src="../evidence/demo-v2/d10-phone.mp4" muted playsinline preload="auto"></video></div>
     <div class="nv-host"></div>
@@ -173,7 +173,7 @@
     <span class="clock"></span>
     <span class="facts">quote 20.202020203 XRP · d10 → d5 → d7 · 20.00 of 1,000.00 XRP · 2% · 1 contribution · 990.00 pledged, not paid</span>
   </div>
-  <p class="note-hop">Replay of a recorded run (module D10, 15 Dec 2026), the view following the phone video's clock. Only pledge o-d10-01 has a payer node in this demo; the other pledges cannot be paid. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <p class="note-hop">Only pledge o-d10-01 has a payer node in this demo; the other pledges cannot be paid.</p>
   <aside class="notes">
     [MODULE 1 of 3. SKIP FIRST. Play only if the clock is at 3:50 or earlier, otherwise press S.]<br>
     What follows are recordings of earlier runs on the same network, played at double speed.<br>
@@ -185,7 +185,7 @@
 
 <section class="slide scene" data-scene="chain" data-module>
   <h2><span class="tag">S3</span> The chain <small>the teacher's wallet forwards 50.00 USD to the kindergarten</small></h2>
-  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live · part B; part A (two parents paying the teacher) ran just before it</p>
+  <p class="rec-badge">Module · 15 Dec 2026 · played at 2× · part B; part A (two parents paying the teacher) ran just before it</p>
   <div class="play">
     <div class="phone"><video src="../evidence/demo-v2/chain-phone.mp4" muted playsinline preload="auto"></video></div>
     <div class="nv-host"></div>
@@ -196,7 +196,7 @@
     <span class="clock"></span>
     <span class="facts">A: 25.00 + 25.00 USD into the teacher's wallet (d9) · B: d9 → d5 → d6, 50.00 USD, up to $55.55 · totals A 50.00 / B 50.00</span>
   </div>
-  <p class="note-hop">Replay of a recorded run (module S3, 15 Dec 2026), from part B; part A's totals are already applied. The app does not link A and B: the forwarded amount is typed in. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <p class="note-hop">Starts at part B; part A's totals are already applied. The app does not link A and B: the forwarded amount is typed in.</p>
   <aside class="notes">
     [MODULE 2 of 3. SKIP SECOND. Play only if the clock is at 4:55 or earlier, otherwise press S.]<br>
     Two parents paid the teacher 25 dollars each. One paid from XRP. Now the teacher's own wallet pays the kindergarten the 50 dollar deposit.<br>
@@ -208,7 +208,7 @@
 
 <section class="slide scene" data-scene="f2" data-module>
   <h2><span class="tag">D9</span> Kidgarten's node stops mid-payment <small>d5 is killed while Parent 3 pays, then started again</small></h2>
-  <p class="rec-badge">Module · a recording of an earlier run (15 Dec 2026), played at 2× · not live · with two labelled cuts</p>
+  <p class="rec-badge">Module · 15 Dec 2026 · played at 2× · with two labelled cuts</p>
   <div class="play">
     <div class="phone"><video src="../evidence/demo-v2/f2-phone.mp4" muted playsinline preload="auto"></video></div>
     <div class="nv-host"></div>
@@ -220,7 +220,7 @@
     <span class="clock"></span>
     <span class="facts">f03, 25.00 USD from XRP · d5 down 4 min · stuck, not failed · finished at exactly 25.00 USD · 1 of 20 paid</span>
   </div>
-  <p class="note-hop">Replay of a recorded run (module D9/F2, 15 Dec 2026). The stall is cut: the video jumps, the clock shows the jump, and the view applies the skipped events in their order. The phone's coloured frame and the icon on the node are an explanation read from the video (green: a node's screen; blue: the harness app), not logged events.</p>
+  <p class="note-hop">The stall is cut: the video jumps, the clock shows the jump, and the view applies the skipped events in their order.</p>
   <aside class="notes">
     [MODULE 3 of 3. SKIP LAST. Play only if the clock is at 5:55 or earlier, otherwise press S.]<br>
     What if Kidgarten's own node fails in the middle of a payment? We kill it eight seconds into the payment.<br>

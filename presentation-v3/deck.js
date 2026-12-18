@@ -255,7 +255,7 @@ try {
   drawTopology();
   for (const s of slides) if (s.dataset.scene) players.set(s, new ScenePlayer(s, s.dataset.scene));
 } catch (err) {
-  document.body.insertAdjacentHTML("beforeend", `<p class="load-error">A recorded run did not load (${err.message}). Serve the repository with <code>node presentation/serve.ts</code> and open <code>http://localhost:8765/presentation/</code>.</p>`);
+  document.body.insertAdjacentHTML("beforeend", `<p class="load-error">A recorded run did not load (${err.message}). Serve the repository with <code>node presentation-v3/serve.ts</code> and open <code>http://localhost:8765/presentation-v3/</code>.</p>`);
 }
 
 // For checks in a browser console: every scene's player state (see README.md, "Checks").

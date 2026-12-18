@@ -11,7 +11,7 @@ videos, and what is inference: [`../evidence/v3-phone-screens.md`](../evidence/v
 overlay is an explanation drawn over the replay, not logged events: the logs, the digests and
 `check-scenes.mjs` results are the original's. Run it with `node presentation-v3/serve.ts` (or the
 original's server: it serves the whole repository) and open
-`http://localhost:8765/presentation-v3/`. V3 also ends differently: "what is real, and what is simulated" comes **before** the scenes (right after the network slide, so the screens are explained before they are seen), and the ending has a **Result** slide (success with limits, what went well, what went wrong, the issues found) and then the five criteria as the slide left up for questions: twelve slides, not eleven. The text below is the original's.
+`http://localhost:8765/presentation-v3/`. V3 also ends differently: "what is real, and what is simulated" comes **before** the scenes (right after the network slide, so the screens are explained before they are seen), and the ending has a **Result** slide (success with limits, what went well, what went wrong, the issues found) and then the five criteria as the slide left up for questions: twelve slides, not eleven. The text below is the original's, with V3's paths and badge.
 
 Eleven slides for the 8-minute demo of 18 December ([`../demo-script.md`](../demo-script.md)): the
 question, the network and its peerings, the core scenarios D2, D4 and D7, then **three skippable
@@ -30,14 +30,15 @@ clock. The view's banner says "REPLAY OF A RECORDED RUN · not live".
 | Chain (module) | 15 Dec 2026, part B of the chain | video 165–270 s: 52.5 s at 2× | 2× |
 | D9/F2 (module) | 15 Dec 2026 | video 9–402 s with two labelled cuts: 81 s at 2× | 2× |
 
-Each module slide carries a yellow badge: "Module · a recording of an earlier run (15 Dec 2026),
-played at 2× · not live".
+Each module slide carries a yellow badge: "Module · 15 Dec 2026 · played at 2×". In V3 the view's
+banner is the only "recording" notice on a scene; badges and footnotes carry only what is particular
+to the slide, and the colour key is said once, on D2.
 
 ## Run
 
-    node presentation/serve.ts          # from the repository root, Node 26; port 8765 by default
+    node presentation-v3/serve.ts       # from the repository root, Node 26; port 8765 by default
 
-Open `http://localhost:8765/presentation/` in a desktop browser. The small server serves the
+Open `http://localhost:8765/presentation-v3/` in a desktop browser. The small server serves the
 repository on loopback with HTTP Range support, which the browser needs to seek in the video
 (Python's `http.server` does not support ranges).
 
@@ -75,7 +76,7 @@ with `data-scene` (and `data-module` for a skippable one) in `index.html`.
 
 ## Checks
 
-    node presentation/check-scenes.mjs   # from the repository root
+    node presentation-v3/check-scenes.mjs   # from the repository root
 
 prints, per scene, the digest its view must show once played to its end (the network view's
 `NetworkModel.digest()` over the events the scene applies), the events, and the seconds at its
