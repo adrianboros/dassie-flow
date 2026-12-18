@@ -29,6 +29,7 @@ Every statement in the notes, evidence and reports carries one of three labels:
 | `patches/` | Changes to Dassie (a demo scenario), each with the commit it applies to |
 | `network-view/` | The animated view of what the network did during a demo |
 | `harness/` | The demo orchestrator that drives payments through the network |
+| `docs-server/` | A local server that shows this repository's Markdown as linked pages |
 
 ## Dassie revision
 

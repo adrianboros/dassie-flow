@@ -1,0 +1,13 @@
+{
+  "name": "dassie-flow-docs-server",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Serves this repository's Markdown as linked pages on loopback",
+  "scripts": {
+    "start": "node serve.ts"
+  },
+  "dependencies": {
+    "marked": "^18.4.2"
+  }
+}
